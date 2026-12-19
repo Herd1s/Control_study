@@ -8,10 +8,10 @@ ControlLab 是面向初学者的 Windows 教学软件。前 3 关体验平衡、
 
 ## 下载与更新
 
-**0.12.2 正式版 · Windows x64**　[下载安装包](https://github.com/Herd1s/Control_study/releases/download/unity-v0.12.2/ControlLab-Unity-Setup-0.12.2.exe) · [下载便携版](https://github.com/Herd1s/Control_study/releases/download/unity-v0.12.2/ControlLab-Unity-Portable-0.12.2-windows-x64.zip) · [版本说明](https://github.com/Herd1s/Control_study/releases/tag/unity-v0.12.2)
+**0.12.3 正式版 · Windows x64**　[下载安装包](https://github.com/Herd1s/Control_study/releases/download/unity-v0.12.3/ControlLab-Unity-Setup-0.12.3.exe) · [下载便携版](https://github.com/Herd1s/Control_study/releases/download/unity-v0.12.3/ControlLab-Unity-Portable-0.12.3-windows-x64.zip) · [版本说明](https://github.com/Herd1s/Control_study/releases/tag/unity-v0.12.3)
 
 - **首次使用**　推荐下载安装包，无需另装 Unity、Python 或 Node.js。若电脑缺少 WebView2，安装器会联网补齐。使用便携版请先完整解压，并确认已安装 WebView2。
-- **已安装 0.2.0**　打开「设置 → 软件更新 → 检查更新」，依次点击「下载更新」「安装并重新打开」。升级会保留学习进度和小车装扮。
+- **已安装旧版**　从 0.2.0 起，可在「设置 → 软件更新」中依次点击「检查更新」「下载更新」「安装并重新打开」。升级会保留学习进度和小车装扮。
 
 [第 8 关「强化学习」](unity-prototype/Documentation/chapter8-preview.png)已预留入口，训练功能尚未开放。
 

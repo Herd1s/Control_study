@@ -2,7 +2,7 @@
 
 此目录只维护 Unity 产品。旧 Python 安装包、`v0.x.x` 标签和全仓库 `releases/latest` 不作为 Unity 更新来源。
 
-当前正式版为 [Unity 0.12.2](https://github.com/Herd1s/Control_study/releases/tag/unity-v0.12.2)，可直接下载 [Windows 安装器](https://github.com/Herd1s/Control_study/releases/download/unity-v0.12.2/ControlLab-Unity-Setup-0.12.2.exe) 或 [完整便携 ZIP](https://github.com/Herd1s/Control_study/releases/download/unity-v0.12.2/ControlLab-Unity-Portable-0.12.2-windows-x64.zip)。以下流程用于维护后续版本。
+当前正式版为 [Unity 0.12.3](https://github.com/Herd1s/Control_study/releases/tag/unity-v0.12.3)，可直接下载 [Windows 安装器](https://github.com/Herd1s/Control_study/releases/download/unity-v0.12.3/ControlLab-Unity-Setup-0.12.3.exe) 或 [完整便携 ZIP](https://github.com/Herd1s/Control_study/releases/download/unity-v0.12.3/ControlLab-Unity-Portable-0.12.3-windows-x64.zip)。以下流程用于维护后续版本。
 
 Unity 0.2.0 起支持应用内更新，已验证从 0.2.0 在线升级至 0.12.2。使用 Unity 0.1.0 原型或旧 Python/Qt 版的用户请手动安装当前正式版。历史测试见[验证记录](../../VALIDATION.md)。
 
