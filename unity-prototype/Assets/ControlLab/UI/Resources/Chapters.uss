@@ -1,0 +1,67 @@
+.chapter-navigation { flex-direction: row; align-items: center; padding: 3px; border-radius: 23px; background-color: rgb(242,245,249); }
+.chapter-tab { height: 36px; min-height: 36px; padding: 0 17px; margin: 0; border-width: 1px; border-color: rgba(0,0,0,0); border-radius: 18px; background-color: rgba(255,255,255,0); font-size: 17px; color: rgb(94,110,130); -unity-text-align: middle-center; transition-property: background-color, color, scale; transition-duration: 160ms; }
+.chapter-tab.selected { background-color: white; color: rgb(0,102,204); border-color: rgb(227,233,240); }
+.chapter-tab:hover { color: rgb(0,102,204); background-color: rgb(232,241,252); }
+.chapter-tab:active { scale: 0.98 0.98; }
+.chapter-tab:focus { border-color: rgb(121,174,232); }
+#lesson-one #lesson-caption { max-width: 180px; overflow: hidden; font-size: 17px; }
+#lesson-one.compact #lesson-caption, #lesson-one.compact #brand-name { display: none; }
+#lesson-one.compact .chapter-tab { padding: 0 12px; font-size: 17px; }
+.chapter-picker { height: 40px; padding: 0 20px; border-radius: 22px; border-width: 1px; border-color: rgb(223,230,240); background-color: rgb(247,249,252); font-size: 18px; color: rgb(0,102,204); }
+.chapter-picker:hover { background-color: rgb(235,243,252); }
+#chapter-dialog { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: rgba(245,247,250,.98); justify-content: center; align-items: center; }
+#chapter-sheet { width: 680px; max-width: 94%; padding: 18px; background-color: white; border-radius: 26px; border-width: 1px; border-color: rgb(231,235,242); }
+#chapter-sheet-heading { flex-direction: row; justify-content: space-between; align-items: center; margin-bottom: 14px; padding: 0 8px; }
+#chapter-sheet-heading > .unity-label { font-size: 26px; -unity-font-style: bold; margin: 0; }
+#chapter-close { height: 40px; min-width: 88px; margin: 0; }
+.chapter-pair { flex-direction: row; }
+.chapter-card { width: 48%; flex-grow: 1; height: 80px; margin: 5px; padding: 10px 14px; border-width: 1px; border-radius: 16px; border-color: rgb(234,238,244); background-color: rgb(249,250,252); align-items: flex-start; justify-content: center; }
+.chapter-card { flex-direction: row; align-items: center; justify-content: flex-start; transition-property: background-color, border-color, scale; transition-duration: 150ms; }
+.chapter-card:hover { background-color: rgb(236,244,253); border-color: rgb(191,216,246); }
+.chapter-card:active { scale: 0.985 0.985; }
+.course-glyph { width: 32px; height: 32px; margin-right: 11px; flex-shrink: 0; }
+.lesson-veil { position: absolute; left: 0; right: 0; top: 82px; bottom: 0; background-color: white; }
+#explain-button.release-drive { color: rgb(169,76,12); background-color: rgb(255,246,235); }
+#explain-button.release-drive:hover { background-color: rgb(255,236,210); }
+.chapter-card.selected { border-color: rgb(150,190,236); background-color: rgb(236,245,255); }
+.chapter-card .unity-label { margin: 0; padding: 0; white-space: normal; }
+.chapter-card-title { font-size: 20px; color: rgb(29,29,31); -unity-font-style: bold; }
+.chapter-card-hint { font-size: 16px; color: rgb(110,110,115); margin-top: 6px; }
+#lesson-one.compact .chapter-card { height: 76px; }
+#chapter-picker { width: 232px; flex-shrink: 0; padding-left: 18px; padding-right: 38px; }
+#journey-menu-arrow { position: absolute; right: 15px; top: 14px; width: 12px; height: 11px; }
+#chapter-picker.earned { width: 248px; padding-left: 41px; }
+#journey-earned, .journey-mark {
+    display: none; position: absolute; width: 20px; height: 20px;
+    border-radius: 10px; background-color: rgb(7,135,102);
+}
+#journey-earned { left: 12px; top: 9px; }
+.journey-mark { top: 10px; right: 11px; }
+#chapter-picker.earned #journey-earned, .chapter-card.cleared .journey-mark { display: flex; }
+#journey-next {
+    margin-left: 10px; height: 40px; min-width: 96px; padding: 0 17px;
+    background-color: white; border-color: rgb(197,215,238);
+    transition-property: background-color, color; transition-duration: 200ms;
+}
+#journey-next:hover { background-color: rgb(234,244,255); }
+#journey-next.earned { background-color: rgb(0,102,204); color: white; border-color: rgb(0,102,204); }
+#journey-next.earned:hover { background-color: rgb(0,115,223); }
+#journey-next:active { background-color: rgb(0,77,164); color: white; }
+#journey-next:focus { border-color: rgb(75,145,220); }
+#chapter-sheet-heading #journey-count { font-size: 18px; color: rgb(7,121,94); -unity-font-style: normal; }
+#journey-clear { position: absolute; top: 106px; left: 0; right: 0; align-items: center; }
+#journey-title { font-size: 36px; -unity-font-style: bold; margin: 0; }
+#journey-hint { font-size: 19px; color: rgb(82,97,116); margin: 9px 0 0 0; }
+#journey-route { width: 280px; height: 48px; margin-top: 6px; }
+#journey-advance { min-width: 164px; }
+#journey-time { position: absolute; left: 16%; height: 3px; bottom: 4px; border-radius: 2px; background-color: rgba(255,255,255,.9); }
+#lesson-one.compact #journey-clear { top: 83px; }
+#lesson-one.compact #journey-title { font-size: 29px; }
+#lesson-one.compact #journey-hint { margin-top: 4px; font-size: 17px; }
+#lesson-one.compact #journey-route { margin-top: 0; }
+#lesson-one.compact #journey-next { min-width: 86px; padding: 0 13px; margin-left: 7px; }
+#lesson-one.compact #chapter-picker { width: 216px; font-size: 17px; }
+#lesson-one.compact #chapter-picker.earned { width: 234px; }
+#lesson-one.compact #journey-advance { min-width: 150px; }
+#lesson-one.narrow-top #lesson-caption { display: none; }
+#lesson-one.narrow-top #brand-name { display: none; }

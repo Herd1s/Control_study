@@ -1,0 +1,146 @@
+{
+  "date": "2026-11-23",
+  "version": "0.3.0",
+  "unityVersion": "6000.5.7f1",
+  "reportPathBase": "Documentation directory",
+  "releaseState": "local-unpublished",
+  "windowsPlayerBuilt": true,
+  "finalBuildLog": "../Logs/build-20261123-000917.log",
+  "managedAssemblySha256": "2b2077af601f90195e4d8460d76c70bb4857e4baf33e1f590761bb17b937780f",
+  "sourceCheck": {
+    "runtimeFiles": 18,
+    "editorFiles": 3,
+    "passed": true,
+    "workingSourcesStillMatch": true,
+    "report": "../Logs/Verification/source-check/result.json"
+  },
+  "playerInteractionChecks": [
+    {
+      "scope": "chapter-two-800x600",
+      "passed": true,
+      "checks": 60,
+      "sessions": 4,
+      "runtimeErrorCount": 0,
+      "report": "../Logs/Verification/chapter-two-800x600/result.json"
+    },
+    {
+      "scope": "chapter-two-1366x768",
+      "passed": true,
+      "checks": 60,
+      "sessions": 4,
+      "runtimeErrorCount": 0,
+      "report": "../Logs/Verification/chapter-two-1366x768/result.json"
+    },
+    {
+      "scope": "settings-800x600",
+      "passed": true,
+      "checks": 44,
+      "sessions": 5,
+      "runtimeErrorCount": 0,
+      "report": "../Logs/Verification/settings-800x600/result.json"
+    },
+    {
+      "scope": "player-1366x768",
+      "passed": true,
+      "checks": 27,
+      "sessions": 1,
+      "runtimeErrorCount": 0,
+      "report": "../Logs/Verification/player-1366x768/result.json"
+    },
+    {
+      "scope": "player-800x600",
+      "passed": true,
+      "checks": 27,
+      "sessions": 1,
+      "runtimeErrorCount": 0,
+      "report": "../Logs/Verification/player-800x600/result.json"
+    }
+  ],
+  "totalPlayerInteractionChecks": 218,
+  "preferencesCheck": {
+    "passed": true,
+    "checks": 74,
+    "rerun": false,
+    "report": "../Logs/Verification/chapter-two-progress-check/result.json"
+  },
+  "updaterContracts": {
+    "passed": true,
+    "checks": 46,
+    "rerun": false,
+    "report": "../Logs/Verification/update-check/result.json"
+  },
+  "liveGitHubCheck": {
+    "state": "UpToDate",
+    "status": "当前版本高于公开版本，无需更新。",
+    "availableVersion": "",
+    "networkSuccess": true,
+    "rerun": false,
+    "verifiedOn": "2026-11-22"
+  },
+  "dotnetPhysicsReplay": {
+    "passed": true,
+    "runtime": ".NET 9.0.14",
+    "utc": "2026-11-22T14:20:50.7281678Z",
+    "fixturePath": "../Tools/PhysicsCheck/Fixtures/physics-golden.json",
+    "modelSha256": "777dc0d730760352afdd531fe2ee839c922e08bb0acf35b29b2cc98e9bf21b77",
+    "tolerance": 1e-10,
+    "cases": 19,
+    "operations": 3848,
+    "numericComparisons": 30784,
+    "lifecycleComparisons": 19240,
+    "invariantChecks": 7,
+    "maxAbsoluteError": 0,
+    "worstLocation": "none",
+    "failure": "",
+    "rerun": false
+  },
+  "physicsModelUnchanged": true,
+  "unityEditorPhysicsRerun": false,
+  "installerPackage": {
+    "utc": "2026-11-22T16:13:59.702857+00:00",
+    "passed": true,
+    "buildShell": "Windows PowerShell 5.1",
+    "version": "0.3.0",
+    "installer": "../Builds/Releases/0.3.0/ControlLab-Unity-Setup-0.3.0.exe",
+    "installerBytes": 25668094,
+    "installerSha256": "a9ca05ec7ea6cd1031a0aa008f3efab2748b88d4124c0f5d462e1ff64c59e53b",
+    "portableZip": "../Builds/Releases/0.3.0/ControlLab-Unity-Portable-0.3.0-windows-x64.zip",
+    "portableBytes": 34964239,
+    "portableEntryCount": 153,
+    "portableRuntimeSha256": "2b2077af601f90195e4d8460d76c70bb4857e4baf33e1f590761bb17b937780f",
+    "buildRuntimeSha256": "2b2077af601f90195e4d8460d76c70bb4857e4baf33e1f590761bb17b937780f",
+    "manifestMatchesInstaller": true,
+    "checksums": [
+      {
+        "name": "ControlLab-Unity-Setup-0.3.0.exe",
+        "sha256": "a9ca05ec7ea6cd1031a0aa008f3efab2748b88d4124c0f5d462e1ff64c59e53b",
+        "passed": true
+      },
+      {
+        "name": "ControlLab-Unity-Portable-0.3.0-windows-x64.zip",
+        "sha256": "a4d1ac51adf31aab3da7066973ee35701333f8e2191b0ba2f131bc9a90102e04",
+        "passed": true
+      },
+      {
+        "name": "unity-update.json",
+        "sha256": "608b81130bea9d9687c719f7fe76f8d492cf88fb5df25ae69f074a6f2d599ad9",
+        "passed": true
+      }
+    ],
+    "published": false
+  },
+  "installerRuntimeValidationRerun": false,
+  "publicUnityReleasePublished": false,
+  "remoteDownloadInstallRoundTripVerified": false,
+  "screenshotSource": "Unity ScreenCapture, real Windows Player",
+  "screenshots": [
+    "chapter-two.png",
+    "chapter-two-compact.png",
+    "chapter-two-angle.png",
+    "lesson-one.png",
+    "lesson-one-compact.png",
+    "gravity-and-torque.png"
+  ],
+  "historicalSummary": "verification-summary-2026-11-22.json",
+  "notes": "Current local 0.3.0 removes the extra nudge button and the frozen-state banner. The 218 UI checks ran on this build. The 74 storage, 46 updater, live API and 19 physics replay results are retained evidence from 2026-11-22, not rerun today. Source hashes, installer manifest, SHA256 checksums and portable assembly were verified against the current build. Installer execution and online install were not repeated. This version remains unpublished."
+}

@@ -1,0 +1,552 @@
+{
+  "build": {
+    "productId": "controllab-unity",
+    "version": "0.11.6",
+    "platform": "windows-x64",
+    "managedAssemblySha256": "8971ba00dec378819274e45f847558b25f17e95e77087368b31ea7a69263e3a4",
+    "preview": true,
+    "basePlayerVersion": "0.11.1"
+  },
+  "runtime": {
+    "sources": 32,
+    "assetCount": 25,
+    "assetManifestSha256": "7712e1886b029e34e21da5a0dc48d283842dd98d3c771009f41a7899a88ab85b",
+    "unityImport": false
+  },
+  "windows": {
+    "passed": true,
+    "scope": "Isolated desktops with prepared learner profiles, no simulated input. WebView2 background throttling disabled for tests only.",
+    "runs": [
+      {
+        "profile": "a",
+        "visit": 1,
+        "expected": "intro",
+        "savedPage": "whyI",
+        "firstPage": "intro",
+        "visible": [
+          "free",
+          "next"
+        ],
+        "stepIndex": 0,
+        "running": false,
+        "playerExitCode": 0,
+        "preservedFiles": [
+          "pid-controller.py",
+          "pid-practice-constant.py",
+          "pid-practice-page.txt"
+        ],
+        "passed": true
+      },
+      {
+        "profile": "b",
+        "visit": 1,
+        "expected": "formula",
+        "savedPage": "formula",
+        "firstPage": "formula",
+        "visible": [
+          "back",
+          "free",
+          "next"
+        ],
+        "stepIndex": 0,
+        "running": false,
+        "playerExitCode": 0,
+        "preservedFiles": [
+          "pid-controller.py",
+          "pid-practice-constant.py",
+          "pid-practice-intro-seen.txt",
+          "pid-practice-page.txt"
+        ],
+        "passed": true
+      },
+      {
+        "profile": "a",
+        "visit": 2,
+        "expected": "whyI",
+        "savedPage": "whyI",
+        "firstPage": "whyI",
+        "visible": [
+          "back",
+          "free",
+          "next"
+        ],
+        "stepIndex": 0,
+        "running": false,
+        "playerExitCode": 0,
+        "preservedFiles": [
+          "pid-controller.py",
+          "pid-practice-constant.py",
+          "pid-practice-page.txt"
+        ],
+        "passed": true
+      }
+    ]
+  },
+  "storage": {
+    "passed": 176,
+    "failed": 0,
+    "total": 176
+  },
+  "browser": {
+    "scope": "Headless Chrome, mock Unity bridge, offline Monaco and Pyodide",
+    "passed": true,
+    "count": 339,
+    "checks": {
+      "reason": 182,
+      "intro": 27,
+      "practice": 58,
+      "trials": 39,
+      "forceRange": 33
+    },
+    "workedExample": {
+      "target": 1,
+      "dt": 0.02,
+      "code": "kp, ki, kd = 4.0, 2.0, 0.1\ntotal = 0.0\nlast = None\n\ndef control(target, actual, dt):\n    global total, last\n    error = target - actual\n    total += error * dt\n    rate = (0.0 if last is None\n            else (actual - last) / dt)\n    last = actual\n    return kp * error + ki * total - kd * rate\n",
+      "expected": 0.7,
+      "force": 0.7000000000000002,
+      "trace": [
+        {
+          "step": 1,
+          "actual": 0.5,
+          "force": 2.02
+        },
+        {
+          "step": 2,
+          "actual": 0,
+          "force": 6.56
+        },
+        {
+          "step": 3,
+          "actual": 0,
+          "force": 4.1
+        },
+        {
+          "step": 4,
+          "actual": 0,
+          "force": 4.14
+        },
+        {
+          "step": 5,
+          "actual": 0,
+          "force": 4.18
+        },
+        {
+          "step": 6,
+          "actual": 0,
+          "force": 4.22
+        },
+        {
+          "step": 7,
+          "actual": 0,
+          "force": 4.26
+        },
+        {
+          "step": 8,
+          "actual": 0,
+          "force": 4.3
+        },
+        {
+          "step": 9,
+          "actual": 0,
+          "force": 4.34
+        },
+        {
+          "step": 10,
+          "actual": 0,
+          "force": 4.38
+        },
+        {
+          "step": 11,
+          "actual": 0,
+          "force": 4.42
+        },
+        {
+          "step": 12,
+          "actual": 0,
+          "force": 4.46
+        },
+        {
+          "step": 13,
+          "actual": 0,
+          "force": 4.5
+        },
+        {
+          "step": 14,
+          "actual": 0,
+          "force": 4.54
+        },
+        {
+          "step": 15,
+          "actual": 0,
+          "force": 4.58
+        },
+        {
+          "step": 16,
+          "actual": 0,
+          "force": 4.62
+        },
+        {
+          "step": 17,
+          "actual": 0,
+          "force": 4.66
+        },
+        {
+          "step": 18,
+          "actual": 0,
+          "force": 4.7
+        },
+        {
+          "step": 19,
+          "actual": 0,
+          "force": 4.74
+        },
+        {
+          "step": 20,
+          "actual": 0,
+          "force": 4.78
+        },
+        {
+          "step": 21,
+          "actual": 0.8,
+          "force": -2.412
+        },
+        {
+          "step": 22,
+          "actual": 0.8,
+          "force": 1.596
+        },
+        {
+          "step": 23,
+          "actual": 0.9,
+          "force": 0.7000000000000002
+        }
+      ]
+    }
+  },
+  "docs": {
+    "speed-entry-intro.png": "42ff39cac8e0878fb0e15da278bc06f7c1448f9bcd839a87712cc728356e6ac0",
+    "speed-entry-constant.png": "a3ab7127e6b5670b702721b481c4cf142a5501c07fa496d0d05d51540c38b963",
+    "speed-entry-p.png": "7e2942098bfb7896829fd0cb95e375a094c1f7c55224ed5c0c35cbae17eea362",
+    "speed-why-i.png": "3db7a8c625b4dc8285ea860024cb5fd63d2d9c38a73afecad9bd63b79209dfc3",
+    "speed-pid-sum.png": "8e434f3156a3b864d9566abd78fa7c909856bb4ac8c628f4ec3ca13433b8898d",
+    "speed-why-p.png": "eee9ed3eb5fbe15aa9dea76e90e211d2b54b7f9bdee4c8d5135b3f7532bcc4f1",
+    "speed-why-d.png": "1852c3e0bec01d624e93f0b3550a0350cbfd5d500a88cce99b90ae1f20996f57",
+    "speed-returning.png": "0785357adcb9502bfcc8042a601d29a5e3cc4b253d0ccf710678a0c043db445b",
+    "speed-positive-1000.png": "7ac2c8ed3d0e8cdff0d81383b3f4f234e6ee965de58f949f437d35d0ba2081eb"
+  },
+  "rehearsal": {
+    "scope": "Instrumented Windows QA copy on an isolated desktop, using Unity UI Toolkit",
+    "passed": true,
+    "render": [
+      800,
+      600
+    ],
+    "sourcesUnchanged": true,
+    "checks": [
+      {
+        "name": "manual lesson starts still",
+        "passed": true
+      },
+      {
+        "name": "all lesson cards fit",
+        "passed": true
+      },
+      {
+        "name": "slider receives the pointer at its rendered thumb",
+        "passed": true
+      },
+      {
+        "name": "held pointer keeps 3 N",
+        "passed": true
+      },
+      {
+        "name": "right drive active before release",
+        "passed": true
+      },
+      {
+        "name": "slider captured the pointer before release",
+        "passed": true
+      },
+      {
+        "name": "release outside clears the request without moving the thumb or resetting the drive",
+        "passed": true
+      },
+      {
+        "name": "right returns smoothly to zero while the cart coasts, intermediate frames 9",
+        "passed": true
+      },
+      {
+        "name": "manual release after taking over the demo earns only the force badge",
+        "passed": true
+      },
+      {
+        "name": "slider receives the pointer at its rendered thumb",
+        "passed": true
+      },
+      {
+        "name": "held pointer keeps -3 N",
+        "passed": true
+      },
+      {
+        "name": "left drive active before release",
+        "passed": true
+      },
+      {
+        "name": "slider captured the pointer before release",
+        "passed": true
+      },
+      {
+        "name": "release inside clears the request without moving the thumb or resetting the drive",
+        "passed": true
+      },
+      {
+        "name": "left returns smoothly to zero while the cart coasts, intermediate frames 11",
+        "passed": true
+      },
+      {
+        "name": "slider receives the pointer at its rendered thumb",
+        "passed": true
+      },
+      {
+        "name": "held pointer keeps 4 N",
+        "passed": true
+      },
+      {
+        "name": "slider captured the pointer before release",
+        "passed": true
+      },
+      {
+        "name": "release inside clears the request without moving the thumb or resetting the drive",
+        "passed": true
+      },
+      {
+        "name": "re-grab starts before centre",
+        "passed": true
+      },
+      {
+        "name": "slider receives the pointer at its rendered thumb",
+        "passed": true
+      },
+      {
+        "name": "held pointer keeps -2 N",
+        "passed": true
+      },
+      {
+        "name": "slider captured the pointer before release",
+        "passed": true
+      },
+      {
+        "name": "release inside clears the request without moving the thumb or resetting the drive",
+        "passed": true
+      },
+      {
+        "name": "reset interrupts spring and stays at rest",
+        "passed": true
+      },
+      {
+        "name": "slider receives the pointer at its rendered thumb",
+        "passed": true
+      },
+      {
+        "name": "held pointer keeps 2 N",
+        "passed": true
+      },
+      {
+        "name": "drag active before Escape",
+        "passed": true
+      },
+      {
+        "name": "Escape releases capture and clears the force immediately",
+        "passed": true
+      },
+      {
+        "name": "late pointer move after Escape cannot restart the motor",
+        "passed": true
+      },
+      {
+        "name": "late pointer up after Escape leaves the thumb centred and the cart coasting",
+        "passed": true
+      },
+      {
+        "name": "eight keyboard increments set 0.8 N",
+        "passed": true
+      },
+      {
+        "name": "guide pauses motion without clearing the request",
+        "passed": true
+      },
+      {
+        "name": "steady speed, rolling wheels and continuous track",
+        "passed": true
+      },
+      {
+        "name": "measured force and velocity labels",
+        "passed": true
+      },
+      {
+        "name": "braking before reversal",
+        "passed": true
+      },
+      {
+        "name": "coasting under drag",
+        "passed": true
+      },
+      {
+        "name": "at rest in lesson 1",
+        "passed": true
+      },
+      {
+        "name": "upright at reset",
+        "passed": true
+      },
+      {
+        "name": "at rest in lesson 2",
+        "passed": true
+      },
+      {
+        "name": "new speed lesson opens on the introduction with two paths",
+        "passed": true
+      },
+      {
+        "name": "first view does not overwrite the saved page",
+        "passed": true
+      },
+      {
+        "name": "at rest in lesson 3",
+        "passed": true
+      },
+      {
+        "name": "ready for Python 4",
+        "passed": true
+      },
+      {
+        "name": "manual detour does not replay the introduction",
+        "passed": true
+      },
+      {
+        "name": "ready for Python 5",
+        "passed": true
+      },
+      {
+        "name": "ready for Python 4",
+        "passed": true
+      },
+      {
+        "name": "speed lesson restores free mode",
+        "passed": true
+      },
+      {
+        "name": "ready for Python 4",
+        "passed": true
+      },
+      {
+        "name": "chart controls have separate hit areas 4",
+        "passed": true
+      },
+      {
+        "name": "guide and close action fit 4",
+        "passed": true
+      },
+      {
+        "name": "Python delivers 30 N through delay and motor without manual slider limits",
+        "passed": true
+      },
+      {
+        "name": "Python delivers -30 N through delay and motor without manual slider limits",
+        "passed": true
+      },
+      {
+        "name": "manual and Python agree at +0.8 N",
+        "passed": true
+      },
+      {
+        "name": "constant force ignores reversed reference",
+        "passed": true
+      },
+      {
+        "name": "P control approaches -0.833 m/s",
+        "passed": true
+      },
+      {
+        "name": "PID reduces the remaining velocity error",
+        "passed": true
+      },
+      {
+        "name": "only the tested force and speed lessons are marked",
+        "passed": true
+      },
+      {
+        "name": "next opens parking without executing a draft",
+        "passed": true
+      },
+      {
+        "name": "chart controls have separate hit areas 5",
+        "passed": true
+      },
+      {
+        "name": "guide and close action fit 5",
+        "passed": true
+      },
+      {
+        "name": "park at one metre",
+        "passed": true
+      },
+      {
+        "name": "parking awards its own badge and leaves the graph visible",
+        "passed": true
+      },
+      {
+        "name": "next opens balance without executing a draft",
+        "passed": true
+      },
+      {
+        "name": "chart controls have separate hit areas 6",
+        "passed": true
+      },
+      {
+        "name": "guide and close action fit 6",
+        "passed": true
+      },
+      {
+        "name": "ten seconds upright and centred",
+        "passed": true
+      },
+      {
+        "name": "four earned badges saved without credit for unplayed lessons",
+        "passed": true
+      },
+      {
+        "name": "next opens LQR without executing a draft",
+        "passed": true
+      },
+      {
+        "name": "chart controls have separate hit areas 7",
+        "passed": true
+      },
+      {
+        "name": "guide and close action fit 7",
+        "passed": true
+      },
+      {
+        "name": "LQR balances for ten seconds",
+        "passed": true
+      },
+      {
+        "name": "LQR badge persisted with manual, speed, position and balance badges",
+        "passed": true
+      },
+      {
+        "name": "review stays on the final lesson",
+        "passed": true
+      },
+      {
+        "name": "at rest in lesson 3",
+        "passed": true
+      },
+      {
+        "name": "free return to a fresh manual experiment",
+        "passed": true
+      }
+    ]
+  }
+}

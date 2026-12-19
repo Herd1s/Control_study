@@ -14,8 +14,8 @@ namespace ControlLab.UnityPrototype
         [Serializable] public sealed class ButtonState
         {
             public string name, text;
-            public bool found, enabled, visible;
-            public float x, y, width, height, centerX, centerY;
+            public bool found, enabled, visible, isButton, picksInput;
+            public float x, y, width, height, centerX, centerY, value;
         }
         [Serializable] public sealed class VectorState
         {
@@ -49,6 +49,30 @@ namespace ControlLab.UnityPrototype
             public string settingsPage, savedPage, updateState, updateStatus;
             public int savedConcept;
             public ButtonState[] settingsElements;
+            public int chapter, selectedObservation, savedChapter, savedObservation, completedLessons;
+            public bool showingPassage;
+            public ButtonState[] journeyElements;
+            public bool observationExplanationVisible;
+            public ButtonState[] observationElements, chapterElements;
+            public ButtonState[] speedElements;
+            public double requestedForce, speedActual, acceleration, trackOffset;
+            public float wheelAngle;
+            public bool poleVisible, forceDemo;
+            public string controlMode;
+            public ButtonState[] pidElements;
+            public double pidTarget, pidActual, pidAppliedForce;
+            public double pidCommandedForce, pidDelayedForce, pidMotorTimeConstant, pidControlDelaySeconds;
+            public bool pidChartZoomed, pidChartAlternate;
+            public string pidTrialPreset;
+            public double pidChartWindowSeconds, pidChartMinimum, pidChartMaximum, pidChartStartTime, pidChartEndTime;
+            public string pidStatus, pidCode, pidError;
+            public bool pidEditorReady, pidCompiling;
+            public int pidChartSamples;
+            public int editorLesson, editorRevision;
+            public bool courseMenuOpen, balanceTerminated, balanceTruncated, positionAtBoundary;
+            public double initialBalanceAngle;
+            public Rect pidEditorBounds;
+            public PidWebUiState pidWebUi;
         }
 
         string outputPath, temporaryPath;
@@ -128,6 +152,12 @@ namespace ControlLab.UnityPrototype
         Snapshot Capture(VisualElement root)
         {
             PendulumModel model = experience.Model;
+            VelocityCartModel speed = experience.SpeedModel;
+            bool speedChapter = experience.IsSpeedChapter;
+            PidVelocityModel pid = experience.PidModel;
+            bool pidChapter = experience.IsCodeLesson;
+            bool balanceChapter = experience.Chapter >= 6;
+            BalanceModel balance = experience.Balance;
             // UI Toolkit worldBound is in panel units. Infer the actual panel
             // transform rather than assuming one UI unit equals one screen pixel.
             Vector2 origin = RuntimePanelUtils.ScreenToPanel(root.panel, Vector2.zero);
@@ -149,13 +179,50 @@ namespace ControlLab.UnityPrototype
                 rememberProgress = experience.RememberProgress, settingsOpen = experience.SettingsOpen,
                 customizingCart = experience.CustomizingCart, settingsPage = experience.SettingsPage,
                 savedPage = experience.SavedPage, savedConcept = experience.SavedConcept,
+                chapter = experience.Chapter, selectedObservation = experience.SelectedObservation,
+                completedLessons = experience.CompletedLessons, showingPassage = experience.ShowingPassage,
+                journeyElements = ReadStudioElements(root, origin, scaleX, scaleY, "journey-"),
+                savedChapter = experience.SavedChapter, savedObservation = experience.SavedObservation,
+                observationExplanationVisible = experience.ObservationExplanationVisible,
+                observationElements = ReadStudioElements(root, origin, scaleX, scaleY, "observation-"),
+                chapterElements = ReadStudioElements(root, origin, scaleX, scaleY, "chapter-"),
+                speedElements = ReadStudioElements(root, origin, scaleX, scaleY, "speed-"),
+                requestedForce = speed.RequestedForce, speedActual = speed.V, acceleration = speed.Acceleration,
+                trackOffset = experience.TrackOffset, wheelAngle = experience.WheelAngle, poleVisible = experience.PoleVisible,
+                forceDemo = experience.ForceDemo,
+                pidElements = ReadStudioElements(root, origin, scaleX, scaleY, "pid-"),
+                pidTarget = experience.CodeTarget, pidActual = experience.Chapter == 5 ? experience.CodeX : balanceChapter ? balance.Theta * 180 / Math.PI : experience.CodeV,
+                pidAppliedForce = experience.CodeForce, pidCommandedForce = experience.CodeCommandedForce, pidDelayedForce = experience.CodeDelayedForce,
+                editorLesson = experience.EditorLesson, editorRevision = experience.EditorRevision,
+                courseMenuOpen = experience.CourseMenuOpen, initialBalanceAngle = experience.InitialBalanceAngle,
+                balanceTerminated = balance.Terminated, balanceTruncated = balance.Truncated, positionAtBoundary = experience.PositionModel.AtBoundary,
+                pidMotorTimeConstant = PidVelocityModel.MotorTimeConstant,
+                pidControlDelaySeconds = PidVelocityModel.ControlDelaySeconds,
+                pidStatus = experience.PidStatus, pidCode = experience.PidCode, pidError = experience.PidError,
+                pidEditorReady = experience.PidEditorReady, pidCompiling = experience.PidCompiling,
+                pidEditorBounds = experience.PidEditorPixels, pidWebUi = experience.PidWebUi,
+                pidChartSamples = experience.PidChartSamples,
+                pidChartZoomed = experience.PidChartZoomed,
+                pidChartAlternate = experience.PidChartAlternate, pidTrialPreset = experience.PidTrialPreset,
+                pidChartWindowSeconds = experience.PidChartWindowSeconds,
+                pidChartMinimum = experience.PidChartMinimum, pidChartMaximum = experience.PidChartMaximum,
+                pidChartStartTime = experience.PidChartStartTime, pidChartEndTime = experience.PidChartEndTime,
+                controlMode = balanceChapter ? "python-balance" : experience.Chapter == 5 ? "python-position" : pidChapter ? "python-pid" : speedChapter ? "force" : "manual-pendulum",
                 updateState = experience.UpdateState, updateStatus = experience.UpdateStatus,
                 settingsElements = ReadStudioElements(root, origin, scaleX, scaleY, "settings-"),
                 focused = Application.isFocused, ready = true, utc = DateTime.UtcNow.ToString("O"),
-                x = model.X, v = model.V, theta = model.Theta, omega = model.Omega,
-                force = model.Force, disturbanceForce = model.DisturbanceForce, netForce = model.NetForce,
-                time = model.Time, stepIndex = model.StepIndex, endReason = model.EndReason,
-                isDragging = model.IsDragging, isRunning = model.IsRunning, hasFallen = model.HasFallen,
+                x = pidChapter ? experience.CodeX : speedChapter ? speed.X : model.X, v = pidChapter ? experience.CodeV : speedChapter ? speed.V : model.V,
+                theta = balanceChapter ? balance.Theta : pidChapter || speedChapter ? 0 : model.Theta,
+                omega = balanceChapter ? balance.Omega : pidChapter || speedChapter ? 0 : model.Omega,
+                force = pidChapter ? experience.CodeForce : speedChapter ? speed.AppliedForce : model.Force,
+                disturbanceForce = pidChapter || speedChapter ? 0 : model.DisturbanceForce,
+                netForce = pidChapter ? experience.CodeForce - PidVelocityModel.Drag * experience.CodeV : speedChapter ? speed.NetForce : model.NetForce,
+                time = pidChapter ? experience.CodeTime : speedChapter ? speed.Time : model.Time,
+                stepIndex = pidChapter ? experience.CodeStep : speedChapter ? speed.StepIndex : model.StepIndex,
+                endReason = balanceChapter ? balance.EndReason : experience.Chapter == 5 ? (experience.PositionModel.AtBoundary ? "position_limit" : "") : pidChapter || speedChapter ? "" : model.EndReason,
+                isDragging = !pidChapter && !speedChapter && model.IsDragging,
+                isRunning = pidChapter ? experience.CodeIsRunning : speedChapter ? speed.IsRunning : model.IsRunning,
+                hasFallen = balanceChapter ? balance.LostBalance : !pidChapter && !speedChapter && model.HasFallen,
                 cartScreenPosition = new ScreenPoint { x = cart.x, y = Screen.height - cart.y },
                 panelPixelsScaleX = scaleX, panelPixelsScaleY = scaleY,
                 resetButton = ReadButton(root, "reset-button", origin, scaleX, scaleY),
@@ -202,6 +269,8 @@ namespace ControlLab.UnityPrototype
                     visible = parent.resolvedStyle.display != DisplayStyle.None;
                 values.Add(new ButtonState { name = element.name, found = true, visible = visible,
                     enabled = element.enabledInHierarchy, text = element is TextElement text ? text.text : "",
+                    isButton = element is Button, picksInput = element.pickingMode == PickingMode.Position,
+                    value = element is Slider slider ? slider.value : 0,
                     x = (bound.x - origin.x) * scaleX, y = (bound.y - origin.y) * scaleY,
                     width = bound.width * scaleX, height = bound.height * scaleY,
                     centerX = (bound.center.x - origin.x) * scaleX, centerY = (bound.center.y - origin.y) * scaleY });
@@ -230,6 +299,8 @@ namespace ControlLab.UnityPrototype
             Rect bound = button.worldBound;
             state.text = button.text;
             state.enabled = button.enabledInHierarchy;
+            state.isButton = true;
+            state.picksInput = button.pickingMode == PickingMode.Position;
             state.visible = button.resolvedStyle.display != DisplayStyle.None && button.resolvedStyle.visibility == Visibility.Visible;
             state.x = (bound.x - origin.x) * scaleX;
             state.y = (bound.y - origin.y) * scaleY;

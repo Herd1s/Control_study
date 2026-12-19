@@ -51,9 +51,15 @@ namespace ControlLab.UnityPrototype
             {
                 int concept = progress.concept;
                 bool showExplanation = progress.explanationOpen;
+                int savedChapter = progress.chapter;
+                int savedObservation = progress.observation;
+                bool showObservationExplanation = progress.observationExplanation;
                 EnterFirstChapter();
                 SelectConcept(concept);
                 if (showExplanation) ToggleExplanation();
+                selectedObservation = savedObservation;
+                observationExplanationOpen = showObservationExplanation;
+                SelectChapter(savedChapter);
                 preserveCheckpointOnStudio = false;
             }
             progressReady = true;
@@ -64,7 +70,7 @@ namespace ControlLab.UnityPrototype
         {
             if (settingsPanel == null) return;
             string checkpoint = progress != null && progress.hasProgress && progress.page == "Lesson"
-                ? "第一章 · " + new[] { "动量与惯性", "重力与力矩", "怎样接住" }[progress.concept]
+                ? LessonCatalog.Caption(progress.chapter)
                 : "装扮小车 · 准备出发";
             settingsPanel.SetLearning(RememberProgress, checkpoint, settingsMessage);
             settingsPanel.SetCart(cartName, cartBaseColor, studio?.SkinTexture);
@@ -92,7 +98,7 @@ namespace ControlLab.UnityPrototype
 
         void SetBackgroundEnabled(bool enabled)
         {
-            string[] names = { "topbar", "hero", "footer", "explanation", "studio-root" };
+            string[] names = { "topbar", "hero", "footer", "explanation", "studio-root", "observation-root", "speed-root", "pid-root" };
             foreach (string name in names) overlay.Q<VisualElement>(name)?.SetEnabled(enabled);
             settingsButton.SetEnabled(enabled);
         }
@@ -100,8 +106,12 @@ namespace ControlLab.UnityPrototype
         void OpenSettings()
         {
             if (settingsOpen) return;
+            if (chapter == 3) speedPanel.EndPointerInput();
+            movingByHand = false;
+            SetCourseMenu(false);
             EndDrag();
             settingsOpen = true;
+            pidWeb?.SetVisible(false);
             SetBackgroundEnabled(false);
             UpdateSettingsText();
             settingsPanel.Show();
@@ -174,7 +184,11 @@ namespace ControlLab.UnityPrototype
                 hasProgress = preserve ? progress.hasProgress : true,
                 page = preserve ? progress.page : (stage == ExperienceStage.Studio ? "Studio" : "Lesson"),
                 concept = preserve ? progress.concept : activeConcept,
-                explanationOpen = preserve ? progress.explanationOpen : stage == ExperienceStage.Lesson && explanationOpen
+                explanationOpen = preserve ? progress.explanationOpen : stage == ExperienceStage.Lesson && explanationOpen,
+                chapter = preserve ? progress.chapter : chapter,
+                observation = preserve ? progress.observation : selectedObservation,
+                observationExplanation = preserve ? progress.observationExplanation
+                    : stage == ExperienceStage.Lesson && observationExplanationOpen
             };
             try
             {
@@ -189,10 +203,12 @@ namespace ControlLab.UnityPrototype
         bool SaveSession()
         {
             if (!progressReady) return true;
+            SaveBadges();
             bool appearanceSaved = studio == null || studio.SaveDraft();
             bool progressSaved = SaveLearningProgress();
+            bool codeSaved = SavePidDraft();
             if (!appearanceSaved) SetSettingsMessage("小车装扮未能保存，请检查本机保存目录。");
-            return appearanceSaved && progressSaved;
+            return appearanceSaved && progressSaved && codeSaved;
         }
     }
 }

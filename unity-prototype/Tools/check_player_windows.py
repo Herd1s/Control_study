@@ -202,7 +202,8 @@ def main():
             time.sleep(0.6)
             state = current()
         expect(state["width"] == args.width and state["height"] == args.height, "requested client resolution", [state["width"], state["height"]])
-        for key in ("resetButton", "nudgeButton", "explainButton"):
+        expect(not state["nudgeButton"]["found"], "footer has no nudge button")
+        for key in ("resetButton", "explainButton"):
             button = state[key]
             expect(button["visible"] and button["width"] > 0 and button["height"] >= 40 and button["x"] >= 0 and button["y"] >= 0
                 and button["x"] + button["width"] <= args.width + 1 and button["y"] + button["height"] <= args.height + 1,
@@ -263,7 +264,7 @@ def main():
         while not state["hasFallen"] and time.monotonic() < deadline:
             time.sleep(0.1)
             state = current()
-        expect(state["hasFallen"] and not state["nudgeButton"]["enabled"], "fall state and nudge disabled")
+        expect(state["hasFallen"] and not state["isRunning"], "fallen experiment stops advancing")
         state = click_button("gravityButton")
         vector = state["gravityVector"]
         expect(vector["visible"] and vector["dy"] < 0 and abs(vector["dx"]) < 1e-6
@@ -282,9 +283,6 @@ def main():
 
         state = click_button("resetButton")
         expect(state["x"] == state["theta"] == state["v"] == state["time"] == 0 and not state["isRunning"], "reset returns to upright idle centre")
-        state = click_button("nudgeButton")
-        expect(state["isRunning"] and state["time"] > 0 and abs(state["theta"]) > 0, "nudge button creates a physical disturbance", state["theta"])
-        click_button("resetButton")
         state = current()
         move(state["cartScreenPosition"]["x"], state["cartScreenPosition"]["y"])
         down()

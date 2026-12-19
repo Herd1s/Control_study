@@ -1,0 +1,273 @@
+{
+  "build": {
+    "productId": "controllab-unity",
+    "version": "0.12.0",
+    "platform": "windows-x64",
+    "managedAssemblySha256": "d5d8c1c9247d81d1fe903d6176e3991f0bda82abe95dc503b2f2be0b523332b8",
+    "preview": true,
+    "basePlayerVersion": "0.11.1"
+  },
+  "runtime": {
+    "sources": 32,
+    "assetCount": 25,
+    "matchingFiles": 182,
+    "unityImport": false,
+    "assetManifestSha256": "be636d7006c09b69a4063871587c88eb6726a67a00f7087e5f6d5bacc23610a1",
+    "webViewHostSha256": "246c0092fd1e4a3836c39928111728662ed19033f600bfd24c8f9367fe2e86b4",
+    "hostCppSha256": "82b84251e9e43a9939d9ac3c0eb77c4753b53d8fe2b11bf2cdca268fa04910b9"
+  },
+  "windows": {
+    "scope": "Isolated desktops and temporary profiles. WebView2 software rendering for 5 DOM tests. Default renderer in 4 bookmark launches and 7-lesson rehearsal.",
+    "rehearsal": {
+      "passed": 84,
+      "screen": [
+        800,
+        600
+      ],
+      "instrumented": true,
+      "checks": [
+        "manual lesson starts still",
+        "all lesson cards fit",
+        "reinforcement learning preview occupies a slot without launching a lesson",
+        "slider receives the pointer at its rendered thumb",
+        "held pointer keeps 3 N",
+        "right drive active before release",
+        "slider captured the pointer before release",
+        "release outside clears the request without moving the thumb or resetting the drive",
+        "right returns smoothly to zero while the cart coasts, intermediate frames 11",
+        "manual release after taking over the demo earns only the force badge",
+        "slider receives the pointer at its rendered thumb",
+        "held pointer keeps -3 N",
+        "left drive active before release",
+        "slider captured the pointer before release",
+        "release inside clears the request without moving the thumb or resetting the drive",
+        "left returns smoothly to zero while the cart coasts, intermediate frames 13",
+        "slider receives the pointer at its rendered thumb",
+        "held pointer keeps 4 N",
+        "slider captured the pointer before release",
+        "release inside clears the request without moving the thumb or resetting the drive",
+        "re-grab starts before centre",
+        "slider receives the pointer at its rendered thumb",
+        "held pointer keeps -2 N",
+        "slider captured the pointer before release",
+        "release inside clears the request without moving the thumb or resetting the drive",
+        "reset interrupts spring and stays at rest",
+        "slider receives the pointer at its rendered thumb",
+        "held pointer keeps 2 N",
+        "drag active before Escape",
+        "Escape releases capture and clears the force immediately",
+        "late pointer move after Escape cannot restart the motor",
+        "late pointer up after Escape leaves the thumb centred and the cart coasting",
+        "eight keyboard increments set 0.8 N",
+        "guide pauses motion without clearing the request",
+        "steady speed, rolling wheels and continuous track",
+        "measured force and velocity labels",
+        "braking before reversal",
+        "coasting under drag",
+        "at rest in lesson 1",
+        "upright at reset",
+        "at rest in lesson 2",
+        "chapter without bookmark opens on its first page 4",
+        "viewing the introduction leaves the bookmark empty 4",
+        "at rest in lesson 3",
+        "chapter without bookmark opens on its first page 4",
+        "viewing the introduction leaves the bookmark empty 4",
+        "visiting speed does not mark the position chapter as viewed",
+        "chapter without bookmark opens on its first page 5",
+        "viewing the introduction leaves the bookmark empty 5",
+        "chapter without bookmark opens on its first page 4",
+        "viewing the introduction leaves the bookmark empty 4",
+        "chart controls have separate hit areas 4",
+        "guide and close action fit 4",
+        "Python delivers 30 N through delay and motor without manual slider limits",
+        "Python delivers -30 N through delay and motor without manual slider limits",
+        "manual and Python agree at +0.8 N",
+        "constant force ignores reversed reference",
+        "P control approaches -0.833 m/s",
+        "PID reduces the remaining velocity error",
+        "only the tested force and speed lessons are marked",
+        "chapter without bookmark opens on its first page 5",
+        "viewing the introduction leaves the bookmark empty 5",
+        "next opens parking without executing a draft",
+        "chart controls have separate hit areas 5",
+        "guide and close action fit 5",
+        "park at one metre",
+        "parking awards its own badge and leaves the graph visible",
+        "chapter without bookmark opens on its first page 6",
+        "viewing the introduction leaves the bookmark empty 6",
+        "next opens balance without executing a draft",
+        "chart controls have separate hit areas 6",
+        "guide and close action fit 6",
+        "ten seconds upright and centred",
+        "four earned badges saved without credit for unplayed lessons",
+        "chapter without bookmark opens on its first page 7",
+        "viewing the introduction leaves the bookmark empty 7",
+        "next opens LQR without executing a draft",
+        "chart controls have separate hit areas 7",
+        "guide and close action fit 7",
+        "LQR balances for ten seconds",
+        "LQR badge persisted with manual, speed, position and balance badges",
+        "review stays on the final lesson",
+        "at rest in lesson 3",
+        "free return to a fresh manual experiment"
+      ],
+      "webViewGpuCrashReports": 1
+    },
+    "earlierAttempt": {
+      "lesson": 4,
+      "detail": "The host treated WebView2 GPU process exit as browser failure (0x80004005). Updated handling leaves recovery to WebView2 for GPU exits only."
+    },
+    "playerSessions": [
+      {
+        "chapter": 5,
+        "revisit": false,
+        "bookmark": "positionP",
+        "draftsUnchanged": true,
+        "codeSteps": 7,
+        "visited": [
+          "intro",
+          "outer",
+          "positionP"
+        ]
+      },
+      {
+        "chapter": 6,
+        "revisit": false,
+        "bookmark": "angleP",
+        "draftsUnchanged": true,
+        "codeSteps": 7,
+        "visited": [
+          "intro",
+          "tilt",
+          "angleP"
+        ]
+      },
+      {
+        "chapter": 7,
+        "revisit": false,
+        "bookmark": "lqr",
+        "draftsUnchanged": true,
+        "codeSteps": 8,
+        "visited": [
+          "intro",
+          "state",
+          "weights",
+          "feedback",
+          "lqr"
+        ]
+      },
+      {
+        "chapter": 4,
+        "revisit": false,
+        "bookmark": "constant",
+        "draftsUnchanged": true,
+        "visited": [
+          "intro",
+          "constant"
+        ]
+      },
+      {
+        "chapter": 5,
+        "revisit": true,
+        "bookmark": "positionP",
+        "draftsUnchanged": true,
+        "visited": [
+          "positionP"
+        ]
+      }
+    ],
+    "menu": {
+      "800": 13,
+      "1184": 13
+    },
+    "bookmarks": [
+      {
+        "profile": "new",
+        "visit": 1,
+        "firstPage": "intro",
+        "stepIndex": 0,
+        "running": false
+      },
+      {
+        "profile": "legacy",
+        "visit": 1,
+        "firstPage": "intro",
+        "stepIndex": 0,
+        "running": false
+      },
+      {
+        "profile": "new",
+        "visit": 2,
+        "firstPage": "intro",
+        "stepIndex": 0,
+        "running": false
+      },
+      {
+        "profile": "legacy",
+        "visit": 2,
+        "firstPage": "constant",
+        "stepIndex": 0,
+        "running": false
+      }
+    ]
+  },
+  "browser": {
+    "environment": "Playwright CLI, headless Chrome with simulated Unity bridge, real Monaco and local Pyodide",
+    "browserChecks": 1181,
+    "layout": {
+      "primaryScreens": [
+        "322x399",
+        "402x498",
+        "610x649",
+        "1007x897"
+      ],
+      "screenshots": 140,
+      "interactiveBreakpoints": 16
+    },
+    "controllers": {
+      "exercises": 11,
+      "bundled": 4,
+      "savedExerciseDrafts": 4
+    },
+    "model": "PASS: 2107 PID samples, motor delay, oscillation and deterministic reset",
+    "suites": {
+      "pages": 582,
+      "curve": 75,
+      "intro": 27,
+      "baseline": 42,
+      "curriculum": 27,
+      "controls": 102,
+      "forceRange": 33,
+      "reason": 182,
+      "practice": 58,
+      "trials": 53
+    }
+  },
+  "storage": {
+    "passed": 352,
+    "failed": 0,
+    "total": 352
+  },
+  "balance": {
+    "replays": 16,
+    "durationSeconds": 10,
+    "results": [
+      "-5 deg baseline time_limit    settle~4.54s peakX=0.268m peakAngle=5.52deg effort=14.510N^2s",
+      "-5 deg balanced time_limit    settle~3.88s peakX=0.361m peakAngle=5.34deg effort=2.855N^2s",
+      "-5 deg angle    time_limit    settle~4.66s peakX=0.388m peakAngle=5.34deg effort=2.646N^2s",
+      "-5 deg effort   time_limit    settle~5.86s peakX=0.515m peakAngle=5.42deg effort=2.269N^2s",
+      "5 deg baseline time_limit    settle~4.54s peakX=0.268m peakAngle=5.52deg effort=14.510N^2s",
+      "5 deg balanced time_limit    settle~3.88s peakX=0.361m peakAngle=5.34deg effort=2.855N^2s",
+      "5 deg angle    time_limit    settle~4.66s peakX=0.388m peakAngle=5.34deg effort=2.646N^2s",
+      "5 deg effort   time_limit    settle~5.86s peakX=0.515m peakAngle=5.42deg effort=2.269N^2s",
+      "-8 deg baseline time_limit    settle~4.96s peakX=0.475m peakAngle=9.76deg effort=28.610N^2s",
+      "-8 deg balanced time_limit    settle~4.28s peakX=0.623m peakAngle=8.72deg effort=7.301N^2s",
+      "-8 deg angle    time_limit    settle~5.24s peakX=0.667m peakAngle=8.72deg effort=6.710N^2s",
+      "-8 deg effort   time_limit    settle~6.46s peakX=0.846m peakAngle=8.74deg effort=5.857N^2s",
+      "8 deg baseline time_limit    settle~4.96s peakX=0.475m peakAngle=9.76deg effort=28.610N^2s",
+      "8 deg balanced time_limit    settle~4.28s peakX=0.623m peakAngle=8.72deg effort=7.301N^2s",
+      "8 deg angle    time_limit    settle~5.24s peakX=0.667m peakAngle=8.72deg effort=6.710N^2s",
+      "8 deg effort   time_limit    settle~6.46s peakX=0.846m peakAngle=8.74deg effort=5.857N^2s"
+    ]
+  }
+}

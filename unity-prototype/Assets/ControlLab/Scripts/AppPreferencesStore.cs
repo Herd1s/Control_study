@@ -37,9 +37,13 @@ namespace ControlLab.UnityPrototype
                 return preferences;
             }
 
-            bool legacyIsValid = legacy != null && legacy.version == 1
+            bool legacyIsValid = legacy != null && legacy.version >= 1 && legacy.version <= 6
                 && (legacy.page == "Studio" || legacy.page == "Lesson")
-                && legacy.concept >= 0 && legacy.concept <= 2;
+                && legacy.concept >= 0 && legacy.concept <= 2
+                && legacy.chapter >= 1 && legacy.chapter <= (legacy.version == 6 ? 7 : legacy.version == 5 ? 6 : legacy.version)
+                && legacy.observation >= 0 && legacy.observation <= 2
+                && (legacy.version != 1 || (legacy.chapter == 1 && legacy.observation == 0
+                    && !legacy.observationExplanation));
             preferences = new AppPreferences
             {
                 rememberProgress = !legacyIsValid || legacy.rememberProgress
@@ -54,7 +58,8 @@ namespace ControlLab.UnityPrototype
 
             if (legacyIsValid)
             {
-                // This is the one-time migration from the combined v1 format.
+                // The old flag can arrive as v1/v2/v3 or as a checkpoint already
+                // migrated to v5 in memory by LearningProgressStore.
                 // A new preferences file becomes authoritative on later launches.
                 try { Save(preferences); }
                 catch (IOException)

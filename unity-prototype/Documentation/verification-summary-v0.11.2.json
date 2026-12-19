@@ -1,0 +1,283 @@
+{
+  "build": {
+    "productId": "controllab-unity",
+    "version": "0.11.2",
+    "platform": "windows-x64",
+    "managedAssemblySha256": "c2e54b61c5893b19f3224e5c6a80af73b70fe2104c276ba1b1ae601089101bc5",
+    "preview": true,
+    "basePlayerVersion": "0.11.1"
+  },
+  "runtime": {
+    "sourceFiles": 32,
+    "assetCount": 25,
+    "assetManifestSha256": "8b15b9b2e81cf9dc72b2c8639074cea885ba07219ae567bb831055dea5b1404d",
+    "unityImport": false
+  },
+  "startup": {
+    "scope": "Unmodified local preview, isolated chapter 4 startup",
+    "passed": true,
+    "width": 1184,
+    "height": 808,
+    "chapter": 4,
+    "exercise": "intro",
+    "pidEditorReady": true,
+    "time": 0.0,
+    "isRunning": false,
+    "pidChartSamples": 1,
+    "playerExitCode": 0
+  },
+  "scope": "Separate Windows desktops. Unity UI Toolkit event replay and a WebView2 exercise probe in test copies. No OS mouse input. Startup uses the unmodified preview and an isolated chapter 4 profile.",
+  "course": {
+    "size": [
+      800,
+      600
+    ],
+    "spring": {
+      "right": {
+        "durationSeconds": 0.32049,
+        "samples": 192,
+        "traceSha256": "0b93babccee049e6e22ac65b1b1e4fc971b1d75287e7544e1c5172c90b06984b",
+        "imageHashes": {
+          "held": "597084977a659e4b81d411e57836366df899279923f299da196e6861a1b863bb",
+          "return": "0bb3698bfcbc6cffa75bd1a6d01289ef40fd00e1ea40a075f72dda4de99e75e5",
+          "centre": "7414cc4c469f51a57461226bd610753c70932a6978d8174e5c682cfad824c9b2"
+        }
+      },
+      "left": {
+        "durationSeconds": 0.32034,
+        "samples": 218,
+        "traceSha256": "4d26ba09e0cb221472907a49fc1b0d755601fba8445ff86feb6057eb7aab88b7",
+        "imageHashes": {
+          "held": "a99610195467460fa3a79352b78546d5039143c8a0e686580710d713801ec03a",
+          "return": "7e9432c8913930014a281728de5a48c9694d020dd88079ec6356110fd755c640",
+          "centre": "f9189d4325fdf4223e2336b887e613636c14d370b3d4c177a272430a1c523281"
+        }
+      }
+    },
+    "passed": true,
+    "count": 70,
+    "items": [
+      "manual lesson starts still",
+      "all lesson cards fit",
+      "slider receives the pointer at its rendered thumb",
+      "held pointer keeps 3 N",
+      "right drive active before release",
+      "slider captured the pointer before release",
+      "release outside clears the request without moving the thumb or resetting the drive",
+      "right returns smoothly to zero while the cart coasts, intermediate frames 111",
+      "manual release after taking over the demo earns only the force badge",
+      "slider receives the pointer at its rendered thumb",
+      "held pointer keeps -3 N",
+      "left drive active before release",
+      "slider captured the pointer before release",
+      "release inside clears the request without moving the thumb or resetting the drive",
+      "left returns smoothly to zero while the cart coasts, intermediate frames 119",
+      "slider receives the pointer at its rendered thumb",
+      "held pointer keeps 4 N",
+      "slider captured the pointer before release",
+      "release inside clears the request without moving the thumb or resetting the drive",
+      "re-grab starts before centre",
+      "slider receives the pointer at its rendered thumb",
+      "held pointer keeps -2 N",
+      "slider captured the pointer before release",
+      "release inside clears the request without moving the thumb or resetting the drive",
+      "reset interrupts spring and stays at rest",
+      "slider receives the pointer at its rendered thumb",
+      "held pointer keeps 2 N",
+      "drag active before Escape",
+      "Escape releases capture and clears the force immediately",
+      "late pointer move after Escape cannot restart the motor",
+      "late pointer up after Escape leaves the thumb centred and the cart coasting",
+      "eight keyboard increments set 0.8 N",
+      "guide pauses motion without clearing the request",
+      "steady speed, rolling wheels and continuous track",
+      "measured force and velocity labels",
+      "braking before reversal",
+      "coasting under drag",
+      "at rest in lesson 1",
+      "upright at reset",
+      "at rest in lesson 2",
+      "new speed lesson opens on the introduction with two paths",
+      "ready for Python 5",
+      "ready for Python 4",
+      "speed lesson restores free mode",
+      "ready for Python 4",
+      "chart controls have separate hit areas 4",
+      "guide and close action fit 4",
+      "manual and Python agree at +0.8 N",
+      "constant force ignores reversed reference",
+      "P control approaches -0.833 m/s",
+      "PID reduces the remaining velocity error",
+      "only the tested force and speed lessons are marked",
+      "next opens parking without executing a draft",
+      "chart controls have separate hit areas 5",
+      "guide and close action fit 5",
+      "park at one metre",
+      "parking awards its own badge and leaves the graph visible",
+      "next opens balance without executing a draft",
+      "chart controls have separate hit areas 6",
+      "guide and close action fit 6",
+      "ten seconds upright and centred",
+      "four earned badges saved without credit for unplayed lessons",
+      "next opens LQR without executing a draft",
+      "chart controls have separate hit areas 7",
+      "guide and close action fit 7",
+      "LQR balances for ten seconds",
+      "LQR badge persisted with manual, speed, position and balance badges",
+      "review stays on the final lesson",
+      "at rest in lesson 3",
+      "free return to a fresh manual experiment"
+    ]
+  },
+  "journey": {
+    "passed": true,
+    "count": 34,
+    "items": [
+      "legacy profile opens without credit for skipped lessons",
+      "idle first lesson stays open",
+      "initial course picker reserves title and icons at 216 px",
+      "initial course picker and next button have separate bounds",
+      "holding and releasing without displacement does not earn a completion",
+      "first completion presents stay and advance without opening the menu",
+      "passage course picker reserves title and icons at 234 px",
+      "automatic arrival is upright and stationary after 3.25 seconds",
+      "observation course picker reserves title and icons at 216 px",
+      "observation course picker and next button have separate bounds",
+      "course menu reports one completed lesson",
+      "menu completion state for one",
+      "menu completion state for two",
+      "menu completion state for three",
+      "menu completion state for four",
+      "menu completion state for five",
+      "menu completion state for six",
+      "menu completion state for seven",
+      "repeat course picker reserves title and icons at 234 px",
+      "repeat course picker and next button have separate bounds",
+      "replaying a completed lesson leaves the learner in control",
+      "direct next neither opens a menu nor awards lesson two",
+      "observation saves completion and waits for explicit next",
+      "observation after award course picker reserves title and icons at 234 px",
+      "observation after award course picker and next button have separate bounds",
+      "manual force course picker reserves title and icons at 216 px",
+      "manual force course picker and next button have separate bounds",
+      "watching a demo does not complete later exercises",
+      "slider receives the pointer at its rendered thumb",
+      "held pointer keeps 2 N",
+      "holding forward thrust alone does not award the badge",
+      "slider captured the pointer before release",
+      "release inside clears the request without moving the thumb or resetting the drive",
+      "manual coasting earns only the third badge"
+    ]
+  },
+  "speedPractice": {
+    "runs": {
+      "constant": {
+        "steps": 140,
+        "atPositiveTarget": {
+          "step": 70.0,
+          "time": 1.4000000000000001,
+          "target": 1.0,
+          "velocity": 0.627335784606573,
+          "commanded": 0.8,
+          "delayed": 0.8,
+          "force": 0.7999904261667552
+        },
+        "atNegativeTarget": {
+          "step": 140.0,
+          "time": 2.8000000000000003,
+          "target": -1.0,
+          "velocity": 0.8784067816921143,
+          "commanded": 0.8,
+          "delayed": 0.8,
+          "force": 0.7999999999179049
+        },
+        "minCommand": 0.8,
+        "maxCommand": 0.8
+      },
+      "p": {
+        "steps": 270,
+        "atPositiveTarget": {
+          "step": 135.0,
+          "time": 2.7,
+          "target": 1.0,
+          "velocity": 0.8332602577228582,
+          "commanded": 0.6669861625795637,
+          "delayed": 0.6670367927626821,
+          "force": 0.666952797407894
+        },
+        "atNegativeTarget": {
+          "step": 270.0,
+          "time": 5.4,
+          "target": -1.0,
+          "velocity": -0.8331758776509595,
+          "commanded": -0.6673437259947099,
+          "delayed": -0.6674253916948323,
+          "force": -0.6671506077590138
+        },
+        "minCommand": -6.0,
+        "maxCommand": 4.0
+      }
+    },
+    "lastRestore": {
+      "chapter": 4,
+      "ui": "p",
+      "running": false,
+      "time": 0.0,
+      "error": "",
+      "dimensions": [
+        1366,
+        768
+      ]
+    },
+    "samplesSha256": "3a3eb5f821845377e825cfb93ab3d79a0d493b726d09692e9063f7b1e8b6d630",
+    "passed": true,
+    "count": 24,
+    "items": [
+      "fresh lesson 4 opens on intro at rest",
+      "initial draft matches packaged PID code",
+      "constant autosaves without execution",
+      "constant saved keeps the full PID draft unchanged",
+      "constant switches to lesson 5 at rest",
+      "constant restored by WebView2 without running",
+      "constant return keeps the full PID draft unchanged",
+      "constant at +1 m/s target",
+      "constant at -1 m/s target",
+      "constant remains in its own file",
+      "constant running keeps the full PID draft unchanged",
+      "p autosaves without execution",
+      "p saved keeps the full PID draft unchanged",
+      "p switches to lesson 5 at rest",
+      "p restored by WebView2 without running",
+      "p return keeps the full PID draft unchanged",
+      "p at +1 m/s target",
+      "p at -1 m/s target",
+      "p remains in its own file",
+      "p running keeps the full PID draft unchanged",
+      "p switches to lesson 5 at rest",
+      "p restored by WebView2 without running",
+      "p return keeps the full PID draft unchanged",
+      "both entry exercises remain independent after chapter changes"
+    ]
+  },
+  "browser": {
+    "environment": "Playwright CLI, headless Chrome with simulated Unity bridge, real Monaco and local Pyodide",
+    "passed": true,
+    "count": 159,
+    "suites": {
+      "baseline": 42,
+      "curriculum": 27,
+      "trials": 39,
+      "practice": 51
+    }
+  },
+  "mediaSha256": {
+    "speed-practice-intro.png": "f130907bbe6fbd9e6c233f8bc6f6f349942bf8c75f72b71257aa193ca8d2f6f7",
+    "speed-practice-constant.png": "160ab46e47f62de7f627b6a5f7f49b3fd0d816f63a1d1aa1476d304dc67329f9",
+    "speed-practice-p.png": "364e50ad19f9ee1b842fd7ec08a30a98f4ab21e38fd166eaa309e3d461e282d9",
+    "spring-slider.mp4": "98b83763bb2746d1909c258beb9bf588f6a754a6a36fe4c596561e8a52a278f7"
+  },
+  "limitations": [
+    "Uses 0.11.1 Unity Player and serialized assets with newly compiled runtime and bundled editor. No installer test.",
+    "One earlier full course run had a WebView2 startup failure (0x80004005). The run on a shorter test path using the same runtime passed. Cause unknown."
+  ]
+}

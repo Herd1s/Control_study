@@ -1,0 +1,145 @@
+{
+  "date": "2026-11-22",
+  "version": "0.3.0",
+  "unityVersion": "6000.5.7f1",
+  "reportPathBase": "Documentation directory",
+  "releaseState": "local-unpublished",
+  "windowsPlayerBuilt": true,
+  "finalBuildLog": "../Logs/build-20261122-222248.log",
+  "managedAssemblySha256": "6662270ac7a94932ec40b1df3295e6df16d691bebf738413244de746a4af654f",
+  "sourceCheck": {
+    "runtimeFiles": 18,
+    "editorFiles": 3,
+    "passed": true,
+    "workingSourcesStillMatch": true,
+    "report": "../Logs/Verification/source-check/result.json"
+  },
+  "playerInteractionChecks": [
+    {
+      "scope": "chapter-two-800x600",
+      "passed": true,
+      "checks": 59,
+      "sessions": 4,
+      "runtimeErrorCount": 0,
+      "report": "../Logs/Verification/chapter-two-800x600/result.json"
+    },
+    {
+      "scope": "chapter-two-1366x768",
+      "passed": true,
+      "checks": 59,
+      "sessions": 4,
+      "runtimeErrorCount": 0,
+      "report": "../Logs/Verification/chapter-two-1366x768/result.json"
+    },
+    {
+      "scope": "settings-800x600",
+      "passed": true,
+      "checks": 44,
+      "sessions": 5,
+      "runtimeErrorCount": 0,
+      "report": "../Logs/Verification/settings-800x600/result.json"
+    },
+    {
+      "scope": "player-1366x768",
+      "passed": true,
+      "checks": 28,
+      "sessions": 1,
+      "runtimeErrorCount": 0,
+      "report": "../Logs/Verification/player-1366x768/result.json"
+    }
+  ],
+  "totalPlayerInteractionChecks": 190,
+  "preferencesCheck": {
+    "passed": true,
+    "checks": 74,
+    "report": "../Logs/Verification/chapter-two-progress-check/result.json"
+  },
+  "updaterContracts": {
+    "passed": true,
+    "checks": 46,
+    "report": "../Logs/Verification/update-check/result.json"
+  },
+  "liveGitHubCheck": {
+    "state": "UpToDate",
+    "status": "当前版本高于公开版本，无需更新。",
+    "availableVersion": "",
+    "networkSuccess": true
+  },
+  "dotnetPhysicsReplay": {
+    "passed": true,
+    "runtime": ".NET 9.0.14",
+    "utc": "2026-11-22T14:20:50.7281678Z",
+    "fixturePath": "../Tools/PhysicsCheck/Fixtures/physics-golden.json",
+    "modelSha256": "777dc0d730760352afdd531fe2ee839c922e08bb0acf35b29b2cc98e9bf21b77",
+    "tolerance": 1e-10,
+    "cases": 19,
+    "operations": 3848,
+    "numericComparisons": 30784,
+    "lifecycleComparisons": 19240,
+    "invariantChecks": 7,
+    "maxAbsoluteError": 0,
+    "worstLocation": "none",
+    "failure": ""
+  },
+  "physicsModelUnchanged": true,
+  "unityEditorPhysicsRerun": false,
+  "installerPackage": {
+    "utc": "2026-11-22T14:30:28.998358+00:00",
+    "passed": true,
+    "buildShell": "Windows PowerShell 5.1",
+    "version": "0.3.0",
+    "installer": "../Builds/Releases/0.3.0/ControlLab-Unity-Setup-0.3.0.exe",
+    "installerBytes": 25665441,
+    "installerSha256": "d9dd54c47279388c98b36fb221c604b107b5a1ce83ec87ed431643bb237580e8",
+    "portableZip": "../Builds/Releases/0.3.0/ControlLab-Unity-Portable-0.3.0-windows-x64.zip",
+    "portableBytes": 34964507,
+    "portableEntryCount": 153,
+    "portableRuntimeSha256": "6662270ac7a94932ec40b1df3295e6df16d691bebf738413244de746a4af654f",
+    "buildRuntimeSha256": "6662270ac7a94932ec40b1df3295e6df16d691bebf738413244de746a4af654f",
+    "manifestMatchesInstaller": true,
+    "checksums": [
+      {
+        "name": "ControlLab-Unity-Setup-0.3.0.exe",
+        "sha256": "d9dd54c47279388c98b36fb221c604b107b5a1ce83ec87ed431643bb237580e8",
+        "passed": true
+      },
+      {
+        "name": "ControlLab-Unity-Portable-0.3.0-windows-x64.zip",
+        "sha256": "2ed5eeeb195339eff648ea0a70958ed3a431b800efb4b013ea4fea4f26e03bd5",
+        "passed": true
+      },
+      {
+        "name": "unity-update.json",
+        "sha256": "cdd1067a45df195e70e8b57f14ea1e47a4f6c7e2a38925ab528d3008eb730ed5",
+        "passed": true
+      }
+    ],
+    "published": false
+  },
+  "installerRuntimeValidationRerun": false,
+  "publicUnityReleasePublished": false,
+  "remoteDownloadInstallRoundTripVerified": false,
+  "screenshotSource": "Unity ScreenCapture, real Windows Player",
+  "screenshots": [
+    "chapter-two.png",
+    "chapter-two-compact.png",
+    "chapter-two-angle.png"
+  ],
+  "historicalSummary": "verification-summary-v0.2.0.json",
+  "notes": "Local chapter two build. The 190 UI, 74 storage, and 46 updater checks ran against current sources. Live API check correctly reports this local 0.3.0 as newer than public 0.2.0. Local package checks verify manifest, SHA256, ZIP integrity and matching assembly. Installer execution and online install round-trip were not repeated for 0.3.0; the historical 0.2.0 results are not current-version validation. Learning schema v1 loads into v2 without changing the file until an explicit save; 0.2.0 cannot read v2 saves.",
+  "labelOnlyFollowUp": {
+    "date": "2026-11-22",
+    "buttonText": "重置",
+    "scope": "Reset button wording only; prior complete interaction results retained, not rerun.",
+    "sourceCheckPassed": true,
+    "windowsPlayerBuilt": true,
+    "buildLog": "../Logs/build-20261122-224855.log",
+    "managedAssemblySha256": "7557a1559be028f219a0ff9ede7378e7eea1e9366d81104ea8b15f9baf8599f1",
+    "previewLabelVerified": true,
+    "installerManifestAndChecksumsVerified": true,
+    "portableAssemblyMatches": true,
+    "installerBytes": 25668024,
+    "installerSha256": "ff6f63024a969bed9129e0938e769e352865b429a90e64792a635fa3cd7b65b3",
+    "published": false
+  }
+}

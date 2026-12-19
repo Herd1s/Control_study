@@ -1,0 +1,143 @@
+{
+  "version": "0.9.0",
+  "verifiedUtc": "2026-12-12T08:43:12.112700+00:00",
+  "buildInfo": {
+    "productId": "controllab-unity",
+    "version": "0.9.0",
+    "platform": "windows-x64",
+    "managedAssemblySha256": "cf866977790d0eb75375637d73af12275546c14cce431607d991cde972331b28"
+  },
+  "sourceCheck": {
+    "passed": true,
+    "files": [
+      32,
+      3
+    ]
+  },
+  "shippingPlayer": {
+    "passed": true,
+    "scope": "Isolated saved first lesson restored by unmodified Windows Player. No desktop input.",
+    "playerExitCode": 0,
+    "chapter": 1,
+    "completedLessons": 1,
+    "nextVisible": true,
+    "screenshotSha256": "b3403bff96c3bbe50dc1d6e2f8abaaefdc35533191b6d54691d978780be99c00"
+  },
+  "scope": "Independent test builds run UI Toolkit events and the application drag handlers without desktop input. Two sizes plus the settings and stay-in-lesson branch. Real profile untouched.",
+  "isolatedRehearsals": [
+    {
+      "suite": "journey",
+      "render": [
+        800,
+        600
+      ],
+      "passed": true,
+      "updatedUtc": "2026-12-12T08:37:01.293651+00:00",
+      "qaAssemblySha256": "9b141b216d2cc0295479a6bcb4ff303475ea7e130f1f816598c0edd069d32406",
+      "runtimeCount": 32,
+      "playerExitCode": 0,
+      "runtimeErrorLines": [],
+      "sourcesUnchanged": true,
+      "checksPassed": 30,
+      "savedMask": 7,
+      "screenshotCount": 6
+    },
+    {
+      "suite": "journey",
+      "render": [
+        1366,
+        768
+      ],
+      "passed": true,
+      "updatedUtc": "2026-12-12T08:36:59.016328+00:00",
+      "qaAssemblySha256": "9b141b216d2cc0295479a6bcb4ff303475ea7e130f1f816598c0edd069d32406",
+      "runtimeCount": 32,
+      "playerExitCode": 0,
+      "runtimeErrorLines": [],
+      "sourcesUnchanged": true,
+      "checksPassed": 30,
+      "savedMask": 7,
+      "screenshotCount": 6
+    },
+    {
+      "suite": "journey-stay",
+      "render": [
+        800,
+        600
+      ],
+      "passed": true,
+      "updatedUtc": "2026-12-12T08:36:56.546684+00:00",
+      "qaAssemblySha256": "9b141b216d2cc0295479a6bcb4ff303475ea7e130f1f816598c0edd069d32406",
+      "runtimeCount": 32,
+      "playerExitCode": 0,
+      "runtimeErrorLines": [],
+      "sourcesUnchanged": true,
+      "checksPassed": 12,
+      "savedMask": 1,
+      "screenshotCount": 4
+    },
+    {
+      "suite": "force",
+      "render": [
+        800,
+        600
+      ],
+      "passed": true,
+      "updatedUtc": "2026-12-12T08:39:16.233631+00:00",
+      "qaAssemblySha256": "0446b232dc5d86e4f5edf854f1a8af9622e55a28d70f35c90280a2c9a94f06c3",
+      "runtimeCount": 32,
+      "playerExitCode": 0,
+      "runtimeErrorLines": [],
+      "sourcesUnchanged": true,
+      "checksPassed": 35,
+      "savedMask": 60,
+      "screenshotCount": 10
+    },
+    {
+      "suite": "force",
+      "render": [
+        1366,
+        768
+      ],
+      "passed": true,
+      "updatedUtc": "2026-12-12T08:41:53.808375+00:00",
+      "qaAssemblySha256": "0446b232dc5d86e4f5edf854f1a8af9622e55a28d70f35c90280a2c9a94f06c3",
+      "runtimeCount": 32,
+      "playerExitCode": 0,
+      "runtimeErrorLines": [],
+      "sourcesUnchanged": true,
+      "checksPassed": 35,
+      "savedMask": 60,
+      "screenshotCount": 10
+    }
+  ],
+  "badgeStorage": {
+    "passed": true,
+    "checks": [
+      "new profile loads zero without a write",
+      "first and sixth lessons survive stale writes and zero",
+      "invalid bits rejected atomically",
+      "backup includes the last award",
+      "read-only recovery from truncated primary",
+      "explicit repair preserves damaged bytes and merges backup",
+      "merge independently surviving copies",
+      "unknown version and invalid saved bits cannot award badges",
+      "duplicate keys and oversized files rejected",
+      "concurrent saves preserve six awards",
+      "v5 checkpoint unchanged and no abandoned temporary files",
+      "unwritable directory fails with IOException"
+    ]
+  },
+  "interruption": "One earlier concurrent run reported WebView2 process exit 0x80004005. Cause unknown. Subsequent single runs passed at 800x600 and 1366x768.",
+  "media": {
+    "source": "Unity rehearsal, 199 rendered frames, timing aligned to the in-app transition.",
+    "sha256": {
+      "first-to-second.mp4": "37e6595aae1aa6d9497f50544dafe3181d61cbf3ab94ff1155f456e32c07dbb6",
+      "journey-clear.png": "2506aa7c15b71e891e7670998a8684b5ed33a8bebd7d6f7a584c399b82abe349",
+      "journey-second.png": "4349b173717e98b628b7225e0bc71a41eafed4a873968f8362a7255ec3898c70",
+      "course-menu-v09.png": "0beaad37c7c7c00b7673505fe5a1e894d16445e9cd9b01659c8756411da32772"
+    }
+  },
+  "published": false,
+  "installerBuilt": false
+}

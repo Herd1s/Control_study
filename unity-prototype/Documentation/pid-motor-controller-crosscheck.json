@@ -1,0 +1,791 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "case": "p-4",
+      "passed": true,
+      "maxAbsoluteDifference": {
+        "velocity": 0.0,
+        "position": 0.0,
+        "force": 0.0,
+        "command": 0.0,
+        "commanded": 0.0,
+        "delayed": 0.0
+      },
+      "samples": 1500
+    },
+    {
+      "case": "p-30",
+      "passed": true,
+      "maxAbsoluteDifference": {
+        "velocity": 0.0,
+        "position": 0.0,
+        "force": 0.0,
+        "command": 0.0,
+        "commanded": 0.0,
+        "delayed": 0.0
+      },
+      "samples": 1500
+    },
+    {
+      "case": "p-50",
+      "passed": true,
+      "maxAbsoluteDifference": {
+        "velocity": 0.0,
+        "position": 0.0,
+        "force": 0.0,
+        "command": 0.0,
+        "commanded": 0.0,
+        "delayed": 0.0
+      },
+      "samples": 1500
+    },
+    {
+      "case": "p-100",
+      "passed": true,
+      "maxAbsoluteDifference": {
+        "velocity": 0.0,
+        "position": 0.0,
+        "force": 0.0,
+        "command": 0.0,
+        "commanded": 0.0,
+        "delayed": 0.0
+      },
+      "samples": 1500
+    },
+    {
+      "case": "p-120",
+      "passed": true,
+      "maxAbsoluteDifference": {
+        "velocity": 0.0,
+        "position": 0.0,
+        "force": 0.0,
+        "command": 0.0,
+        "commanded": 0.0,
+        "delayed": 0.0
+      },
+      "samples": 1500
+    },
+    {
+      "case": "p-200",
+      "passed": true,
+      "maxAbsoluteDifference": {
+        "velocity": 0.0,
+        "position": 0.0,
+        "force": 0.0,
+        "command": 0.0,
+        "commanded": 0.0,
+        "delayed": 0.0
+      },
+      "samples": 1500
+    },
+    {
+      "case": "p-1000",
+      "passed": true,
+      "maxAbsoluteDifference": {
+        "velocity": 0.0,
+        "position": 0.0,
+        "force": 0.0,
+        "command": 0.0,
+        "commanded": 0.0,
+        "delayed": 0.0
+      },
+      "samples": 1500
+    },
+    {
+      "case": "default-pid",
+      "passed": true,
+      "maxAbsoluteDifference": {
+        "velocity": 0.0,
+        "position": 0.0,
+        "force": 0.0,
+        "command": 0.0,
+        "commanded": 0.0,
+        "delayed": 0.0
+      },
+      "samples": 1500
+    },
+    {
+      "case": "pi-4-30",
+      "passed": true,
+      "maxAbsoluteDifference": {
+        "velocity": 0.0,
+        "position": 0.0,
+        "force": 0.0,
+        "command": 0.0,
+        "commanded": 0.0,
+        "delayed": 0.0
+      },
+      "samples": 1500
+    },
+    {
+      "case": "pi-4-50",
+      "passed": true,
+      "maxAbsoluteDifference": {
+        "velocity": 0.0,
+        "position": 0.0,
+        "force": 0.0,
+        "command": 0.0,
+        "commanded": 0.0,
+        "delayed": 0.0
+      },
+      "samples": 1500
+    },
+    {
+      "case": "pi-30-30",
+      "passed": true,
+      "maxAbsoluteDifference": {
+        "velocity": 0.0,
+        "position": 0.0,
+        "force": 0.0,
+        "command": 0.0,
+        "commanded": 0.0,
+        "delayed": 0.0
+      },
+      "samples": 1500
+    },
+    {
+      "case": "pi-30-50",
+      "passed": true,
+      "maxAbsoluteDifference": {
+        "velocity": 0.0,
+        "position": 0.0,
+        "force": 0.0,
+        "command": 0.0,
+        "commanded": 0.0,
+        "delayed": 0.0
+      },
+      "samples": 1500
+    },
+    {
+      "case": "pid-4-2-1",
+      "passed": true,
+      "maxAbsoluteDifference": {
+        "velocity": 0.0,
+        "position": 0.0,
+        "force": 0.0,
+        "command": 0.0,
+        "commanded": 0.0,
+        "delayed": 0.0
+      },
+      "samples": 1500
+    },
+    {
+      "case": "pid-4-2-5",
+      "passed": true,
+      "maxAbsoluteDifference": {
+        "velocity": 0.0,
+        "position": 0.0,
+        "force": 0.0,
+        "command": 0.0,
+        "commanded": 0.0,
+        "delayed": 0.0
+      },
+      "samples": 1500
+    },
+    {
+      "case": "pd-30-1",
+      "passed": true,
+      "maxAbsoluteDifference": {
+        "velocity": 0.0,
+        "position": 0.0,
+        "force": 0.0,
+        "command": 0.0,
+        "commanded": 0.0,
+        "delayed": 0.0
+      },
+      "samples": 1500
+    },
+    {
+      "case": "pd-30-5",
+      "passed": true,
+      "maxAbsoluteDifference": {
+        "velocity": 0.0,
+        "position": 0.0,
+        "force": 0.0,
+        "command": 0.0,
+        "commanded": 0.0,
+        "delayed": 0.0
+      },
+      "samples": 1500
+    },
+    {
+      "case": "p-30-negative",
+      "passed": true,
+      "maxAbsoluteDifference": {
+        "velocity": 0.0,
+        "position": 0.0,
+        "force": 0.0,
+        "command": 0.0,
+        "commanded": 0.0,
+        "delayed": 0.0
+      },
+      "samples": 1500
+    },
+    {
+      "case": "p-30-reverse",
+      "passed": true,
+      "maxAbsoluteDifference": {
+        "velocity": 0.0,
+        "position": 0.0,
+        "force": 0.0,
+        "command": 0.0,
+        "commanded": 0.0,
+        "delayed": 0.0
+      },
+      "samples": 1500
+    },
+    {
+      "case": "default-pid-reverse",
+      "passed": true,
+      "maxAbsoluteDifference": {
+        "velocity": 0.0,
+        "position": 0.0,
+        "force": 0.0,
+        "command": 0.0,
+        "commanded": 0.0,
+        "delayed": 0.0
+      },
+      "samples": 1500
+    },
+    {
+      "case": "constant-6N",
+      "passed": true,
+      "maxAbsoluteDifference": {
+        "velocity": 0.0,
+        "position": 0.0,
+        "force": 0.0,
+        "command": 0.0,
+        "commanded": 0.0,
+        "delayed": 0.0
+      },
+      "samples": 1500
+    },
+    {
+      "case": "constant-negative-6N",
+      "passed": true,
+      "maxAbsoluteDifference": {
+        "velocity": 0.0,
+        "position": 0.0,
+        "force": 0.0,
+        "command": 0.0,
+        "commanded": 0.0,
+        "delayed": 0.0
+      },
+      "samples": 1500
+    },
+    {
+      "case": "constant-million-N",
+      "passed": true,
+      "maxAbsoluteDifference": {
+        "velocity": 0.0,
+        "position": 0.0,
+        "force": 0.0,
+        "command": 0.0,
+        "commanded": 0.0,
+        "delayed": 0.0
+      },
+      "samples": 1500
+    },
+    {
+      "case": "zero-force",
+      "passed": true,
+      "maxAbsoluteDifference": {
+        "velocity": 0.0,
+        "position": 0.0,
+        "force": 0.0,
+        "command": 0.0,
+        "commanded": 0.0,
+        "delayed": 0.0
+      },
+      "samples": 1500
+    },
+    {
+      "case": "coast-after-2-seconds",
+      "passed": true,
+      "maxAbsoluteDifference": {
+        "velocity": 0.0,
+        "position": 0.0,
+        "force": 0.0,
+        "command": 0.0,
+        "commanded": 0.0,
+        "delayed": 0.0
+      },
+      "samples": 1500
+    }
+  ],
+  "caseCount": 24,
+  "sampleCount": 36000,
+  "physicalModel": "Separate analytic motor+velocity+position ZOH solver and list FIFO; actual default_pid.py executed in CPython. Independent fine-step coupled RK4 validation is recorded separately by PidCheck.",
+  "plant": {
+    "dt": 0.02,
+    "mass": 1,
+    "drag": 0.8,
+    "maxForce": 6,
+    "motorTimeConstant": 0.12,
+    "controlDelaySteps": 2,
+    "controlDelaySeconds": 0.04,
+    "equations": "tau*F'=u_delayed-F; m*v'=F-b*v; x'=v",
+    "parameterBasis": "representative teaching drive response; not identified from a physical cart or TITA"
+  },
+  "pythonSourceSha256": "d74dea70699530ca32e6dcbb55de966627d5e763319aa9de58224a2240fbf0a7",
+  "sourceModelReportSha256": "acb2966683c4d1467b36af1da80fd3362b10a244fe6751f982c0835f5da4b835",
+  "eightSecondSummaries": [
+    {
+      "case": "p-4",
+      "at8Seconds": {
+        "time": 8.0,
+        "v": 0.8333333333334275,
+        "target": 1,
+        "force": 0.6666666666685435,
+        "commanded": 0.6666666666664471,
+        "delayed": 0.6666666666668464
+      },
+      "first8Seconds": {
+        "min": 0.0,
+        "max": 0.9228285073238687
+      },
+      "last2Of8Seconds": {
+        "min": 0.8333333331636755,
+        "max": 0.8333333335022047
+      }
+    },
+    {
+      "case": "p-30",
+      "at8Seconds": {
+        "time": 8.0,
+        "v": 1.196037785753221,
+        "target": 1,
+        "force": -1.364820163498349,
+        "commanded": -6,
+        "delayed": -6
+      },
+      "first8Seconds": {
+        "min": 0.0,
+        "max": 1.340821721320047
+      },
+      "last2Of8Seconds": {
+        "min": 0.6562106565261716,
+        "max": 1.2554028001993478
+      }
+    },
+    {
+      "case": "p-50",
+      "at8Seconds": {
+        "time": 8.0,
+        "v": 1.106245331343606,
+        "target": 1,
+        "force": 4.818531949409873,
+        "commanded": -1.434732792327964,
+        "delayed": 5.8073704519051805
+      },
+      "first8Seconds": {
+        "min": 0.0,
+        "max": 1.3518290189762387
+      },
+      "last2Of8Seconds": {
+        "min": 0.6232826456781243,
+        "max": 1.2859444349186901
+      }
+    },
+    {
+      "case": "p-100",
+      "at8Seconds": {
+        "time": 8.0,
+        "v": 0.8930493951228983,
+        "target": 1,
+        "force": 4.160335477442228,
+        "commanded": 6,
+        "delayed": 6
+      },
+      "first8Seconds": {
+        "min": 0.0,
+        "max": 1.3620192216746068
+      },
+      "last2Of8Seconds": {
+        "min": 0.6079245239525186,
+        "max": 1.2931698706471049
+      }
+    },
+    {
+      "case": "p-120",
+      "at8Seconds": {
+        "time": 8.0,
+        "v": 0.8293408966114755,
+        "target": 1,
+        "force": 3.9000326352497563,
+        "commanded": 6,
+        "delayed": 6
+      },
+      "first8Seconds": {
+        "min": 0.0,
+        "max": 1.3617282783353812
+      },
+      "last2Of8Seconds": {
+        "min": 0.6060335351450782,
+        "max": 1.3012787348242256
+      }
+    },
+    {
+      "case": "p-200",
+      "at8Seconds": {
+        "time": 8.0,
+        "v": 0.7417381997390057,
+        "target": 1,
+        "force": 3.2292890230079014,
+        "commanded": 6,
+        "delayed": 6
+      },
+      "first8Seconds": {
+        "min": 0.0,
+        "max": 1.3530643289089768
+      },
+      "last2Of8Seconds": {
+        "min": 0.6069346365346759,
+        "max": 1.30151117442412
+      }
+    },
+    {
+      "case": "p-1000",
+      "at8Seconds": {
+        "time": 8.0,
+        "v": 1.0097595136737922,
+        "target": 1,
+        "force": 4.614141932131867,
+        "commanded": 6,
+        "delayed": 6
+      },
+      "first8Seconds": {
+        "min": 0.0,
+        "max": 1.3530643289089768
+      },
+      "last2Of8Seconds": {
+        "min": 0.6043379005823158,
+        "max": 1.3003950425757353
+      }
+    },
+    {
+      "case": "default-pid",
+      "at8Seconds": {
+        "time": 8.0,
+        "v": 0.998370769854675,
+        "target": 1,
+        "force": 0.7994579081418255,
+        "commanded": 0.7994954944414884,
+        "delayed": 0.7994859752922274
+      },
+      "first8Seconds": {
+        "min": 0.0,
+        "max": 1.0108229184798765
+      },
+      "last2Of8Seconds": {
+        "min": 0.995890155553872,
+        "max": 0.998370769854675
+      }
+    },
+    {
+      "case": "pi-4-30",
+      "at8Seconds": {
+        "time": 8.0,
+        "v": 0.1882506914268986,
+        "target": 1,
+        "force": 1.1064499176459686,
+        "commanded": 5.022278840494377,
+        "delayed": 4.017645540766578
+      },
+      "first8Seconds": {
+        "min": 0.0,
+        "max": 1.787148453734314
+      },
+      "last2Of8Seconds": {
+        "min": 0.17038813027750827,
+        "max": 1.758574709033558
+      }
+    },
+    {
+      "case": "pi-4-50",
+      "at8Seconds": {
+        "time": 8.0,
+        "v": 1.7759459322986888,
+        "target": 1,
+        "force": 0.7316228211378437,
+        "commanded": -4.729993622643613,
+        "delayed": -3.068403301468654
+      },
+      "first8Seconds": {
+        "min": -0.004207944061375896,
+        "max": 1.7831036944484164
+      },
+      "last2Of8Seconds": {
+        "min": 0.02001422440825354,
+        "max": 1.7831036944484164
+      }
+    },
+    {
+      "case": "pi-30-30",
+      "at8Seconds": {
+        "time": 8.0,
+        "v": 1.2101647801326847,
+        "target": 1,
+        "force": 3.0740214279478706,
+        "commanded": -5.128782125297257,
+        "delayed": -0.980313607196575
+      },
+      "first8Seconds": {
+        "min": 0.0,
+        "max": 1.3434638155869632
+      },
+      "last2Of8Seconds": {
+        "min": 0.637794439787373,
+        "max": 1.2583675299318215
+      }
+    },
+    {
+      "case": "pi-30-50",
+      "at8Seconds": {
+        "time": 8.0,
+        "v": 1.0439540426454021,
+        "target": 1,
+        "force": 4.494834938070768,
+        "commanded": 0.9898285286264772,
+        "delayed": 4.937878073528962
+      },
+      "first8Seconds": {
+        "min": 0.0,
+        "max": 1.3452248098695199
+      },
+      "last2Of8Seconds": {
+        "min": 0.6309936603076454,
+        "max": 1.2644735749088558
+      }
+    },
+    {
+      "case": "pid-4-2-1",
+      "at8Seconds": {
+        "time": 8.0,
+        "v": 1.0015271370518144,
+        "target": 1,
+        "force": 0.8004002914734372,
+        "commanded": 0.8003683883338025,
+        "delayed": 0.8003764043947672
+      },
+      "first8Seconds": {
+        "min": 0.0,
+        "max": 1.023505402019169
+      },
+      "last2Of8Seconds": {
+        "min": 1.0015271370518144,
+        "max": 1.0044276568701196
+      }
+    },
+    {
+      "case": "pid-4-2-5",
+      "at8Seconds": {
+        "time": 8.0,
+        "v": 1.0836325849330168,
+        "target": 1,
+        "force": 0.325850415810347,
+        "commanded": -3.6131091682630427,
+        "delayed": -6
+      },
+      "first8Seconds": {
+        "min": 0.0,
+        "max": 1.0917314311662798
+      },
+      "last2Of8Seconds": {
+        "min": 0.9743970329579064,
+        "max": 1.0917314311662798
+      }
+    },
+    {
+      "case": "pd-30-1",
+      "at8Seconds": {
+        "time": 8.0,
+        "v": 0.9740226517401629,
+        "target": 1,
+        "force": 0.7794082913058259,
+        "commanded": 0.7792808252361427,
+        "delayed": 0.7795444150016329
+      },
+      "first8Seconds": {
+        "min": 0.0,
+        "max": 1.1911849853696048
+      },
+      "last2Of8Seconds": {
+        "min": 0.9738962331604041,
+        "max": 0.974128908015915
+      }
+    },
+    {
+      "case": "pd-30-5",
+      "at8Seconds": {
+        "time": 8.0,
+        "v": 0.875103912464592,
+        "target": 1,
+        "force": -0.046645238033410585,
+        "commanded": 6,
+        "delayed": 6
+      },
+      "first8Seconds": {
+        "min": 0.0,
+        "max": 1.0087580116845176
+      },
+      "last2Of8Seconds": {
+        "min": 0.8678744802227905,
+        "max": 1.008556284444751
+      }
+    },
+    {
+      "case": "p-30-negative",
+      "at8Seconds": {
+        "time": 8.0,
+        "v": -1.196037785753221,
+        "target": -1,
+        "force": 1.364820163498349,
+        "commanded": 6,
+        "delayed": 6
+      },
+      "first8Seconds": {
+        "min": -1.340821721320047,
+        "max": 0.0
+      },
+      "last2Of8Seconds": {
+        "min": -1.2554028001993478,
+        "max": -0.6562106565261716
+      }
+    },
+    {
+      "case": "p-30-reverse",
+      "at8Seconds": {
+        "time": 8.0,
+        "v": 1.196037785753221,
+        "target": 1,
+        "force": -1.364820163498349,
+        "commanded": -6,
+        "delayed": -6
+      },
+      "first8Seconds": {
+        "min": 0.0,
+        "max": 1.340821721320047
+      },
+      "last2Of8Seconds": {
+        "min": 0.6562106565261716,
+        "max": 1.2554028001993478
+      }
+    },
+    {
+      "case": "default-pid-reverse",
+      "at8Seconds": {
+        "time": 8.0,
+        "v": 0.998370769854675,
+        "target": 1,
+        "force": 0.7994579081418255,
+        "commanded": 0.7994954944414884,
+        "delayed": 0.7994859752922274
+      },
+      "first8Seconds": {
+        "min": 0.0,
+        "max": 1.0108229184798765
+      },
+      "last2Of8Seconds": {
+        "min": 0.995890155553872,
+        "max": 0.998370769854675
+      }
+    },
+    {
+      "case": "constant-6N",
+      "at8Seconds": {
+        "time": 8.0,
+        "v": 7.485766701018095,
+        "target": 1,
+        "force": 5.999999999999997,
+        "commanded": 6,
+        "delayed": 6
+      },
+      "first8Seconds": {
+        "min": 0.0,
+        "max": 7.485766701018095
+      },
+      "last2Of8Seconds": {
+        "min": 7.4306210006901665,
+        "max": 7.485766701018095
+      }
+    },
+    {
+      "case": "constant-negative-6N",
+      "at8Seconds": {
+        "time": 8.0,
+        "v": -7.485766701018095,
+        "target": -1,
+        "force": -5.999999999999997,
+        "commanded": -6,
+        "delayed": -6
+      },
+      "first8Seconds": {
+        "min": -7.485766701018095,
+        "max": 0.0
+      },
+      "last2Of8Seconds": {
+        "min": -7.485766701018095,
+        "max": -7.4306210006901665
+      }
+    },
+    {
+      "case": "constant-million-N",
+      "at8Seconds": {
+        "time": 8.0,
+        "v": 7.485766701018095,
+        "target": 1,
+        "force": 5.999999999999997,
+        "commanded": 6,
+        "delayed": 6
+      },
+      "first8Seconds": {
+        "min": 0.0,
+        "max": 7.485766701018095
+      },
+      "last2Of8Seconds": {
+        "min": 7.4306210006901665,
+        "max": 7.485766701018095
+      }
+    },
+    {
+      "case": "zero-force",
+      "at8Seconds": {
+        "time": 8.0,
+        "v": 0.0,
+        "target": 1,
+        "force": 0.0,
+        "commanded": 0.0,
+        "delayed": 0.0
+      },
+      "first8Seconds": {
+        "min": 0.0,
+        "max": 0.0
+      },
+      "last2Of8Seconds": {
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    {
+      "case": "coast-after-2-seconds",
+      "at8Seconds": {
+        "time": 8.0,
+        "v": 0.05626469238158651,
+        "target": 1,
+        "force": 1.6150722583059582e-21,
+        "commanded": 0.0,
+        "delayed": 0.0
+      },
+      "first8Seconds": {
+        "min": 0.0,
+        "max": 5.842213553609722
+      },
+      "last2Of8Seconds": {
+        "min": 0.05626469238158651,
+        "max": 0.2742574338438606
+      }
+    }
+  ]
+}

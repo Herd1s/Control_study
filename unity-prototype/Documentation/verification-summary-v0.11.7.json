@@ -1,0 +1,423 @@
+{
+  "build": {
+    "productId": "controllab-unity",
+    "version": "0.11.7",
+    "platform": "windows-x64",
+    "managedAssemblySha256": "41943f8839ff996633f2551923a4202c9f194e7c7d4ca763c655f307bea7e0fc",
+    "preview": true,
+    "basePlayerVersion": "0.11.1"
+  },
+  "runtime": {
+    "sources": 32,
+    "assetCount": 25,
+    "matchingFiles": 182,
+    "unityImport": false,
+    "assetManifestSha256": "2f2131b9f34a95b816206b504f427b04d14dfb1595b5dc9f10b08f118de73209"
+  },
+  "windows": {
+    "passed": true,
+    "scope": "Temporary chapter 4 profile, isolated Windows desktop and loopback WebView2 test interface. DOM click and range input/change events. Only the QA process window was captured.",
+    "pointsChanged": 298,
+    "curveChanged": true,
+    "stepAfterClose": 0,
+    "playerExitCode": 0,
+    "draftsUnchanged": true,
+    "default": {
+      "title": "调节 PID，观察车速",
+      "target": "M40 37.83333333333334H508",
+      "values": [
+        4,
+        2,
+        0.1
+      ],
+      "gainLabels": [
+        "4.00",
+        "2.00",
+        "0.10"
+      ],
+      "actual": "0.76",
+      "clock": "0.40 s",
+      "terms": [
+        "0.97",
+        "0.58",
+        "-0.19",
+        "1.36"
+      ],
+      "defaultVisible": false,
+      "width": 609,
+      "height": 696,
+      "dialogFits": true,
+      "step": 0,
+      "points": 301,
+      "curveSHA256": "e4f5e02a53e7e5a97f6d57b01cced64bcbfd5acc67c57ed1fea26de1f9759720",
+      "baselinePoints": 0
+    },
+    "kp10": {
+      "title": "调节 PID，观察车速",
+      "target": "M40 53.428571428571445H508",
+      "values": [
+        10,
+        2,
+        0.1
+      ],
+      "gainLabels": [
+        "10.00",
+        "2.00",
+        "0.10"
+      ],
+      "actual": "1.31",
+      "clock": "0.40 s",
+      "terms": [
+        "-3.11",
+        "0.30",
+        "-0.03",
+        "-2.85"
+      ],
+      "defaultVisible": true,
+      "width": 609,
+      "height": 696,
+      "dialogFits": true,
+      "step": 0,
+      "points": 301,
+      "curveSHA256": "346613273ca52e2cd4e43b93bdbaa71d3d32ddba4b36ce322f23f6c6aaba1b64",
+      "baselinePoints": 301
+    }
+  },
+  "browser": {
+    "environment": "Playwright CLI, headless Chrome with simulated Unity bridge, real Monaco and local Pyodide",
+    "count": 79,
+    "passed": true,
+    "checks": [
+      "summary precedes speed experiment",
+      "speed experiment uses no preset errors",
+      "default fits 322x399",
+      "default fits 402x498",
+      "default fits 610x649",
+      "default fits 1007x897",
+      "default gains and visible reference",
+      "default draws the full six seconds with one sample per 20 ms",
+      "default response starts after the motor delay and approaches 1 m/s",
+      "Kp changes alone and selects the corresponding term",
+      "Kp redraws while the pointer is still held",
+      "Ki changes alone and selects the corresponding term",
+      "Ki redraws while the pointer is still held",
+      "Kd changes alone and selects the corresponding term",
+      "Kd redraws while the pointer is still held",
+      "single step moves only the cursor",
+      "play and pause preserve full response",
+      "scrubbing to 6 s preserves full response",
+      "zero Kp draws the full six seconds with one sample per 20 ms",
+      "Kp alone immediately changes the response at the 6 s endpoint",
+      "Kp updates the comparison, speed reading and force term together",
+      "Kp restored reproduces the default response exactly",
+      "zero Ki draws the full six seconds with one sample per 20 ms",
+      "Ki alone immediately changes the response at the 6 s endpoint",
+      "Ki updates the comparison, speed reading and force term together",
+      "Ki restored reproduces the default response exactly",
+      "zero Kd draws the full six seconds with one sample per 20 ms",
+      "Kd alone immediately changes the response at the 6 s endpoint",
+      "Kd updates the comparison, speed reading and force term together",
+      "Kd restored reproduces the default response exactly",
+      "high Kp draws the full six seconds with one sample per 20 ms",
+      "Kp=30 alone produces growing oscillations around the target",
+      "unstable fits 322x399",
+      "unstable fits 402x498",
+      "unstable fits 610x649",
+      "unstable fits 1007x897",
+      "breakpoint fits 340x399",
+      "breakpoint fits 360x480",
+      "breakpoint fits 361x446",
+      "breakpoint fits 365x455",
+      "breakpoint fits 366x456",
+      "breakpoint fits 402x480",
+      "breakpoint fits 435x498",
+      "breakpoint fits 495x565",
+      "breakpoint fits 496x566",
+      "breakpoint fits 510x560",
+      "breakpoint fits 530x615",
+      "breakpoint fits 531x616",
+      "breakpoint fits 550x656",
+      "breakpoint fits 551x681",
+      "breakpoint fits 610x700",
+      "breakpoint fits 630x745",
+      "breakpoint fits 640x746",
+      "breakpoint fits 750x800",
+      "breakpoint fits 905x866",
+      "breakpoint fits 1007x399",
+      "breakpoint fits 1007x456",
+      "breakpoint fits 1007x566",
+      "breakpoint fits 1007x681",
+      "all zero draws the full six seconds with one sample per 20 ms",
+      "all zero gains keep the cart still",
+      "grey curve shows the default response while all terms vanish",
+      "reset restores gains, response and start time",
+      "closing returns to chapter 4 summary",
+      "returning to the saved PID exercise keeps its custom code",
+      "chapter 4 retains original draft, visit 1",
+      "balance keeps the original error selector",
+      "balance has independent gains",
+      "three distinct balance presets",
+      "balance preset remains independent of gains",
+      "chapter 6 retains original draft, visit 2",
+      "summary precedes speed experiment",
+      "speed experiment uses no preset errors",
+      "returning to speed is independent of balance edits",
+      "default response is reproducible after changing lessons",
+      "chapter 4 retains original draft, visit 3",
+      "balance retains its independent gains and selected preset after speed reset",
+      "chapter 6 retains original draft, visit 4",
+      "changing the example never submits or overwrites a controller"
+    ]
+  },
+  "model": {
+    "passed": true,
+    "sdk": "10.0.201",
+    "node": "v24.11.0",
+    "sources": {
+      "Assets/ControlLab/Scripts/PidVelocityModel.cs": "63d6c328f94bf3765966ee12ecb764ffba48a2e559fb21de7eb3cf183f6c4947",
+      "Web/PidLesson/src/pid-formula-model.js": "d126b9b96b7b173c869a81eadfb9f0acbc871d2b2fd8e3d8605edcdc5ebc932f"
+    },
+    "dt": 0.02,
+    "target": 1,
+    "rowsPerCase": 301,
+    "absoluteTolerance": 1e-10,
+    "relativeTolerance": 1e-11,
+    "maxAbsoluteErrors": {
+      "t": 0.0,
+      "actual": 0.0,
+      "target": 0.0,
+      "e": 0.0,
+      "area": 0.0,
+      "slope": 0.0,
+      "sum": 0.0,
+      "motor": 0.0,
+      "P": 0.0,
+      "I": 0.0,
+      "D": 0.0
+    },
+    "cases": {
+      "zero": {
+        "gains": [
+          0,
+          0,
+          0
+        ],
+        "peakVelocity": 0,
+        "peakTime": 0,
+        "minimumVelocity": 0,
+        "finalVelocity": 0
+      },
+      "p4": {
+        "gains": [
+          4,
+          0,
+          0
+        ],
+        "peakVelocity": 0.9228285073238689,
+        "peakTime": 0.66,
+        "minimumVelocity": 0,
+        "finalVelocity": 0.8333333335667947
+      },
+      "p10": {
+        "gains": [
+          10,
+          0,
+          0
+        ],
+        "peakVelocity": 1.3297464547927174,
+        "peakTime": 0.4,
+        "minimumVelocity": 0,
+        "finalVelocity": 0.9259256619239067
+      },
+      "p30": {
+        "gains": [
+          30,
+          0,
+          0
+        ],
+        "peakVelocity": 155.8452798659219,
+        "peakTime": 5.62,
+        "minimumVelocity": -187.88114628709448,
+        "finalVelocity": 130.58677820914943
+      },
+      "default": {
+        "gains": [
+          4,
+          2,
+          0.1
+        ],
+        "peakVelocity": 1.0108229184798767,
+        "peakTime": 0.74,
+        "minimumVelocity": 0,
+        "finalVelocity": 0.9958515638993624
+      },
+      "kp10": {
+        "gains": [
+          10,
+          2,
+          0.1
+        ],
+        "peakVelocity": 1.311352648291579,
+        "peakTime": 0.4,
+        "minimumVelocity": 0,
+        "finalVelocity": 0.9822436011553397
+      },
+      "ki4": {
+        "gains": [
+          4,
+          4,
+          0.1
+        ],
+        "peakVelocity": 1.1265468193921133,
+        "peakTime": 0.76,
+        "minimumVelocity": 0,
+        "finalVelocity": 1.0001871007004637
+      },
+      "kd05": {
+        "gains": [
+          4,
+          2,
+          0.5
+        ],
+        "peakVelocity": 0.9994812023298937,
+        "peakTime": 6,
+        "minimumVelocity": 0,
+        "finalVelocity": 0.9994812023298937
+      },
+      "noI": {
+        "gains": [
+          4,
+          0,
+          0.1
+        ],
+        "peakVelocity": 0.8867972307243668,
+        "peakTime": 0.7000000000000001,
+        "minimumVelocity": 0,
+        "finalVelocity": 0.8333333333477039
+      },
+      "noD": {
+        "gains": [
+          4,
+          2,
+          0
+        ],
+        "peakVelocity": 1.045384478282925,
+        "peakTime": 0.7000000000000001,
+        "minimumVelocity": 0,
+        "finalVelocity": 0.9949797092950768
+      },
+      "fractional": {
+        "gains": [
+          3.25,
+          1.75,
+          0.15
+        ],
+        "peakVelocity": 0.9968042951386846,
+        "peakTime": 6,
+        "minimumVelocity": 0,
+        "finalVelocity": 0.9968042951386846
+      },
+      "maxP": {
+        "gains": [
+          30,
+          2,
+          0.1
+        ],
+        "peakVelocity": 75.75252467565792,
+        "peakTime": 5.98,
+        "minimumVelocity": -62.69747913482214,
+        "finalVelocity": 72.09150936181676
+      },
+      "maxI": {
+        "gains": [
+          4,
+          12,
+          0.1
+        ],
+        "peakVelocity": 1.4940870138014044,
+        "peakTime": 0.7000000000000001,
+        "minimumVelocity": 0,
+        "finalVelocity": 0.9999281233190633
+      },
+      "maxD": {
+        "gains": [
+          4,
+          2,
+          1.5
+        ],
+        "peakVelocity": 1.0466402661929264,
+        "peakTime": 2.66,
+        "minimumVelocity": 0,
+        "finalVelocity": 1.0104419416876578
+      },
+      "onlyI": {
+        "gains": [
+          0,
+          12,
+          0
+        ],
+        "peakVelocity": 7.057579744989958,
+        "peakTime": 5.12,
+        "minimumVelocity": -7.238404290093572,
+        "finalVelocity": -7.238404290093572
+      },
+      "onlyD": {
+        "gains": [
+          0,
+          0,
+          1.5
+        ],
+        "peakVelocity": 0,
+        "peakTime": 0,
+        "minimumVelocity": 0,
+        "finalVelocity": 0
+      },
+      "maxPI": {
+        "gains": [
+          30,
+          12,
+          0
+        ],
+        "peakVelocity": 430.1942227903061,
+        "peakTime": 5.66,
+        "minimumVelocity": -547.2373263979823,
+        "finalVelocity": 113.67868097048098
+      },
+      "maxPD": {
+        "gains": [
+          30,
+          0,
+          1.5
+        ],
+        "peakVelocity": 1.499746167820379,
+        "peakTime": 0.22,
+        "minimumVelocity": 0,
+        "finalVelocity": 0.9740291513539252
+      },
+      "maxID": {
+        "gains": [
+          0,
+          12,
+          1.5
+        ],
+        "peakVelocity": 1.9546636114577238,
+        "peakTime": 1.5,
+        "minimumVelocity": 0,
+        "finalVelocity": 0.20746499345398983
+      },
+      "maxPID": {
+        "gains": [
+          30,
+          12,
+          1.5
+        ],
+        "peakVelocity": 1.5529333959230758,
+        "peakTime": 0.22,
+        "minimumVelocity": 0,
+        "finalVelocity": 1.0007275551689094
+      }
+    },
+    "rows": 6020,
+    "comparisons": 66220
+  }
+}

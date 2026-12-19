@@ -1,0 +1,19 @@
+{
+  "name": "controllab-pid-lesson",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare:runtime": "node scripts/prepare-runtime.mjs",
+    "dev": "npm run prepare:runtime && vite --host 127.0.0.1",
+    "build": "npm run prepare:runtime && vite build && node scripts/build-manifest.mjs",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "monaco-editor": "0.57.0",
+    "pyodide": "314.0.8"
+  },
+  "devDependencies": {
+    "vite": "8.3.8"
+  }
+}

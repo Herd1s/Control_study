@@ -458,7 +458,7 @@ def main():
         session.capture("upgraded-about.png")
         session.click("settings-close")
         session.wait(lambda value: not value["settingsOpen"], "Settings did not close")
-        session.click("nudge-button")
+        session.drag_cart()
         session.wait(lambda value: value["time"] > 0, "Installed new Player does not run its physical experiment")
         session.click("reset-button")
         session.wait(lambda value: value["time"] == 0 and value["theta"] == 0, "Installed new Player does not reset upright")

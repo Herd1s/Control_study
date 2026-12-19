@@ -1,0 +1,78 @@
+/* A page lives between each pair of editors. Keep the numerical example
+   separate from the running car and the student's saved Python. */
+#practice-reason:not([hidden]) {
+  flex: 1; min-height: 0; width: 100%; max-width: 660px; margin: 0 auto;
+  display: flex; flex-direction: column; justify-content: center; gap: clamp(12px, 2.6vh, 26px);
+  color: #263344; font-size: clamp(16px, 2.8vh, 18px); line-height: 1.55;
+  font-variant-numeric: tabular-nums; text-wrap: pretty;
+}
+#practice-reason > * { flex: none; }
+#practice-reason p { margin: 0; }
+#practice-reason .reason-extra { color: #53657a; }
+#practice-reason p + p { margin-top: 5px; }
+#practice-reason .why-problem { font-weight: 600; }
+.term-P { --ink: #065fbb; --wash: #f0f6ff; }
+.term-I { --ink: #007560; --wash: #edf9f5; }
+.term-D { --ink: #7341bc; --wash: #f6f2ff; }
+#practice-reason [class*="term-"] { color: var(--ink); }
+.reason-sample {
+  border-radius: 21px; padding: clamp(14px, 2.7vh, 24px) clamp(16px, 4vw, 28px);
+  background: var(--wash); accent-color: var(--ink);
+}
+.sample-reading { display: grid; gap: 2px; color: #344358; margin-bottom: clamp(12px, 2.4vh, 24px); }
+.sample-reading strong, #reason-value { font-size: 1.22em; font-weight: 650; }
+.reason-controls { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.reason-controls label { font-weight: 600; }
+.reason-controls .reason-detail { margin-left: 5px; font-weight: 450; }
+#reason-gain { display: block; width: 100%; height: 28px; margin: 6px 0; cursor: pointer; }
+#reason-gain:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 12px; }
+.reason-equation { text-align: center; white-space: nowrap; font: 600 clamp(21px, 4.6vw, 27px)/1.35 Cambria, Georgia, serif; }
+.reason-equation sub { font-size: .7em; }
+.sum-terms { display: grid; gap: 8px; }
+.sum-terms button {
+  display: grid; grid-template-columns: auto 1fr auto 5.8em auto; gap: 12px; align-items: center;
+  padding: 13px 18px; border: 0; border-radius: 15px; background: var(--wash);
+  text-align: left; white-space: nowrap; transition: filter .18s;
+}
+.sum-terms button:hover { filter: brightness(.97); }
+.sum-terms .reason-detail { color: #53657a; }
+.sum-terms button strong { text-align: right; }
+.sum-result, .sum-equation { display: grid; gap: 4px; text-align: center; }
+.sum-result strong { font-size: clamp(20px, 4.6vw, 26px); }
+.sum-equation code { font: 600 clamp(14px, 3.05vw, 18px)/1.5 Consolas, monospace; }
+@media (max-width: 530px) {
+  .sum-terms button { grid-template-columns: 1fr auto 5.1em auto; gap: 7px; padding: 10px 13px; }
+  #practice-reason .reason-detail { display: none; }
+}
+@media (max-height: 745px), (max-width: 555px) {
+  #practice-reason:not([hidden]) { font-size: 16px; gap: 12px; line-height: 1.42; }
+  .reason-sample { padding: 14px 16px; border-radius: 16px; }
+  .sample-reading { margin-bottom: 12px; }
+  #reason-gain { margin-block: 4px; height: 24px; }
+  .sum-terms button { padding-block: 9px; }
+}
+@media (max-height: 615px), (max-width: 530px) and (max-height: 700px) {
+  #practice-reason:not([hidden]) { gap: 10px; font-size: 15px; }
+  #practice-reason .reason-extra { display: none; }
+  .sum-terms { gap: 5px; }
+  .sum-terms button { padding-block: 7px; border-radius: 11px; }
+  .sum-equation, .sum-result { gap: 2px; }
+  .reason-equation { font-size: 21px; }
+  .sum-result strong { font-size: 20px; }
+}
+@media (max-height: 485px), (max-width: 360px) and (max-height: 515px) {
+  #practice-reason:not([hidden]) { gap: 6px; font-size: 14px; line-height: 1.36; }
+  .reason-sample { padding: 9px 12px; }
+  .sample-reading { margin-bottom: 6px; gap: 0; }
+  .sample-reading strong, #reason-value { font-size: 16px; }
+  #reason-gain { margin-block: 2px; height: 22px; }
+  .reason-equation { font-size: 19px; }
+  .sum-terms button { padding: 5px 10px; gap: 5px; }
+  .sum-terms { gap: 4px; }
+  .sum-equation code { font-size: 13px; word-spacing: -.2em; }
+  .sum-intro { display: none; }
+  .sum-result strong { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sum-terms button { transition: none; }
+}

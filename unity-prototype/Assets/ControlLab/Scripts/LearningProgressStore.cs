@@ -10,14 +10,21 @@ namespace ControlLab.UnityPrototype
     [Serializable]
     public sealed class LearningProgress
     {
-        public int version = 1;
+        // Readers accept v1-v6; v5 added chapters 5-6 and v6 adds chapter 7. Counts
+        // are deliberately independent. Older players cannot read v6.
+        public int version = 6;
         // Retained only to read older combined files and migrate the preference.
         // AppPreferencesStore owns startup behavior; this flag never clears a checkpoint.
         public bool rememberProgress = true;
         public bool hasProgress = false;
         public string page = "Studio";
+        public int chapter = 1;
         public int concept = 0;
         public bool explanationOpen = false;
+        // Legacy chapter-two selection, retained for compatibility. The current
+        // view shows all observations; this field does not select displayed data.
+        public int observation = 0;
+        public bool observationExplanation = false;
     }
 
     /// <summary>A chapter checkpoint, independent of startup preferences and cart appearance.</summary>
@@ -108,8 +115,8 @@ namespace ControlLab.UnityPrototype
                 }
                 string json = new UTF8Encoding(false, true).GetString(bytes).TrimStart('\uFEFF');
                 if (!HasValidSchema(json)) return false;
-                // FromJsonOverwrite retains field initializers for omitted optional
-                // settings, including rememberProgress=true for an older checkpoint.
+                // Omitted fields retain their defaults. Validate migrates v1/v2/v3
+                // checkpoint in memory; reading never rewrites its original bytes.
                 var decoded = new LearningProgress();
                 JsonUtility.FromJsonOverwrite(json, decoded);
                 progress = Validate(decoded);
@@ -127,6 +134,8 @@ namespace ControlLab.UnityPrototype
             if (document.Length < 2 || document[0] != '{' || document[document.Length - 1] != '}') return false;
             var seen = new HashSet<string>(StringComparer.Ordinal);
             int position = 1;
+            int version = 0;
+            int chapter = 1;
             bool hasProgress = false;
             while (position < document.Length - 1)
             {
@@ -137,14 +146,21 @@ namespace ControlLab.UnityPrototype
                 switch (key)
                 {
                     case "version":
-                        if (!member.Groups["number"].Success || member.Groups["number"].Value != "1") return false;
+                        if (!member.Groups["number"].Success || !int.TryParse(member.Groups["number"].Value, out version)
+                            || version < 1 || version > 6) return false;
+                        break;
+                    case "chapter":
+                        if (!member.Groups["number"].Success || !int.TryParse(member.Groups["number"].Value, out chapter)
+                            || chapter < 1 || chapter > 7) return false;
                         break;
                     case "concept":
+                    case "observation":
                         if (!member.Groups["number"].Success || !int.TryParse(member.Groups["number"].Value, out int concept)
                             || concept < 0 || concept > 2) return false;
                         break;
                     case "rememberProgress":
                     case "explanationOpen":
+                    case "observationExplanation":
                         if (!member.Groups["boolean"].Success) return false;
                         break;
                     case "hasProgress":
@@ -162,23 +178,42 @@ namespace ControlLab.UnityPrototype
                 ++position;
                 if (position == document.Length - 1) return false;
             }
-            return seen.Contains("version") && (!hasProgress || seen.Contains("page"));
+            // Apply version-specific limits after reading every member, so
+            // property order cannot allow an older schema to add later chapters.
+            return seen.Contains("version") && (!hasProgress || seen.Contains("page"))
+                && (version != 2 || chapter <= 2)
+                && (version != 3 || chapter <= 3)
+                && (version != 4 || chapter <= 4)
+                && (version != 5 || chapter <= 6)
+                && (version != 1 || (!seen.Contains("chapter") && !seen.Contains("observation")
+                    && !seen.Contains("observationExplanation")));
         }
 
         static LearningProgress Validate(LearningProgress progress)
         {
-            if (progress.version != 1) throw new InvalidDataException("暂不支持这个学习进度版本。");
+            if (progress.version < 1 || progress.version > 6)
+                throw new InvalidDataException("暂不支持这个学习进度版本。");
             if (progress.page != "Studio" && progress.page != "Lesson")
                 throw new InvalidDataException("学习页面不存在。");
             if (progress.concept < 0 || progress.concept > 2)
                 throw new InvalidDataException("讲解主题不存在。");
+            if (progress.chapter < 1 || progress.chapter > (progress.version == 6 ? 7 : progress.version == 5 ? 6 : progress.version))
+                throw new InvalidDataException("学习章节不存在。");
+            if (progress.observation < 0 || progress.observation > 2)
+                throw new InvalidDataException("观察项目不存在。");
+            if (progress.version == 1 && (progress.chapter != 1 || progress.observation != 0
+                || progress.observationExplanation))
+                throw new InvalidDataException("旧版学习进度不能包含新章节记录。");
             return new LearningProgress
             {
                 rememberProgress = progress.rememberProgress,
                 hasProgress = progress.hasProgress,
                 page = progress.hasProgress ? progress.page : "Studio",
+                chapter = progress.hasProgress ? progress.chapter : 1,
                 concept = progress.hasProgress ? progress.concept : 0,
-                explanationOpen = progress.hasProgress && progress.page == "Lesson" && progress.explanationOpen
+                explanationOpen = progress.hasProgress && progress.page == "Lesson" && progress.explanationOpen,
+                observation = progress.hasProgress ? progress.observation : 0,
+                observationExplanation = progress.hasProgress && progress.page == "Lesson" && progress.observationExplanation
             };
         }
     }

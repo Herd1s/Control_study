@@ -1,0 +1,539 @@
+{
+  "date": "2026-11-23",
+  "utc": "2026-11-23T05:47:59.045873+00:00",
+  "version": "0.5.0",
+  "unityVersion": "6000.5.7f1",
+  "reportPathBase": "Documentation directory",
+  "releaseState": "local-unpublished",
+  "windowsPlayerBuilt": true,
+  "finalBuildLog": "../Logs/build-20261123-133803.log",
+  "buildInfoModifiedUtc": "2026-11-23T05:38:16.189443+00:00",
+  "managedAssemblySha256": "dbb8874f1ef7d5bf0d1fed9d53ae809cbf0d9b83f420bd23d4a2356632488f30",
+  "sourceCheck": {
+    "passed": true,
+    "runtimeFiles": 27,
+    "editorFiles": 3,
+    "workingSourcesStillMatch": true,
+    "report": "../Logs/Verification/source-check/result.json",
+    "sha256": "9d50015c59ae785708af2c86022fc3fa54f9b9579a97b9939c0a3a08085a67ec"
+  },
+  "playerInteractionChecks": [
+    {
+      "scope": "chapter-four-1366x768",
+      "passed": true,
+      "checks": 65,
+      "sessions": 2,
+      "sessionEvidence": [
+        {
+          "label": "fresh",
+          "playerExitCode": 0,
+          "runtimeErrorCount": 0,
+          "log": "../Logs/Verification/chapter-four-1366x768/fresh-player.log",
+          "normalCloseEvidence": "explicit cleanup and Unity shutdown"
+        },
+        {
+          "label": "chapter-four-restored",
+          "playerExitCode": 0,
+          "runtimeErrorCount": 0,
+          "log": "../Logs/Verification/chapter-four-1366x768/chapter-four-restored-player.log",
+          "normalCloseEvidence": "explicit cleanup and Unity shutdown"
+        }
+      ],
+      "runtimeErrorCount": 0,
+      "report": "../Logs/Verification/chapter-four-1366x768/result.json",
+      "reportSha256": "5ddebb4e19548cedaa1d7d8960da3f6882a94a493ced9ae2cb19b280a8d7f4e7",
+      "reportModifiedUtc": "2026-11-23T05:41:36.034956+00:00",
+      "currentBuild": true
+    },
+    {
+      "scope": "chapter-four-800x600",
+      "passed": true,
+      "checks": 65,
+      "sessions": 2,
+      "sessionEvidence": [
+        {
+          "label": "fresh",
+          "playerExitCode": 0,
+          "runtimeErrorCount": 0,
+          "log": "../Logs/Verification/chapter-four-800x600/fresh-player.log",
+          "normalCloseEvidence": "explicit cleanup and Unity shutdown"
+        },
+        {
+          "label": "chapter-four-restored",
+          "playerExitCode": 0,
+          "runtimeErrorCount": 0,
+          "log": "../Logs/Verification/chapter-four-800x600/chapter-four-restored-player.log",
+          "normalCloseEvidence": "explicit cleanup and Unity shutdown"
+        }
+      ],
+      "runtimeErrorCount": 0,
+      "report": "../Logs/Verification/chapter-four-800x600/result.json",
+      "reportSha256": "f03c568521239a8e74eb47b692915adadda764caba01df432196c2d5b4ecc773",
+      "reportModifiedUtc": "2026-11-23T05:43:39.451607+00:00",
+      "currentBuild": true
+    },
+    {
+      "scope": "chapter-three-800x600",
+      "passed": true,
+      "checks": 47,
+      "sessions": 4,
+      "sessionEvidence": [
+        {
+          "label": "fresh",
+          "playerExitCode": 0,
+          "runtimeErrorCount": 0,
+          "log": "../Logs/Verification/chapter-three-800x600/fresh-player.log",
+          "normalCloseEvidence": "explicit cleanup and Unity shutdown"
+        },
+        {
+          "label": "chapter-three-restored",
+          "playerExitCode": 0,
+          "runtimeErrorCount": 0,
+          "log": "../Logs/Verification/chapter-three-800x600/chapter-three-restored-player.log",
+          "normalCloseEvidence": "explicit cleanup and Unity shutdown"
+        },
+        {
+          "label": "remember-disabled",
+          "playerExitCode": 0,
+          "runtimeErrorCount": 0,
+          "log": "../Logs/Verification/chapter-three-800x600/remember-disabled-player.log",
+          "normalCloseEvidence": "explicit cleanup and Unity shutdown"
+        },
+        {
+          "label": "remember-reenabled",
+          "playerExitCode": 0,
+          "runtimeErrorCount": 0,
+          "log": "../Logs/Verification/chapter-three-800x600/remember-reenabled-player.log",
+          "normalCloseEvidence": "explicit cleanup and Unity shutdown"
+        }
+      ],
+      "runtimeErrorCount": 0,
+      "report": "../Logs/Verification/chapter-three-800x600/result.json",
+      "reportSha256": "e7f2288724e88fdbaa4847dac5a133944594617e4613320ef468a04e381e0371",
+      "reportModifiedUtc": "2026-11-23T05:45:38.239437+00:00",
+      "currentBuild": true
+    },
+    {
+      "scope": "chapter-two-800x600",
+      "passed": true,
+      "checks": 74,
+      "sessions": 4,
+      "sessionEvidence": [
+        {
+          "label": "fresh",
+          "playerExitCode": 0,
+          "runtimeErrorCount": 0,
+          "log": "../Logs/Verification/chapter-two-800x600/fresh-player.log",
+          "normalCloseEvidence": "explicit cleanup and Unity shutdown"
+        },
+        {
+          "label": "chapter-two-restored",
+          "playerExitCode": 0,
+          "runtimeErrorCount": 0,
+          "log": "../Logs/Verification/chapter-two-800x600/chapter-two-restored-player.log",
+          "normalCloseEvidence": "explicit cleanup and Unity shutdown"
+        },
+        {
+          "label": "remember-disabled",
+          "playerExitCode": 0,
+          "runtimeErrorCount": 0,
+          "log": "../Logs/Verification/chapter-two-800x600/remember-disabled-player.log",
+          "normalCloseEvidence": "explicit cleanup and Unity shutdown"
+        },
+        {
+          "label": "remember-reenabled",
+          "playerExitCode": 0,
+          "runtimeErrorCount": 0,
+          "log": "../Logs/Verification/chapter-two-800x600/remember-reenabled-player.log",
+          "normalCloseEvidence": "explicit cleanup and Unity shutdown"
+        }
+      ],
+      "runtimeErrorCount": 0,
+      "report": "../Logs/Verification/chapter-two-800x600/result.json",
+      "reportSha256": "a09ac1d688e7ca8f022b8a1660b459663629ca914bff0f9528e7d9209accd417",
+      "reportModifiedUtc": "2026-11-23T05:46:18.054021+00:00",
+      "currentBuild": true
+    },
+    {
+      "scope": "player-1366x768",
+      "passed": true,
+      "checks": 27,
+      "sessions": 1,
+      "sessionEvidence": [
+        {
+          "label": "player-1366x768",
+          "playerExitCode": 0,
+          "runtimeErrorCount": 0,
+          "log": "../Logs/Verification/player-1366x768/player.log",
+          "normalCloseEvidence": "legacy WM_CLOSE harness, exit code zero and Unity shutdown"
+        }
+      ],
+      "runtimeErrorCount": 0,
+      "report": "../Logs/Verification/player-1366x768/result.json",
+      "reportSha256": "d69577abfdea1c93dedd8fea7d259239372e58ee511c9831872d0711df6d334f",
+      "reportModifiedUtc": "2026-11-23T05:46:32.801736+00:00",
+      "currentBuild": true
+    },
+    {
+      "scope": "pid-immediate-exit-1366x768",
+      "passed": true,
+      "checks": 24,
+      "sessions": 4,
+      "sessionEvidence": [
+        {
+          "label": "visible-edit",
+          "playerExitCode": 0,
+          "runtimeErrorCount": 0,
+          "log": "../Logs/Verification/pid-immediate-exit-1366x768/visible-edit-player.log",
+          "normalCloseEvidence": "explicit cleanup and Unity shutdown"
+        },
+        {
+          "label": "visible-restart",
+          "playerExitCode": 0,
+          "runtimeErrorCount": 0,
+          "log": "../Logs/Verification/pid-immediate-exit-1366x768/visible-restart-player.log",
+          "normalCloseEvidence": "explicit cleanup and Unity shutdown"
+        },
+        {
+          "label": "hidden-edit",
+          "playerExitCode": 0,
+          "runtimeErrorCount": 0,
+          "log": "../Logs/Verification/pid-immediate-exit-1366x768/hidden-edit-player.log",
+          "normalCloseEvidence": "explicit cleanup and Unity shutdown"
+        },
+        {
+          "label": "hidden-restart",
+          "playerExitCode": 0,
+          "runtimeErrorCount": 0,
+          "log": "../Logs/Verification/pid-immediate-exit-1366x768/hidden-restart-player.log",
+          "normalCloseEvidence": "explicit cleanup and Unity shutdown"
+        }
+      ],
+      "runtimeErrorCount": 0,
+      "report": "../Logs/Verification/pid-immediate-exit-1366x768/result.json",
+      "reportSha256": "3d128901e0d9f5c0290c1b159628e06e0266a4c0ea4c77a3b9871083097d9e5d",
+      "reportModifiedUtc": "2026-11-23T05:44:24.930486+00:00",
+      "currentBuild": true
+    }
+  ],
+  "totalPlayerInteractionChecks": 302,
+  "independentChecks": {
+    "webPython": {
+      "passed": true,
+      "checks": 38,
+      "rerunForChapterFour": true,
+      "report": "../Web/PidLesson/output/playwright/result.json",
+      "reportSha256": "ef5908e18e817d2a6aafb0d9b76b939a05d7cb3ff58b79dc5899d5acf67163a4",
+      "reportModifiedUtc": "2026-11-23T05:30:14.540017+00:00",
+      "currentSourceHashes": {
+        "Web/PidLesson/index.html": "64380b3382af2721f2e8d7afa7007e1e14e82599808a921ed669a604ef067450",
+        "Web/PidLesson/src/main.js": "d7f6e0c9f02cf36424890440a6b349bba13e8eea166dc67172f2eab279bdf013",
+        "Web/PidLesson/src/style.css": "0a4552d7ad2d60b40e3086f5d5a154e1e3ed55f0d535d9e334b0ed500cec1de1",
+        "Web/PidLesson/public/python.worker.mjs": "9ca3dc16721fbdd64de8b690b00ebbbeed410efa2ff6d0a48f2ea78104848b50",
+        "Web/PidLesson/public/default_pid.py": "d74dea70699530ca32e6dcbb55de966627d5e763319aa9de58224a2240fbf0a7",
+        "Web/PidLesson/package-lock.json": "f3e3360b0516907d5b33c1be408553aecbe59de1e256d9b458048c83c919ff8d",
+        "Web/PidLesson/vite.config.mjs": "ea69312e1ea3aa986fe299e638bf7202bb7ca04d16eb05ac10c2c88ae596aa88",
+        "Web/PidLesson/scripts/browser-check.cjs": "e01f82f53eb018d283db1a70f64b75fdbfdc769cf1572259233f3c818773a0f4",
+        "Web/PidLesson/scripts/browser-setup.cjs": "237ca9e3bceb3b7bccc7282e3b90c0c78666ac64eaa47f17bbf363d8f97aef87"
+      }
+    },
+    "pidModel": {
+      "passed": true,
+      "checks": 23,
+      "rerunForChapterFour": true,
+      "report": "../Logs/Verification/pid-check/result.json",
+      "reportSha256": "59600e423df5450cba3883dd7222ff9189bfc0011694d86a6f9685d8e0a249f6",
+      "reportModifiedUtc": "2026-11-23T05:14:43.992878+00:00",
+      "currentSourceHashes": {
+        "Assets/ControlLab/Scripts/PidVelocityModel.cs": "f910faf6a65052ea98895c8aa5d54e3d2d3776462ff7eb6b8a780eecc0f4c6e6",
+        "Tools/PidCheck/Program.cs": "6fc35b1f7506f96d790a225f1696a8a10d4f0d1836cb470d66dd2b422a62e6f3",
+        "Tools/PidCheck/PidCheck.csproj": "b4196669d25f408f768b5e871b0b50309ab7512a9be930524862445bb9756a9f"
+      }
+    },
+    "progress": {
+      "passed": true,
+      "checks": 147,
+      "rerunForChapterFour": true,
+      "report": "../Logs/Verification/chapter-four-progress-check/result.json",
+      "reportSha256": "3d2dac9154c69715c7cdc1f43dfefbd501c44c4b6e4632ad35a368fb59f81e42",
+      "reportModifiedUtc": "2026-11-23T05:16:55.269728+00:00",
+      "currentSourceHashes": {
+        "Assets/ControlLab/Scripts/AppPreferencesStore.cs": "f285c874c7026191be37757b82f46c86ab374388a08b8ac3454c5bc0c911f06d",
+        "Assets/ControlLab/Scripts/LearningProgressStore.cs": "b348a73897ee8c63f237ecbd7b5543899128806bb91dadf02ba7c841fb045c4a",
+        "Tools/PreferencesCheck/Program.cs": "4d01a57fc5a408352a051407e1a80e4da2e93be592edfc3c85a63015e5a5d608",
+        "Tools/PreferencesCheck/PreferencesCheck.csproj": "398174e17e879e1fc3f1da6cd924e4754c9b0c901c842de67ddec0274d1a2b5f"
+      }
+    },
+    "pidStorageAndHttp": {
+      "passed": true,
+      "checks": 97,
+      "rerunForChapterFour": true,
+      "report": "../Logs/Verification/pid-storage-check/result.json",
+      "reportSha256": "7eb30d8c18ef7db1c2f669c1dd95eb25d0c8c64219fd34cf8cb9ed3da9f9b375",
+      "reportModifiedUtc": "2026-11-23T05:33:33.434475+00:00",
+      "currentSourceHashes": {
+        "Assets/ControlLab/Scripts/PidDraftStore.cs": "9d7a2356f109792fecdb689861973f33e26cf3a46d941e6105a67c8868f994da",
+        "Assets/ControlLab/Scripts/PidLocalServer.cs": "7086abd0fb86d479bca5fc4fd62124ce6bb391da66913feaf9f8c3b9f9e81b5b",
+        "Tools/PidStorageCheck/Program.cs": "348e1f476b1a21de48c480bad4f16c2e39988c4f9e58ab9b7e7e1e6e6287a256",
+        "Tools/PidStorageCheck/PidStorageCheck.csproj": "ce780686d0f987c5654e8f8aa03c64a20119581c4f859fbb1a505095cd398b37"
+      }
+    },
+    "nativeWebView": {
+      "passed": true,
+      "checks": 30,
+      "rerunForChapterFour": true,
+      "report": "../Tools/WebViewHost/build/smoke-result.json",
+      "reportSha256": "52ea211734e1af3ec32217333d9c35d9b0793d2b0fee3bb4fd87043f14fabb10",
+      "reportModifiedUtc": "2026-11-23T05:16:38.215848+00:00",
+      "currentSourceHashes": {
+        "Tools/WebViewHost/ControlLabWebView.cpp": "428fbdd85565b8dc22ef40dc09677089d45e392d650b7fd4721f66c5d9f699f6",
+        "Tools/WebViewHost/ControlLabWebView.h": "6c1c98bb842772cd3e541ca607c6935b2c2e252c5b7c21646d43ae54132d5970",
+        "Tools/WebViewHost/smoke_test.py": "da64b5fc8e6246fad1b5817862d02ee9bac3f8d42fd2d0b8605e91845b496ee7",
+        "Tools/WebViewHost/build/x64/Release/ControlLabWebView.dll": "4110441640207f7b61b3a4551a0ed111ab101f07c1b7a3344d35d9ec81d55984"
+      }
+    }
+  },
+  "totalIndependentChecks": 335,
+  "learningProgressSchema": 4,
+  "previousProgressSchemasAccepted": [
+    1,
+    2,
+    3
+  ],
+  "pythonDraftStoredSeparately": true,
+  "restoredPythonCodeDoesNotAutoExecute": true,
+  "installerPackage": {
+    "passed": true,
+    "version": "0.5.0",
+    "installer": "../Builds/Releases/0.5.0/ControlLab-Unity-Setup-0.5.0.exe",
+    "installerBytes": 33422957,
+    "installerSha256": "070d21c77081ec0b0f973a708e946809ff2867359386d03dddbaf136568c88b7",
+    "portableZip": "../Builds/Releases/0.5.0/ControlLab-Unity-Portable-0.5.0-windows-x64.zip",
+    "portableBytes": 42300350,
+    "portableEntryCount": 202,
+    "portableCrcPassed": true,
+    "buildInfoMatchesByteForByte": true,
+    "managedAssemblySha256": "dbb8874f1ef7d5bf0d1fed9d53ae809cbf0d9b83f420bd23d4a2356632488f30",
+    "nativePluginSha256": "4110441640207f7b61b3a4551a0ed111ab101f07c1b7a3344d35d9ec81d55984",
+    "manifestMatchesInstaller": true,
+    "checksums": {
+      "ControlLab-Unity-Setup-0.5.0.exe": "070d21c77081ec0b0f973a708e946809ff2867359386d03dddbaf136568c88b7",
+      "ControlLab-Unity-Portable-0.5.0-windows-x64.zip": "91a276b5f4b055dcc717f01f1567c3da0ba44191adfc6f56686f70d24cfd6d40",
+      "unity-update.json": "d7542e33fae15d2fc2504e2e07c560b78e0bd97e52d5a4e80e8420e001a0ace0",
+      "webview2-bootstrapper.json": "7b8b22a0000b627c80f15fd052bebc4908ada78318614ee2e1f2ac76d6917c2d"
+    },
+    "offlineAssets": {
+      "files": 22,
+      "bytes": 16785829,
+      "manifestSha256": "510d2491770f01aa16844c105d963d74caa63a6db2f468679c60334f9b42950f",
+      "sourcePlayerZipMatch": true,
+      "resources": [
+        {
+          "path": "assets/editor.api.js",
+          "bytes": 2703415,
+          "sha256": "8ac87365523a84d18978d58e26996fd3c75fad5b84c5225c17affe35a501dd84"
+        },
+        {
+          "path": "assets/editor.css",
+          "bytes": 99095,
+          "sha256": "797aa85d5570a0ebbb047093f58e9adc13945078495425b27133073e5b15a9da"
+        },
+        {
+          "path": "assets/editor.worker.js",
+          "bytes": 303840,
+          "sha256": "9e23389e8479f90ddda488e927c96e2f472ac05570a7d68b26fc3acd3ad8c47a"
+        },
+        {
+          "path": "assets/index.css",
+          "bytes": 3352,
+          "sha256": "954bb5d43ddd68627161fc80b77816f9abe25b8bec4c932ca0facb4986d495a4"
+        },
+        {
+          "path": "assets/pid-panel.js",
+          "bytes": 9298,
+          "sha256": "51c3946711fe4af087d298168300644846cd3828aef1c73c438bebaaba8b98a5"
+        },
+        {
+          "path": "assets/python.js",
+          "bytes": 3446,
+          "sha256": "9000212c86bf9a4f343255448d94b27caee34f47183d5f5a5ae4f28b5de6bfdf"
+        },
+        {
+          "path": "default_pid.py",
+          "bytes": 756,
+          "sha256": "d74dea70699530ca32e6dcbb55de966627d5e763319aa9de58224a2240fbf0a7"
+        },
+        {
+          "path": "index.html",
+          "bytes": 2145,
+          "sha256": "978417cf8ea9b7e00d0ab3d56855b94c651ad0e6fc03f359ea0105d68fbfbf74"
+        },
+        {
+          "path": "licenses/CPYTHON-LICENSE.txt",
+          "bytes": 13804,
+          "sha256": "b0e25a78cffb43f4d92de8b61ccfa1f1f98ecbc22330b54b5251e7b6ba010231"
+        },
+        {
+          "path": "licenses/DOMPURIFY-LICENSE-MPL.txt",
+          "bytes": 16726,
+          "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85"
+        },
+        {
+          "path": "licenses/DOMPURIFY-LICENSE.txt",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licenses/MARKED-LICENSE.txt",
+          "bytes": 2942,
+          "sha256": "8e3a3f82f59a60958f56ca08f445647c32a4733dc7ca6c2c46f6eb898471ab9c"
+        },
+        {
+          "path": "licenses/MONACO-LICENSE.txt",
+          "bytes": 1098,
+          "sha256": "33e4ff1a06ef62ba21788ea162564ee8165269a24a9ce6ef301837447eab0ac6"
+        },
+        {
+          "path": "licenses/MONACO-THIRD-PARTY-NOTICES.txt",
+          "bytes": 63064,
+          "sha256": "790537262fc78a764e121e6b92b959bcd3f5c310b47d9d9b9e92e17fe0af5336"
+        },
+        {
+          "path": "licenses/PYODIDE-LICENSE.txt",
+          "bytes": 16725,
+          "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5"
+        },
+        {
+          "path": "licenses/SOURCES.md",
+          "bytes": 1275,
+          "sha256": "b8c9ed9baf1d44d4db3aeea3fccf16ad7306bbf653d636b2a96e0d00d4ec894d"
+        },
+        {
+          "path": "pyodide/pyodide-lock.json",
+          "bytes": 119077,
+          "sha256": "5dc2fc119108bc148c7457dc86e7675b5c87e1cafd420b9c34c1eaef7b36c010"
+        },
+        {
+          "path": "pyodide/pyodide.asm.mjs",
+          "bytes": 1250259,
+          "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+        },
+        {
+          "path": "pyodide/pyodide.asm.wasm",
+          "bytes": 9597892,
+          "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+        },
+        {
+          "path": "pyodide/pyodide.mjs",
+          "bytes": 17758,
+          "sha256": "1bb8cc14f9405aaa7cd4e00c12edd0a8539de9cc026618d6ee5a9663f367dc70"
+        },
+        {
+          "path": "pyodide/python_stdlib.zip",
+          "bytes": 2545550,
+          "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+        },
+        {
+          "path": "python.worker.mjs",
+          "bytes": 2954,
+          "sha256": "9ca3dc16721fbdd64de8b690b00ebbbeed410efa2ff6d0a48f2ea78104848b50"
+        }
+      ]
+    },
+    "nativeNotices": [
+      {
+        "name": "WebView2-SDK-LICENSE.txt",
+        "sha256": "0af8f1b807512aae39c2ac1aa4d0cae65cabecb6fd554b8439a5162a0d6eca55"
+      },
+      {
+        "name": "WebView2-SDK-NOTICE.txt",
+        "sha256": "106423785c5b7eba0a8e61d1837f2132e9c828e20ad530f565d981c1df60dd90"
+      },
+      {
+        "name": "ControlLabWebView-NOTICE.txt",
+        "sha256": "71f0f2188fc5054cd3fd6f0758c99d33b5736f170c6be77fdce973e8c680ce9b"
+      }
+    ],
+    "bootstrapper": {
+      "schema": 1,
+      "component": "Microsoft Edge WebView2 Evergreen Bootstrapper",
+      "sourceUrl": "https://go.microsoft.com/fwlink/p/?LinkId=2124703",
+      "resolvedUrl": "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/cc1101bc-3d8a-4c67-8678-b753ccdc08ad/MicrosoftEdgeWebview2Setup.exe",
+      "sha256": "fc2972da71d43e0c57b8d85a5cb9b200ed221f723cf43052d08ca722eb0bb22e",
+      "size": 1826528,
+      "publisher": "Microsoft Corporation",
+      "signerSubject": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+      "signerThumbprint": "1C74821BF8D0EC04326C05EAED18ADB3841B44F9",
+      "signatureStatus": "Valid",
+      "fileVersion": "1.3.319.41",
+      "verifiedAtUtc": "2026-11-23T05:46:43.3561555Z",
+      "requiresInternetWhenRuntimeMissing": true,
+      "executed": false
+    },
+    "installerExecuted": false,
+    "onlineUpgradeExecuted": false,
+    "published": false
+  },
+  "installerRuntimeValidationRerun": false,
+  "publicUnityReleasePublished": false,
+  "remoteDownloadInstallRoundTripVerified": false,
+  "historicalSummary": "verification-summary-v0.4.0.json",
+  "historicalEvidenceNotRerun": {
+    "sourceSummary": "verification-summary-v0.4.0.json",
+    "dotnetPhysicsReplay": {
+      "rerun": false,
+      "previousEvidence": {
+        "passed": true,
+        "runtime": ".NET 9.0.14",
+        "utc": "2026-11-22T14:20:50.7281678Z",
+        "fixturePath": "../Tools/PhysicsCheck/Fixtures/physics-golden.json",
+        "modelSha256": "777dc0d730760352afdd531fe2ee839c922e08bb0acf35b29b2cc98e9bf21b77",
+        "tolerance": 1e-10,
+        "cases": 19,
+        "operations": 3848,
+        "numericComparisons": 30784,
+        "lifecycleComparisons": 19240,
+        "invariantChecks": 7,
+        "maxAbsoluteError": 0,
+        "worstLocation": "none",
+        "failure": "",
+        "rerun": false,
+        "report": "../Logs/Verification/physics-verification-dotnet.json"
+      }
+    },
+    "updaterContracts": {
+      "rerun": false,
+      "previousEvidence": {
+        "passed": true,
+        "checks": 46,
+        "rerun": false,
+        "report": "../Logs/Verification/update-check/result.json"
+      }
+    },
+    "liveGitHubCheck": {
+      "rerun": false,
+      "previousEvidence": {
+        "state": "UpToDate",
+        "status": "当前版本高于公开版本，无需更新。",
+        "availableVersion": "",
+        "networkSuccess": true,
+        "rerun": false,
+        "verifiedOn": "2026-11-22",
+        "verifiedClientVersion": "0.3.0"
+      }
+    },
+    "unityEditorPhysicsRerun": false
+  },
+  "screenshotSource": "Real OS desktop capture of Windows Player client, including native WebView2",
+  "screenshots": [
+    "chapter-four.png",
+    "chapter-four-pid.png",
+    "chapter-four-proportional.png",
+    "chapter-four-error.png",
+    "chapter-four-compact.png",
+    "chapter-four-pid-compact.png",
+    "chapter-four-proportional-compact.png",
+    "chapter-four-error-compact.png"
+  ],
+  "notes": "Local 0.5.0 adds actual Python PID editing/execution. UI counts are read from complete current-build reports, including the separate immediate-exit test; independent browser/model/storage/native counts remain separate. Previous cart-pole physics/updater/GitHub evidence is retained only in its historical scope. Installer and portable payloads, hashes, offline assets, native plugin and notices were checked statically. This script did not execute an installer, perform an online update, or publish a release. WebView2 bootstrapper installation needs Internet if the runtime is absent; lesson assets are local."
+}

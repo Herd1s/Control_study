@@ -1,168 +1,584 @@
 {
-  "date": "2026-11-22",
-  "version": "0.2.0",
-  "unityVersion": "6000.5.7f1",
-  "reportPathBase": "Documentation directory",
-  "windowsPlayerBuilt": true,
-  "finalBuildLog": "../Logs/build-20261122-214002.log",
-  "managedAssemblySha256": "c9d8d0d26f02bc6fbe0ab57caf6ef2ae03ea708feec6cb37febf3ef3992023b2",
+  "version": "0.10.0",
+  "verifiedUtc": "2026-12-14T07:41:06.227752+00:00",
+  "buildInfo": {
+    "productId": "controllab-unity",
+    "version": "0.10.0",
+    "platform": "windows-x64",
+    "managedAssemblySha256": "6cfbe7ea8f6421846da3ebf98962a33d12e691330c43e232e91c0720f8c54529"
+  },
   "sourceCheck": {
-    "runtimeFiles": 16,
-    "editorFiles": 3,
     "passed": true,
-    "report": "../Logs/Verification/source-check/result.json"
+    "files": [
+      32,
+      3
+    ]
   },
-  "playerInteractionChecks": [
-    {
-      "scope": "settings-800x600",
-      "passed": true,
-      "checks": 44,
-      "sessions": 5,
-      "runtimeErrorCount": 0,
-      "report": "../Logs/Verification/settings-800x600/result.json"
-    },
-    {
-      "scope": "settings-1366x768",
-      "passed": true,
-      "checks": 44,
-      "sessions": 5,
-      "runtimeErrorCount": 0,
-      "report": "../Logs/Verification/settings-1366x768/result.json"
-    },
-    {
-      "scope": "progress-800x600",
-      "passed": true,
-      "checks": 42,
-      "sessions": 9,
-      "runtimeErrorCount": 0,
-      "report": "../Logs/Verification/progress-800x600/result.json"
-    },
-    {
-      "scope": "progress-1366x768",
-      "passed": true,
-      "checks": 42,
-      "sessions": 9,
-      "runtimeErrorCount": 0,
-      "report": "../Logs/Verification/progress-1366x768/result.json"
-    },
-    {
-      "scope": "studio-800x600",
-      "passed": true,
-      "checks": 37,
-      "sessions": 2,
-      "runtimeErrorCount": 0,
-      "report": "../Logs/Verification/studio-800x600/result.json"
-    },
-    {
-      "scope": "player-1366x768",
-      "passed": true,
-      "checks": 28,
-      "sessions": 0,
-      "runtimeErrorCount": 0,
-      "report": "../Logs/Verification/player-1366x768/result.json"
-    }
-  ],
-  "totalPlayerInteractionChecks": 237,
-  "preferencesCheck": {
-    "scope": "preferences-check",
+  "shippingPlayer": {
     "passed": true,
-    "checks": 35,
-    "sessions": 0,
-    "runtimeErrorCount": 0,
-    "report": "../Logs/Verification/preferences-check/result.json"
+    "scope": "Unmodified Player on separate Windows desktop. Restore chapter 5 with isolated draft, do not start controller.",
+    "resolution": [
+      1366,
+      768
+    ],
+    "chapter": 5,
+    "draftPreserved": true,
+    "isRunning": false,
+    "playerExitCode": 0
   },
-  "updaterContracts": {
-    "scope": "update-check",
-    "passed": true,
-    "checks": 46,
-    "sessions": 0,
-    "runtimeErrorCount": 0,
-    "report": "../Logs/Verification/update-check/result.json"
+  "model": {
+    "conditions": 49,
+    "steps": 73500,
+    "comparisonWith090": "identical traces",
+    "tracesSha256": "bdecb12b4e676dca193dffda2a1b8a19311acbbb7b733f14216046d4b9bd9184",
+    "critical": {
+      "speedPureP": {
+        "gain": 23.554921396388224,
+        "pole": [
+          0.9674361124598274,
+          0.2531153261037682
+        ],
+        "linearHz": 2.036380281196731
+      },
+      "speedPID": {
+        "gain": 24.986517277108405,
+        "pole": [
+          0.964764615741721,
+          0.26311449259348935
+        ],
+        "linearHz": 2.1187424573506606
+      },
+      "positionInnerKp_outer1": {
+        "gain": 22.294770726233978,
+        "pole": [
+          0.969190639633137,
+          0.2463118024933301
+        ],
+        "linearHz": 1.9804681155041708
+      },
+      "positionOuterKp_inner4": {
+        "gain": 6.148457621324891,
+        "pole": [
+          0.9949162767760229,
+          0.10070552222265315
+        ],
+        "linearHz": 0.8027498638860485
+      },
+      "positionOuterKp_inner10": {
+        "gain": 4.786373497664499,
+        "pole": [
+          0.9869991882420737,
+          0.16072523886897222
+        ],
+        "linearHz": 1.2845825240606499
+      }
+    },
+    "checks": {
+      "p4BelowTarget": true,
+      "p10OvershootDecays": true,
+      "p30SpeedOscillates": true,
+      "inner10Settles": true,
+      "inner30SmallTravel": true,
+      "outer10VisibleTravel": true
+    },
+    "maximumAbsoluteError": 7.105427357601002e-15
   },
-  "liveGitHubCheck": {
-    "requested": true,
+  "web": {
+    "scope": "Headless Chrome, Playwright CLI, simulated Unity host, Monaco and offline Pyodide",
     "passed": true,
-    "expectedState": "NoRelease",
-    "state": "NoRelease",
-    "status": "尚无 Unity 正式安装包，可以继续使用当前版本。"
+    "checks": 108,
+    "verifiedPackagedAssets": 24
   },
-  "dotnetPhysicsReplay": {
-    "passed": true,
-    "runtime": ".NET 9.0.14",
-    "utc": "2026-11-22T13:40:54.2151679Z",
-    "fixturePath": "../Tools/PhysicsCheck/Fixtures/physics-golden.json",
-    "modelSha256": "777dc0d730760352afdd531fe2ee839c922e08bb0acf35b29b2cc98e9bf21b77",
-    "tolerance": 1e-10,
-    "cases": 19,
-    "operations": 3848,
-    "numericComparisons": 30784,
-    "lifecycleComparisons": 19240,
-    "invariantChecks": 7,
-    "maxAbsoluteError": 0,
-    "worstLocation": "none",
-    "failure": ""
-  },
-  "physicsModelUnchanged": true,
-  "unityEditorPhysicsRerun": false,
-  "installerPackage": {
-    "utc": "2026-11-22T13:45:28.8622098Z",
-    "passed": true,
-    "buildShell": "Windows PowerShell 5.1",
-    "version": "0.2.0",
-    "installer": "../Builds/Releases/0.2.0/ControlLab-Unity-Setup-0.2.0.exe",
-    "installerBytes": 25667957,
-    "installerSha256": "d8c4b371aee02a7c36cdb2db97fa50b8dfbee0c68b49b0e0c6a41172e27aa2b8",
-    "portableZip": "../Builds/Releases/0.2.0/ControlLab-Unity-Portable-0.2.0-windows-x64.zip",
-    "portableBytes": 34958138,
-    "portableEntryCount": 153,
-    "portableRuntimeSha256": "c9d8d0d26f02bc6fbe0ab57caf6ef2ae03ea708feec6cb37febf3ef3992023b2",
-    "buildRuntimeSha256": "c9d8d0d26f02bc6fbe0ab57caf6ef2ae03ea708feec6cb37febf3ef3992023b2",
-    "manifestMatchesInstaller": true,
-    "checksums": [
+  "course": {
+    "scope": "Isolated instrumented copy, no OS input, no desktop switch",
+    "render": [
+      800,
+      600
+    ],
+    "checks": [
       {
-        "name": "ControlLab-Unity-Setup-0.2.0.exe",
-        "sha256": "d8c4b371aee02a7c36cdb2db97fa50b8dfbee0c68b49b0e0c6a41172e27aa2b8",
+        "name": "manual lesson starts still",
         "passed": true
       },
       {
-        "name": "ControlLab-Unity-Portable-0.2.0-windows-x64.zip",
-        "sha256": "0a055c1fb1c3d54053bc9085ff26392b7c8a69f5f1da5f909e3ad4ef543e8b0c",
+        "name": "all six cards fit",
         "passed": true
       },
       {
-        "name": "unity-update.json",
-        "sha256": "b48669ff1f73755c8244ebf38677f718986818543ffc37a37a0c5c49e0a3768c",
+        "name": "slider receives the pointer at its thumb",
+        "passed": true
+      },
+      {
+        "name": "drag from 1.6 to 2.5 N retained 2.5 N",
+        "passed": true
+      },
+      {
+        "name": "slider receives the pointer at its thumb",
+        "passed": true
+      },
+      {
+        "name": "drag from 2.5 to -3 N retained -3 N",
+        "passed": true
+      },
+      {
+        "name": "slider receives the pointer at its thumb",
+        "passed": true
+      },
+      {
+        "name": "drag from -3 to 0 N retained 0 N",
+        "passed": true
+      },
+      {
+        "name": "slider receives the pointer at its thumb",
+        "passed": true
+      },
+      {
+        "name": "drag from 0 to 2.5 N retained 2.5 N",
+        "passed": true
+      },
+      {
+        "name": "slider takes over the demo",
+        "passed": true
+      },
+      {
+        "name": "eight keyboard increments set 0.8 N",
+        "passed": true
+      },
+      {
+        "name": "guide pauses motion without clearing the request",
+        "passed": true
+      },
+      {
+        "name": "steady speed, rolling wheels and continuous track",
+        "passed": true
+      },
+      {
+        "name": "measured force and velocity labels",
+        "passed": true
+      },
+      {
+        "name": "braking before reversal",
+        "passed": true
+      },
+      {
+        "name": "coasting under drag",
+        "passed": true
+      },
+      {
+        "name": "at rest in lesson 1",
+        "passed": true
+      },
+      {
+        "name": "upright at reset",
+        "passed": true
+      },
+      {
+        "name": "at rest in lesson 2",
+        "passed": true
+      },
+      {
+        "name": "ready for Python 4",
+        "passed": true
+      },
+      {
+        "name": "chart controls have separate hit areas 4",
+        "passed": true
+      },
+      {
+        "name": "guide and close action fit 4",
+        "passed": true
+      },
+      {
+        "name": "manual and Python agree at +0.8 N",
+        "passed": true
+      },
+      {
+        "name": "constant force ignores reversed reference",
+        "passed": true
+      },
+      {
+        "name": "P control approaches -0.833 m/s",
+        "passed": true
+      },
+      {
+        "name": "PID reduces the remaining velocity error",
+        "passed": true
+      },
+      {
+        "name": "only the tested force and speed lessons are marked",
+        "passed": true
+      },
+      {
+        "name": "next opens parking without executing a draft",
+        "passed": true
+      },
+      {
+        "name": "chart controls have separate hit areas 5",
+        "passed": true
+      },
+      {
+        "name": "guide and close action fit 5",
+        "passed": true
+      },
+      {
+        "name": "park at one metre",
+        "passed": true
+      },
+      {
+        "name": "parking awards its own badge and leaves the graph visible",
+        "passed": true
+      },
+      {
+        "name": "next opens balance without executing a draft",
+        "passed": true
+      },
+      {
+        "name": "chart controls have separate hit areas 6",
+        "passed": true
+      },
+      {
+        "name": "guide and close action fit 6",
+        "passed": true
+      },
+      {
+        "name": "ten seconds upright and centred",
+        "passed": true
+      },
+      {
+        "name": "four earned badges saved without credit for unplayed lessons",
+        "passed": true
+      },
+      {
+        "name": "review stays on lesson six",
+        "passed": true
+      },
+      {
+        "name": "at rest in lesson 3",
+        "passed": true
+      },
+      {
+        "name": "free return to a fresh manual experiment",
         "passed": true
       }
+    ]
+  },
+  "gainComparison": {
+    "scope": "QA-instrumented Windows Players on separate desktops. Real Pyodide execution. Trial commands injected via ReceivePidMessage; Unity chart buttons via NavigationSubmitEvent; no OS inputs. Screenshots are Unity only and exclude native WebView editor. Test runs are not shipping binaries.",
+    "runs": [
+      {
+        "report": "Logs/Verification/gain-090-baseline/Logs/Verification/gain-rehearsal-20261214T072524335528Z/result.json",
+        "sha256": "3af80792250f6271cac8faa011e34922b415d7d740e0861f5f3cfc66b092f41f",
+        "version": "0.9.0",
+        "buildAssembly": "cf866977790d0eb75375637d73af12275546c14cce431607d991cde972331b28",
+        "qaAssembly": "f291691f3d7ace742fe5770d79a697ea0bccd84de72279052f17cc4a31e38b7b",
+        "resolution": [
+          800,
+          600
+        ],
+        "samples": 1200,
+        "screenshots": 6,
+        "cases": [
+          "p4",
+          "p30",
+          "pid"
+        ]
+      },
+      {
+        "report": "Logs/Verification/gain-0100-baseline/Logs/Verification/gain-rehearsal-20261214T073309730497Z/result.json",
+        "sha256": "e5fd6f042904c5b793faaa5c5d93ad29e3c316bff7301e68543c46492ba86125",
+        "version": "0.10.0",
+        "buildAssembly": "9a3f730f1c52a5af9f7a8b14e2f8feba57970604efcfeeb17f7fe65e0ff24c32",
+        "qaAssembly": "d236d5c1c91c0efc54beddef80e41f568ec0b4e7e25e356cb2d265b54d59c8df",
+        "resolution": [
+          800,
+          600
+        ],
+        "samples": 2136,
+        "screenshots": 12,
+        "cases": [
+          "trial-4-p30",
+          "trial-5-p10",
+          "trial-5-p30",
+          "trial-5-outer10",
+          "trial-6-weak",
+          "trial-6-normal"
+        ]
+      },
+      {
+        "report": "Logs/Verification/gain-0100-baseline/Logs/Verification/gain-rehearsal-20261214T073501755771Z/result.json",
+        "sha256": "e12b6895728465050416d0626ba6293d2401671b016459695dd0e47ae5e63d5c",
+        "version": "0.10.0",
+        "buildAssembly": "9a3f730f1c52a5af9f7a8b14e2f8feba57970604efcfeeb17f7fe65e0ff24c32",
+        "qaAssembly": "d236d5c1c91c0efc54beddef80e41f568ec0b4e7e25e356cb2d265b54d59c8df",
+        "resolution": [
+          1366,
+          768
+        ],
+        "samples": 1200,
+        "screenshots": 6,
+        "cases": [
+          "p4",
+          "p30",
+          "pid"
+        ]
+      },
+      {
+        "report": "Logs/Verification/gain-0100-final/Logs/Verification/gain-rehearsal-20261214T073619335279Z/result.json",
+        "sha256": "d9eafd029b9f8896bdffab9ec98194695a6f170690934a22ef8317b943eb246e",
+        "version": "0.10.0",
+        "buildAssembly": "6cfbe7ea8f6421846da3ebf98962a33d12e691330c43e232e91c0720f8c54529",
+        "qaAssembly": "fb68bc58fe7abc64c6e6eaaa4210d88603562873c968beaeee0726b6ae08b924",
+        "resolution": [
+          800,
+          600
+        ],
+        "samples": 2136,
+        "screenshots": 12,
+        "cases": [
+          "trial-4-p30",
+          "trial-5-p10",
+          "trial-5-p30",
+          "trial-5-outer10",
+          "trial-6-weak",
+          "trial-6-normal"
+        ]
+      }
     ],
-    "published": true
+    "checks": {
+      "baselineVsManualCommonColumnsSamples": 1200,
+      "trialP30VsManualExactCsv": true,
+      "trialPreAndPostLayoutExactCsv": 9,
+      "trialChartDescriptionsMatchedForRunsOverTwoSeconds": 10,
+      "finalTrialAndDraftSteps": 2160,
+      "labelTextSizeAndChartButtonSpacingChecked": true
+    },
+    "descriptions": {
+      "trial-4-p30": "近 2 秒速度  0.66 ～ 1.26 m/s",
+      "trial-4-p30-other": "近 2 秒推力  -3.34 ～ 4.45 N",
+      "trial-5-p10": "近 2 秒速度约 0.00 m/s",
+      "trial-5-p10-other": "近 2 秒位置  0.99 ～ 1.00 m",
+      "trial-5-p30": "近 2 秒速度  -0.33 ～ 0.33 m/s",
+      "trial-5-p30-other": "近 2 秒位置  0.97 ～ 1.03 m",
+      "trial-5-outer10": "近 2 秒位置  0.78 ～ 1.23 m",
+      "trial-5-outer10-other": "近 2 秒速度  -1.23 ～ 1.24 m/s",
+      "trial-6-weak": "减小阻尼，看看能否站稳 10 秒。",
+      "trial-6-weak-other": "减小阻尼，看看能否站稳 10 秒。",
+      "trial-6-normal": "近 2 秒角度  -0.08 ～ 0.08 °",
+      "trial-6-normal-other": "近 2 秒位置约 0.00 m"
+    },
+    "finalCases": {
+      "trial-4-p30": {
+        "samples": 400,
+        "duration": 8.0,
+        "end": "paused",
+        "tailMinV": 0.6562106565261716,
+        "tailMaxV": 1.2554028001993478,
+        "tailVelocityReversals": 0,
+        "tailTargetCrossings": 12,
+        "minX": 0.0,
+        "maxX": 7.449593913214827,
+        "finalX": 7.449593913214827,
+        "finalDegrees": null,
+        "chart": {
+          "v": {
+            "seconds": 2,
+            "ymin": 0.4,
+            "ymax": 1.4000000000000001,
+            "samples": 401,
+            "imageSha256": "89c46f04b20fbadcf35ca72fd61355a9d83f1671a3cc633d92ebf99eff1d92e5"
+          },
+          "motorN": {
+            "seconds": 2,
+            "ymin": -10.0,
+            "ymax": 10.0,
+            "samples": 401,
+            "imageSha256": "28649238f49173f1c948c5be30f38b89c3f56f371df4f02db45cd081a900eb12"
+          }
+        },
+        "traceSha256": "d09a424a46b672b66f084d851c38d97fe3127a968bf9dd21f04adbec0decf9ff"
+      },
+      "trial-5-p10": {
+        "samples": 400,
+        "duration": 8.0,
+        "end": "paused",
+        "tailMinV": 0.000848237596532484,
+        "tailMaxV": 0.007491220939119221,
+        "tailVelocityReversals": 0,
+        "tailTargetCrossings": null,
+        "minX": 0.0,
+        "maxX": 0.9969716415194793,
+        "finalX": 0.9969716415194793,
+        "finalDegrees": null,
+        "chart": {
+          "v": {
+            "seconds": 2,
+            "ymin": -0.1,
+            "ymax": 0.1,
+            "samples": 401,
+            "imageSha256": "118eb56f1176905fa285938f7b1a278aea988ac2042e819b44d6e135e9e7b4f1"
+          },
+          "x": {
+            "seconds": 2,
+            "ymin": 0.9,
+            "ymax": 1.1,
+            "samples": 401,
+            "imageSha256": "5d49a80a70a70acf2981fffb18f59f2d1d25159785d51eb10e55c2885cb29bc6"
+          }
+        },
+        "traceSha256": "a10b0e205b4b5f428249411349b8bcf1cdc50bae17f5a6c65411fbdd810cfebd"
+      },
+      "trial-5-p30": {
+        "samples": 400,
+        "duration": 8.0,
+        "end": "paused",
+        "tailMinV": -0.3307688877465126,
+        "tailMaxV": 0.3360510474830872,
+        "tailVelocityReversals": 11,
+        "tailTargetCrossings": null,
+        "minX": 0.0,
+        "maxX": 1.0260198065509365,
+        "finalX": 0.9889490693088233,
+        "finalDegrees": null,
+        "chart": {
+          "v": {
+            "seconds": 2,
+            "ymin": -0.5,
+            "ymax": 0.5,
+            "samples": 401,
+            "imageSha256": "07448d2d33cbe91944fec3c2830df883062c990891fc1d2a620f77c8a6f0b7e9"
+          },
+          "x": {
+            "seconds": 2,
+            "ymin": 0.9,
+            "ymax": 1.1,
+            "samples": 401,
+            "imageSha256": "9a89a3ec3614b656d8894d2e404e4c028b2cdd05e0e0ac7024f6da6bd524412a"
+          }
+        },
+        "traceSha256": "f5d0e1c083af821ef17dd7c1ddd3a21b84ce8d0388aa80817dbc53a3bfebafad"
+      },
+      "trial-5-outer10": {
+        "samples": 400,
+        "duration": 8.0,
+        "end": "paused",
+        "tailMinV": -1.23329091910962,
+        "tailMaxV": 1.2404776538071869,
+        "tailVelocityReversals": 5,
+        "tailTargetCrossings": null,
+        "minX": 0.0,
+        "maxX": 1.2323031015273194,
+        "finalX": 0.8072852712514484,
+        "finalDegrees": null,
+        "chart": {
+          "x": {
+            "seconds": 2,
+            "ymin": 0.6000000000000001,
+            "ymax": 1.4000000000000001,
+            "samples": 401,
+            "imageSha256": "6e6246abc782275a981b6d640dcf167582e11d756dfaac7c520ae98e6b781fa1"
+          },
+          "v": {
+            "seconds": 2,
+            "ymin": -2.0,
+            "ymax": 2.0,
+            "samples": 401,
+            "imageSha256": "c8c8fa3f6ddd91231dd45f41440b0b1bc0cfe010d5adfe392f2ad9410477b4a5"
+          }
+        },
+        "traceSha256": "37bbd6fd7366de0adcf818d0ea2e000d27e511bd37ab32d8169dc2c1ffb0968c"
+      },
+      "trial-6-weak": {
+        "samples": 36,
+        "duration": 0.72,
+        "end": "angle_limit",
+        "tailMinV": -0.002460643757091257,
+        "tailMaxV": 1.3007546004038193,
+        "tailVelocityReversals": 1,
+        "tailTargetCrossings": null,
+        "minX": -8.00590300402703e-05,
+        "maxX": 0.4851749739640748,
+        "finalX": 0.4851749739640748,
+        "finalDegrees": -25.91932973379142,
+        "chart": {
+          "theta": {
+            "seconds": 10,
+            "ymin": -26.6,
+            "ymax": 26.6,
+            "samples": 37,
+            "imageSha256": "cf215498acbdf2961c20c6a8c2524c046d508a1ed35b6ce9aa5d1f6e1cd39ccc"
+          },
+          "x": {
+            "seconds": 10,
+            "ymin": -1.8,
+            "ymax": 1.8,
+            "samples": 37,
+            "imageSha256": "9509d3fcb6cbf27e8518c834cc5f15df206a1a66d4758a7da0409bc24a5fcd64"
+          }
+        },
+        "traceSha256": "b414f71f54bc4cd29e0417650d6096cc3b74a091508443b17af654921b7364ba"
+      },
+      "trial-6-normal": {
+        "samples": 500,
+        "duration": 10.0,
+        "end": "time_limit",
+        "tailMinV": -0.01683268297509008,
+        "tailMaxV": 0.015451498479805965,
+        "tailVelocityReversals": 8,
+        "tailTargetCrossings": null,
+        "minX": -0.0016211865349547586,
+        "maxX": 0.2678836752342615,
+        "finalX": 0.000944199126449167,
+        "finalDegrees": -0.036842128709206404,
+        "chart": {
+          "theta": {
+            "seconds": 10,
+            "ymin": -8.0,
+            "ymax": 8.0,
+            "samples": 501,
+            "imageSha256": "085a96d1fad5f9496b23d5e5a7d9cba75b9e5e130563b7540db7e0ab7b47b714"
+          },
+          "x": {
+            "seconds": 10,
+            "ymin": -1.8,
+            "ymax": 1.8,
+            "samples": 501,
+            "imageSha256": "ca7a69e8de69ab8e5da44a864ba9bcb4c7485fe790f9f133109314bf45d05902"
+          }
+        },
+        "traceSha256": "78816663f266d67e7b4a8ef29609208ca75d74d4c489d79c00d3641406f9b800"
+      }
+    }
   },
-  "installerRuntimeValidation": {
-    "passed": true,
-    "checks": 22,
-    "fromVersion": "0.1.0",
-    "toVersion": "0.2.0",
-    "waitForOldPlayer": true,
-    "automaticRestartVerified": true,
-    "profileBytesPreserved": true,
-    "defaultUserDataUnchanged": true,
-    "qaInstallationUninstalled": true,
-    "report": "../Logs/Verification/installer-20261122T134833709532Z/result.json"
+  "reports": {
+    "source": {
+      "path": "Logs/Verification/source-check/result.json",
+      "sha256": "2add54fc54ae1b0891e7a8a549bdafc732983a975c5332a216a50b561db6f6dc"
+    },
+    "numeric": {
+      "path": "Logs/Verification/gain-20261214T073558Z-hkxr2kej/result.json",
+      "sha256": "6dec9969b0cdefd6afe839c8b1beddd14d9434154a5328b10a841723bd4e2251"
+    },
+    "browser": {
+      "path": "Web/PidLesson/output/playwright/compare/result.json",
+      "sha256": "4653c4ab7f5819b80bd06feb856de40eb170ae909d17e4aff2d7c44cb31fff79"
+    },
+    "course": {
+      "path": "Logs/Verification/force-rehearsal-800x600-20261214T073752099863Z/result.json",
+      "sha256": "fdea8e0acf0e4cefc342a23b21e2a57150f24779525d8b6fd1b37ce749fc7c0f"
+    },
+    "trials": {
+      "path": "Logs/Verification/gain-0100-final/Logs/Verification/gain-rehearsal-20261214T073619335279Z/result.json",
+      "sha256": "d9eafd029b9f8896bdffab9ec98194695a6f170690934a22ef8317b943eb246e"
+    },
+    "comparison": {
+      "path": "Logs/Verification/gain-0100-final/evidence.json",
+      "sha256": "bcf64f8f1ca0ab9c2e9e45955c5cc8e0d58e2e357951e48dbbdbd37ce6174b5f"
+    },
+    "startup": {
+      "path": "Logs/Verification/gain-shipping-ebdtr3n1/result.json",
+      "sha256": "ea0aa874feb97c37a5c0110022960b42145fd0259729d23a124171df6e57b6a9"
+    }
   },
-  "publicUnityReleasePublished": true,
-  "remoteDownloadInstallRoundTripVerified": true,
-  "screenshotSource": "Unity ScreenCapture, real Windows Player",
-  "historicalSummary": "verification-summary-v0.1.0.json",
-  "notes": "The 237 UI, 35 preference, 46 updater contract, and 22 local installer checks are retained as the release-candidate validation. Following publication, 31 real online update checks passed. Historical 212 and post-retirement 69 counts are not added.",
-  "releaseUrl": "https://github.com/Herd1s/Control_study/releases/tag/unity-v0.2.0",
-  "releaseSourceCommit": "e1c53f2453671a85786068a30ddb5365818aefcb",
-  "onlineUpdateValidation": {
-    "passed": true,
-    "checks": 31,
-    "report": "online-update-verification.json",
-    "baselineVersion": "0.1.1",
-    "targetVersion": "0.2.0",
-    "baselineIsDedicatedValidationBuild": true,
-    "repeatCheck": "UpToDate"
-  }
+  "published": false,
+  "installerBuilt": false
 }

@@ -1,0 +1,162 @@
+{
+  "date": "2026-11-23",
+  "version": "0.4.0",
+  "unityVersion": "6000.5.7f1",
+  "reportPathBase": "Documentation directory",
+  "releaseState": "local-unpublished",
+  "windowsPlayerBuilt": true,
+  "finalBuildLog": "../Logs/build-20261123-005159.log",
+  "managedAssemblySha256": "5a13e47e0758dd02ea26047056547860e904feaa62d2b7cfa47b54f58b809478",
+  "sourceCheck": {
+    "runtimeFiles": 21,
+    "editorFiles": 3,
+    "passed": true,
+    "workingSourcesStillMatch": true,
+    "report": "../Logs/Verification/source-check/result.json"
+  },
+  "playerInteractionChecks": [
+    {
+      "scope": "chapter-three-1366x768",
+      "passed": true,
+      "checks": 47,
+      "sessions": 4,
+      "runtimeErrorCount": 0,
+      "report": "../Logs/Verification/chapter-three-1366x768/result.json",
+      "currentBuild": true
+    },
+    {
+      "scope": "chapter-three-800x600",
+      "passed": true,
+      "checks": 47,
+      "sessions": 4,
+      "runtimeErrorCount": 0,
+      "report": "../Logs/Verification/chapter-three-800x600/result.json",
+      "currentBuild": true
+    },
+    {
+      "scope": "player-1366x768",
+      "passed": true,
+      "checks": 27,
+      "sessions": 1,
+      "runtimeErrorCount": 0,
+      "report": "../Logs/Verification/player-1366x768/result.json",
+      "currentBuild": true
+    },
+    {
+      "scope": "chapter-two-800x600",
+      "passed": true,
+      "checks": 74,
+      "sessions": 4,
+      "runtimeErrorCount": 0,
+      "report": "../Logs/Verification/chapter-two-800x600/result.json",
+      "currentBuild": true
+    }
+  ],
+  "totalPlayerInteractionChecks": 195,
+  "preferencesCheck": {
+    "passed": true,
+    "checks": 104,
+    "rerun": true,
+    "utc": "2026-11-22T16:49:48.8115132Z",
+    "report": "../Logs/Verification/chapter-three-progress-check/result.json"
+  },
+  "velocityModelCheck": {
+    "passed": true,
+    "checks": 18,
+    "rerun": true,
+    "utc": "2026-11-22T16:50:24.9211126Z",
+    "modelSha256": "75eee6af3eb22a01d750984c8760e8e941e2a1d7981c4ade6049dec7dc658a46",
+    "report": "../Logs/Verification/velocity-check/result.json"
+  },
+  "updaterContracts": {
+    "passed": true,
+    "checks": 46,
+    "rerun": false,
+    "report": "../Logs/Verification/update-check/result.json"
+  },
+  "liveGitHubCheck": {
+    "state": "UpToDate",
+    "status": "当前版本高于公开版本，无需更新。",
+    "availableVersion": "",
+    "networkSuccess": true,
+    "rerun": false,
+    "verifiedOn": "2026-11-22",
+    "verifiedClientVersion": "0.3.0"
+  },
+  "dotnetPhysicsReplay": {
+    "passed": true,
+    "runtime": ".NET 9.0.14",
+    "utc": "2026-11-22T14:20:50.7281678Z",
+    "fixturePath": "../Tools/PhysicsCheck/Fixtures/physics-golden.json",
+    "modelSha256": "777dc0d730760352afdd531fe2ee839c922e08bb0acf35b29b2cc98e9bf21b77",
+    "tolerance": 1e-10,
+    "cases": 19,
+    "operations": 3848,
+    "numericComparisons": 30784,
+    "lifecycleComparisons": 19240,
+    "invariantChecks": 7,
+    "maxAbsoluteError": 0,
+    "worstLocation": "none",
+    "failure": "",
+    "rerun": false,
+    "report": "../Logs/Verification/physics-verification-dotnet.json"
+  },
+  "physicsModelUnchanged": true,
+  "frozenReferenceSha256": "f59e0bd53e059048c30547c914eceb844308ceffdd350a303353749efae92261",
+  "frozenReferenceHashRechecked": true,
+  "unityEditorPhysicsRerun": false,
+  "learningProgressSchema": 3,
+  "previousProgressSchemasAccepted": [
+    1,
+    2
+  ],
+  "speedExerciseStartsAtRestAfterRestart": true,
+  "installerPackage": {
+    "utc": "2026-11-22T17:05:23.989226+00:00",
+    "passed": true,
+    "buildShell": "Windows PowerShell 5.1",
+    "version": "0.4.0",
+    "installer": "../Builds/Releases/0.4.0/ControlLab-Unity-Setup-0.4.0.exe",
+    "installerBytes": 25669520,
+    "installerSha256": "fd30f2b68979457d3806d5e08d826ac2d76369cd3eb457bd93906c197479eb42",
+    "portableZip": "../Builds/Releases/0.4.0/ControlLab-Unity-Portable-0.4.0-windows-x64.zip",
+    "portableBytes": 34969864,
+    "portableEntryCount": 153,
+    "portableCrcPassed": true,
+    "portableRuntimeSha256": "5a13e47e0758dd02ea26047056547860e904feaa62d2b7cfa47b54f58b809478",
+    "buildRuntimeSha256": "5a13e47e0758dd02ea26047056547860e904feaa62d2b7cfa47b54f58b809478",
+    "manifestMatchesInstaller": true,
+    "checksums": [
+      {
+        "name": "ControlLab-Unity-Setup-0.4.0.exe",
+        "sha256": "fd30f2b68979457d3806d5e08d826ac2d76369cd3eb457bd93906c197479eb42",
+        "passed": true
+      },
+      {
+        "name": "ControlLab-Unity-Portable-0.4.0-windows-x64.zip",
+        "sha256": "d42085b51bad185e760ee3fd03a0c56dac0c133879381eaba325d3575e176af9",
+        "passed": true
+      },
+      {
+        "name": "unity-update.json",
+        "sha256": "82f51efa291c3a1a37470ff35ec2e0451b597cdfaa61b71d6688ad6ebcf63b81",
+        "passed": true
+      }
+    ],
+    "published": false
+  },
+  "installerRuntimeValidationRerun": false,
+  "publicUnityReleasePublished": false,
+  "remoteDownloadInstallRoundTripVerified": false,
+  "screenshotSource": "Unity ScreenCapture, real Windows Player",
+  "screenshots": [
+    "chapter-three.png",
+    "chapter-three-compact.png",
+    "chapter-three-moving.png",
+    "lesson-one.png",
+    "gravity-and-torque.png",
+    "chapter-two-compact.png"
+  ],
+  "historicalSummary": "verification-summary-v0.3.0.json",
+  "notes": "Local 0.4.0 adds the independent pole-free velocity-slider exercise. The 195 UI checks, 104 storage checks and 18 velocity-model checks are current delivery evidence. The UI total includes chapter three at both sizes, chapter one at 1366x768, and chapter two at 800x600 only; the historical chapter-two 1366x768 checks are not counted. The 46 updater contracts, previous live GitHub query and 19 cart-pole replay cases are retained evidence, not rerun for this build. The unchanged cart-pole and reference-fixture hashes were rechecked. Current installer manifest, SHA256 checksums, ZIP CRC, runtime assembly and build-info were verified. Installer execution and online installation were not repeated; no release was published."
+}

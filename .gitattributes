@@ -10,3 +10,5 @@
 *.asset whitespace=-blank-at-eol
 *.mat whitespace=-blank-at-eol
 *.unity whitespace=-blank-at-eol
+# The offline editor manifest verifies the exact bytes of every bundled file.
+unity-prototype/Assets/StreamingAssets/PidLesson/** -text !eol

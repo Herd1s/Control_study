@@ -18,6 +18,20 @@ from check_studio_windows import StudioSession, user32
 class ProgressSession(StudioSession):
     """Resolve settings, studio, and first-chapter controls from telemetry."""
 
+    def drag_cart(self, distance=24):
+        """Start a physical experiment through the learner's real mouse gesture."""
+        cart = self.current()["cartScreenPosition"]
+        self.move(cart["x"], cart["y"])
+        self.down()
+        try:
+            self.wait(lambda value: value["isDragging"], "Cart did not accept mouse drag")
+            for index in range(1, 9):
+                self.move(cart["x"] + distance * index / 8, cart["y"])
+                time.sleep(.02)
+        finally:
+            self.up()
+        return self.wait(lambda value: value["time"] > 0, "Drag did not start the experiment")
+
     def element(self, name):
         state = self.current()
         candidates = list(state.get("settingsElements", [])) + list(state.get("studioElements", []))
@@ -143,8 +157,8 @@ def main():
         session.click("concept-gravity")
         state = session.wait(lambda value: value["activeConcept"] == 1 and value["explanationVisible"], "Gravity explanation did not open")
         expect(state["rememberProgress"], "resume can be reenabled from the lesson")
-        session.click("nudge-button")
-        state = session.wait(lambda value: value["isRunning"] and value["time"] > 0, "Nudge did not start the physical experiment")
+        session.drag_cart()
+        state = session.wait(lambda value: value["isRunning"] and value["time"] > 0, "Drag did not start the physical experiment")
         expect(state["time"] > 0, "exit checkpoint is exercised during a running experiment")
         state = open_settings()
         paused_time, paused_x = state["time"], state["x"]
@@ -167,12 +181,14 @@ def main():
         expect(state["cartName"] == expected_name and state["drawingPixelCount"] == expected_pixels,
                "resumed lesson keeps the personalized cart")
         session.capture("lesson-resumed.png")
-        nudge = session.element("nudge-button")
+        underlying = session.element("explain-button")
+        explanation_before = state["explanationVisible"]
         state = open_settings()
-        session.move(nudge["centerX"], nudge["centerY"])
+        session.move(underlying["centerX"], underlying["centerY"])
         session.down(); time.sleep(.06); session.up(); time.sleep(.2)
         state = session.current()
-        expect(state["settingsOpen"] and idle(state), "settings mask blocks the underlying nudge button")
+        expect(state["settingsOpen"] and idle(state) and state["explanationVisible"] == explanation_before,
+               "settings mask blocks the underlying explanation button")
         session.capture("settings-lesson.png")
         toggle(False)
         close_settings()

@@ -14,6 +14,7 @@ namespace ControlLab.UnityPrototype
         public Camera PresentationCamera => sceneCamera;
         public UIDocument Document => document;
         public bool ExplanationOpen => explanationOpen;
+        internal bool RecordingForceLesson { get; private set; }
         public int ActiveConcept => activeConcept;
         public Vector3 CartScreenPosition => sceneCamera == null ? Vector3.zero :
             sceneCamera.WorldToScreenPoint(cart.TransformPoint(new Vector3(0, .35f, -.2f)));
@@ -22,8 +23,12 @@ namespace ControlLab.UnityPrototype
         const float PivotHeight = .48f;
         readonly Plane dragPlane = new Plane(Vector3.forward, Vector3.zero);
         readonly List<UnityEngine.Object> ownedAssets = new List<UnityEngine.Object>();
-        Transform sceneRoot, cart, pole, leftWheel, rightWheel, gravityMarker;
+        Transform sceneRoot, cart, pole, leftWheel, rightWheel, gravityMarker, pivotBearing, pivotCentre;
+        GameObject originInlay;
         Camera sceneCamera;
+        Renderer studioFloor;
+        Vector3 defaultCameraPosition;
+        bool viewingFullSwing;
         Light keyLight;
         Material cartMaterial, haloMaterial;
         LineRenderer leftCue, rightCue, momentumVector, gravityVector;
@@ -31,7 +36,7 @@ namespace ControlLab.UnityPrototype
         PanelSettings panelSettings;
         VisualElement overlay, hero, explanation, footer;
         Label headline, guidance, explanationText;
-        Button resetButton, nudgeButton, explainButton;
+        Button resetButton, explainButton;
         readonly Button[] conceptButtons = new Button[3];
         readonly string[] conceptDescriptions =
         {
@@ -47,6 +52,7 @@ namespace ControlLab.UnityPrototype
 
         void Awake()
         {
+            RecordingForceLesson = PrototypeCapture.RecordingRequested();
             Model = new PendulumModel();
             QualitySettings.vSyncCount = 1;
             Application.targetFrameRate = 60;
@@ -56,6 +62,7 @@ namespace ControlLab.UnityPrototype
             preferences = AppPreferencesStore.Load(progress);
             InitializeWelcome();
             InitializeSettings();
+            InitializeChapters();
             RestoreLearningProgress();
             RefreshPose();
             UpdateResponsiveLayout();
@@ -77,7 +84,18 @@ namespace ControlLab.UnityPrototype
             sceneCamera.farClipPlane = 60f;
             sceneCamera.allowHDR = false;
             sceneCamera.allowMSAA = true;
-            cameraObject.transform.position = new Vector3(0, 2.5f, -9f);
+            // Chapter four uses a smaller scene viewport. Clear the entire
+            // window first so UI outside that viewport never retains old frames.
+            var background = new GameObject("Full window background", typeof(Camera));
+            background.transform.SetParent(sceneRoot, false);
+            var backgroundCamera = background.GetComponent<Camera>();
+            backgroundCamera.depth = -100;
+            backgroundCamera.cullingMask = 0;
+            backgroundCamera.clearFlags = CameraClearFlags.SolidColor;
+            backgroundCamera.backgroundColor = Color.white;
+            backgroundCamera.allowHDR = false;
+            defaultCameraPosition = new Vector3(0, 2.5f, -9f);
+            cameraObject.transform.position = defaultCameraPosition;
             cameraObject.transform.LookAt(new Vector3(0, .92f, 0));
             cameraObject.AddComponent<AudioListener>();
 
@@ -111,7 +129,8 @@ namespace ControlLab.UnityPrototype
             ground.transform.SetParent(sceneRoot, false);
             ground.transform.localScale = new Vector3(8, 1, 8);
             ground.transform.position = new Vector3(0, -.02f, 0);
-            ground.GetComponent<Renderer>().sharedMaterial = groundMaterial;
+            studioFloor = ground.GetComponent<Renderer>();
+            studioFloor.sharedMaterial = groundMaterial;
             RemoveCollider(ground);
 
             var rail = Surface("Rail ceramic", Hex("E6E9EE"), .12f, .4f);
@@ -121,7 +140,7 @@ namespace ControlLab.UnityPrototype
             RoundedBox("Track line", sceneRoot, new Vector3(5.36f, .022f, .035f), .01f,
                 new Vector3(0, .128f, -.18f), railTop);
             var center = Surface("Origin inlay", Hex("A5B6CA"), .3f, .35f);
-            RoundedBox("Center inlay", sceneRoot, new Vector3(.025f, .007f, .2f), .003f,
+            originInlay = RoundedBox("Center inlay", sceneRoot, new Vector3(.025f, .007f, .2f), .003f,
                 new Vector3(0, .121f, .12f), center);
 
             cart = new GameObject("Draggable cart").transform;
@@ -153,7 +172,9 @@ namespace ControlLab.UnityPrototype
             var pivotHub = Cylinder("Pivot bearing", cart, new Vector3(0, PivotHeight, -.02f),
                 new Vector3(.12f, .042f, .12f), cap);
             pivotHub.transform.localRotation = Quaternion.Euler(90, 0, 0);
+            pivotBearing = pivotHub.transform;
             Sphere("Pivot center", cart, new Vector3(0, PivotHeight, -.068f), .042f, cartMaterial);
+            pivotCentre = cart.Find("Pivot center");
 
             leftCue = Cue("Left drag cue", -1);
             rightCue = Cue("Right drag cue", 1);
@@ -234,6 +255,9 @@ namespace ControlLab.UnityPrototype
             tire.transform.localRotation = Quaternion.Euler(90, 0, 0);
             var hub = Cylinder("Hub", wheel, new Vector3(0, 0, -.045f), new Vector3(.105f, .006f, .105f), rim);
             hub.transform.localRotation = Quaternion.Euler(90, 0, 0);
+            // An off-centre inset makes the wheel's rotation readable even at
+            // low speed. It belongs to the wheel, not the customizable skin.
+            Sphere("Hub index", wheel, new Vector3(0, .029f, -.054f), .022f, rubber);
             return wheel;
         }
 
@@ -333,7 +357,8 @@ namespace ControlLab.UnityPrototype
 
         void RefreshConceptVisuals()
         {
-            if (stage != ExperienceStage.Lesson)
+            RefreshObservationVisuals();
+            if (stage != ExperienceStage.Lesson || chapter != 1)
             {
                 leftCue.enabled = rightCue.enabled = momentumVector.enabled = gravityVector.enabled = false;
                 gravityMarker.gameObject.SetActive(false);
@@ -448,12 +473,9 @@ namespace ControlLab.UnityPrototype
             SelectConcept(0);
             explanation.style.display = DisplayStyle.None;
             footer = Element("footer", overlay);
-            resetButton = new Button(ResetExperiment) { text = "再试一次", name = "reset-button" };
+            resetButton = new Button(ResetExperiment) { text = "重置", name = "reset-button" };
             resetButton.AddToClassList("pill"); resetButton.AddToClassList("primary");
             footer.Add(resetButton);
-            nudgeButton = new Button(Nudge) { text = "轻推一下", name = "nudge-button" };
-            nudgeButton.AddToClassList("pill"); nudgeButton.AddToClassList("secondary");
-            footer.Add(nudgeButton);
             explainButton = new Button(ToggleExplanation) { text = "为什么会倒？", name = "explain-button" };
             explainButton.AddToClassList("pill"); explainButton.AddToClassList("quiet");
             footer.Add(explainButton);
@@ -469,6 +491,8 @@ namespace ControlLab.UnityPrototype
 
         void ToggleExplanation()
         {
+            if (chapter == 3) { ReleaseDrive(); return; }
+            if (chapter == 2) { ToggleObservationExplanation(); return; }
             explanationOpen = !explanationOpen;
             explanation.style.display = explanationOpen ? DisplayStyle.Flex : DisplayStyle.None;
             hero.style.display = explanationOpen ? DisplayStyle.None : DisplayStyle.Flex;
@@ -494,10 +518,12 @@ namespace ControlLab.UnityPrototype
             if (overlay == null || sceneCamera == null) return;
             bool compact = Screen.width < 900;
             overlay.EnableInClassList("compact", compact);
+            overlay.EnableInClassList("narrow-top", Screen.width < 1170);
             explanation.style.maxWidth = Mathf.Max(1, Screen.width - 48);
             sceneCamera.orthographicSize = Mathf.Max(2.3f, 3f / Mathf.Max(.7f, (float)Screen.width / Mathf.Max(1, Screen.height)));
             lastWidth = Screen.width;
             lastHeight = Screen.height;
+            if (pidPanel != null) RefreshChapterInterface();
         }
 
         void Update()
@@ -509,6 +535,8 @@ namespace ControlLab.UnityPrototype
                 UpdateResponsiveLayout();
             }
             TickSettings();
+            TickPidBridge();
+            TickLessonTransition();
             if (settingsOpen)
             {
                 if (Input.GetKeyDown(KeyCode.Escape)) CloseSettings();
@@ -516,21 +544,35 @@ namespace ControlLab.UnityPrototype
             }
             TickWelcome();
             if (stage != ExperienceStage.Lesson) return;
-            ReadPointer();
-            if (Model.IsRunning)
+            if (courseMenuOpen)
             {
-                accumulator += Mathf.Min(Time.unscaledDeltaTime, .1f);
-                while (accumulator >= PendulumModel.Dt)
-                {
-                    Model.Tick();
-                    accumulator -= PendulumModel.Dt;
-                    if (!Model.IsRunning) { accumulator = 0; break; }
-                }
+                if (Input.GetKeyDown(KeyCode.Escape)) SetCourseMenu(false);
+                return;
             }
-            else accumulator = 0;
+            if (IsCodeLesson) TickPidMotion();
+            else if (chapter == 3) TickSpeedMotion();
+            else
+            {
+                ReadPointer();
+                if (Model.IsRunning && !showingPassage)
+                {
+                    accumulator += Mathf.Min(Time.unscaledDeltaTime, .1f);
+                    while (accumulator >= PendulumModel.Dt)
+                    {
+                        Model.Tick();
+                        accumulator -= PendulumModel.Dt;
+                        if (!Model.IsRunning) { accumulator = 0; break; }
+                    }
+                }
+                else accumulator = 0;
+            }
+            TickJourney();
             RefreshPose();
             RefreshInterface();
-            if (Input.GetKeyDown(KeyCode.Escape)) EndDrag();
+            TickChapterObservations();
+            TickSpeedInterface();
+            if (IsCodeLesson) TickCodePanel();
+            if (Input.GetKeyDown(KeyCode.Escape)) { EndDrag(); if (chapter == 3) ReleaseDrive(); else if (IsCodeLesson) StopPid(); }
         }
 
         void ReadPointer()
@@ -578,7 +620,7 @@ namespace ControlLab.UnityPrototype
             var picked = overlay.panel.Pick(RuntimePanelUtils.ScreenToPanel(overlay.panel, point));
             while (picked != null)
             {
-                if (picked is Button) return true;
+                if (picked is Button || picked is Slider) return true;
                 picked = picked.parent;
             }
             return false;
@@ -586,13 +628,19 @@ namespace ControlLab.UnityPrototype
 
         public void BeginDrag()
         {
+            CancelPassage();
             Model.BeginDrag();
+            dragOrigin = Model.X;
             hasTried = true;
             accumulator = 0;
             RefreshPose();
         }
 
-        public void DragTo(double targetX) => Model.DragTo(targetX);
+        public void DragTo(double targetX)
+        {
+            Model.DragTo(targetX);
+            if (Model.IsDragging && Math.Abs(targetX - dragOrigin) >= .04) movingByHand = true;
+        }
 
         public void EndDrag()
         {
@@ -602,35 +650,54 @@ namespace ControlLab.UnityPrototype
 
         public void ResetExperiment()
         {
+            if (IsCodeLesson) { ResetPid(); return; }
+            CancelPassage();
             EndDrag();
-            Model.Reset();
+            if (chapter == 3) ResetManualDrive(); else Model.Reset();
             accumulator = 0;
             RefreshPose();
             RefreshInterface();
-        }
-
-        public void Nudge()
-        {
-            Model.Nudge();
-            hasTried = true;
+            TickChapterObservations();
+            TickSpeedInterface();
         }
 
         void RefreshPose()
         {
+            UpdatePidPresentation();
             if (stage != ExperienceStage.Lesson)
             {
                 RefreshWelcomePose();
                 RefreshConceptVisuals();
                 return;
             }
-            cart.localPosition = new Vector3((float)Model.X, 0, 0);
-            pole.localRotation = Quaternion.Euler(0, 0, -(float)(Model.Theta * Mathf.Rad2Deg));
-            float wheelRotation = -(float)Model.X / .095f * Mathf.Rad2Deg;
-            leftWheel.localRotation = rightWheel.localRotation = Quaternion.Euler(0, 0, wheelRotation);
+            bool showPole = chapter < 3 || chapter >= 6;
+            pole.gameObject.SetActive(showPole);
+            pivotBearing.gameObject.SetActive(showPole);
+            pivotCentre.gameObject.SetActive(showPole);
+            double position = chapter == 3 ? FollowManualCart() : IsCodeLesson ? CodeX : Model.X;
+            // Only the first award animates back to the starting pose. The
+            // second lesson opens after this animation with real zero readings.
+            if (showingPassage) position *= 1 - ReturnFraction;
+            float scale = chapter == 3 ? 1.38f : chapter == 4 ? 1.3f : 1;
+            float sceneX = chapter == 3 ? (float)followX : chapter == 4 ? 0 : (float)position;
+            cart.localScale = Vector3.one * scale;
+            cart.localPosition = new Vector3(sceneX, .125f * (1 - scale), 0);
+            pole.localRotation = Quaternion.Euler(0, 0, -(float)((chapter >= 6 ? Balance.Theta : Model.Theta) * Mathf.Rad2Deg) * (1 - ReturnFraction));
+            double circumference = 2 * Math.PI * .095 * scale;
+            WheelAngle = (float)(-(position % circumference) / circumference * 360);
+            leftWheel.localRotation = rightWheel.localRotation = Quaternion.Euler(0, 0, WheelAngle);
+            if (chapter == 3 || chapter == 4) UpdateRollingTrack(chapter == 3 ? TrackOffset : position);
+            if (IsCodeLesson) pidPanel.SetThrust(CartScreenPosition, scale, sceneCamera, CodeForce);
             cartMaterial.color = Color.Lerp(cartBaseColor, Color.Lerp(cartBaseColor, Color.white, .12f), hoverAmount);
-            cueAmount = Mathf.MoveTowards(cueAmount, hasTried ? 0 : 1, Time.unscaledDeltaTime * 4f);
+            cueAmount = Mathf.MoveTowards(cueAmount, chapter >= 3 || hasTried ? 0 : 1, Time.unscaledDeltaTime * 4f);
             var cueColor = new Color(.06f, .44f, .86f, cueAmount * .42f);
             leftCue.startColor = leftCue.endColor = rightCue.startColor = rightCue.endColor = cueColor;
+            if (cueAmount > 0)
+            {
+                float drift = .042f * (1 - Mathf.Cos(Time.unscaledTime * 3.2f));
+                leftCue.transform.localPosition = Vector3.left * drift;
+                rightCue.transform.localPosition = Vector3.right * drift;
+            }
             RefreshConceptVisuals();
         }
 
@@ -644,19 +711,23 @@ namespace ControlLab.UnityPrototype
             {
                 wasFallen = Model.HasFallen;
                 headline.text = wasFallen ? "倒下了，也没关系。" : "抓住小车，\n试着接住杆。";
-                guidance.text = wasFallen ? "重新抓住小车，就能再试。" : "不急，先感受它的变化。";
             }
-            nudgeButton.SetEnabled(!Model.HasFallen);
+            if (chapter == 1)
+                guidance.text = !Cleared(1) ? "拖一拖再松手，杆倒了也能过关。"
+                    : wasFallen ? "重新抓住小车，就能再试。" : "想再玩一会儿，随时可以。";
         }
 
-        void OnApplicationFocus(bool focused) { if (!focused) { EndDrag(); SaveSession(); } }
-        void OnApplicationPause(bool paused) { if (paused) { EndDrag(); SaveSession(); } }
+        void OnApplicationFocus(bool focused) { if (!focused) { movingByHand = false; EndDrag(); ClearSpeedForFocusLoss(); SaveSession(); } }
+        void OnApplicationPause(bool paused) { if (paused) { movingByHand = false; EndDrag(); ClearSpeedForFocusLoss(); SaveSession(); } }
         void OnApplicationQuit() { EndDrag(); SaveSession(); }
         void OnDisable() { EndDrag(); }
         void OnDestroy()
         {
             updater?.Dispose();
             settingsPanel?.Dispose();
+            observationPanel?.Dispose();
+            speedPanel?.Dispose();
+            DisposePid();
             studio?.Dispose();
             foreach (var asset in ownedAssets) if (asset != null) Destroy(asset);
         }

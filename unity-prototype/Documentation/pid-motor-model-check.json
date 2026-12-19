@@ -1,0 +1,210 @@
+{
+  "passed": true,
+  "utc": "2026-11-23T07:07:41.1595106Z",
+  "runtime": ".NET 9.0.14",
+  "modelSha256": "aa27da7b38d5695eb2cac2d16a1ed9b2ed16380632932a3a4d581e64dbf12857",
+  "fixedStepSeconds": 0.02,
+  "massKg": 1,
+  "dragNewtonSecondsPerMetre": 0.8,
+  "maxForceNewtons": 6,
+  "motorTimeConstantSeconds": 0.12,
+  "controlDelaySteps": 2,
+  "controlDelaySeconds": 0.04,
+  "integrator": "exact joint ZOH solution of tau*F\u0027=u_delayed-F; m*v\u0027=F-b*v; x\u0027=v",
+  "independentReference": "coupled RK4 at 0.0002 seconds with separately queued delayed inputs",
+  "maxRk4Difference": 2.318145675417327E-13,
+  "tolerance": 1E-10,
+  "checks": [
+    {
+      "name": "fresh model and reset are stationary with zero motor and command states",
+      "passed": true
+    },
+    {
+      "name": "target is reference only and paused commands never enqueue",
+      "passed": true
+    },
+    {
+      "name": "target clamp changes no physical or lifecycle state",
+      "passed": true
+    },
+    {
+      "name": "nonfinite target NaN is rejected atomically",
+      "passed": true
+    },
+    {
+      "name": "nonfinite force NaN leaves physical state and delay queue intact",
+      "passed": true
+    },
+    {
+      "name": "nonfinite target \u221E is rejected atomically",
+      "passed": true
+    },
+    {
+      "name": "nonfinite force \u221E leaves physical state and delay queue intact",
+      "passed": true
+    },
+    {
+      "name": "nonfinite target -\u221E is rejected atomically",
+      "passed": true
+    },
+    {
+      "name": "nonfinite force -\u221E leaves physical state and delay queue intact",
+      "passed": true
+    },
+    {
+      "name": "40 ms transport delay holds the first two intervals exactly at rest",
+      "passed": true
+    },
+    {
+      "name": "FIFO preserves distinct commands with exactly two steps of latency",
+      "passed": true
+    },
+    {
+      "name": "motor reaches 63.2 percent after one response time following transport delay",
+      "passed": true
+    },
+    {
+      "name": "constant force 1 agrees with complete delayed two-state closed form",
+      "passed": true
+    },
+    {
+      "name": "constant force -1 agrees with complete delayed two-state closed form",
+      "passed": true
+    },
+    {
+      "name": "joint exact integration agrees with fine-step RK4 for varying delayed commands",
+      "passed": true
+    },
+    {
+      "name": "large finite requests saturate before the delay and preserve motor continuity",
+      "passed": true
+    },
+    {
+      "name": "command reversal retains delayed old effort and motor thrust cannot flip instantaneously",
+      "passed": true
+    },
+    {
+      "name": "zero command retains residual drive then decays to coasting and rest",
+      "passed": true
+    },
+    {
+      "name": "pause freezes current thrust and queue and resume matches uninterrupted control",
+      "passed": true
+    },
+    {
+      "name": "reset clears thrust and pending commands but retains target and remains paused",
+      "passed": true
+    },
+    {
+      "name": "target reversal alone does not alter motor or queue",
+      "passed": true
+    },
+    {
+      "name": "moderate pure P retains predicted drag equilibrium after motor transients",
+      "passed": true
+    },
+    {
+      "name": "default PI converges in both directions with bounded transient overshoot",
+      "passed": true
+    },
+    {
+      "name": "unchanged default PID remains stable with actual motor and delay",
+      "passed": true
+    },
+    {
+      "name": "P30 produces motor-delay oscillation without any added waveform",
+      "passed": true
+    },
+    {
+      "name": "default PID reverses through actual actuator state and settles",
+      "passed": true
+    },
+    {
+      "name": "zero target stays active and controller brakes through motor dynamics",
+      "passed": true
+    },
+    {
+      "name": "reset replays identical force, queue and motor states deterministically",
+      "passed": true
+    }
+  ],
+  "experiments": [
+    {
+      "name": "P",
+      "kp": 4,
+      "ki": 0,
+      "kd": 0,
+      "actual": 0.8333333333333337,
+      "peak": 0.9228285073238687,
+      "seconds": 20
+    },
+    {
+      "name": "PI",
+      "target": -1.5,
+      "actual": -1.4999982261146598,
+      "peak": 1.5162290074973859,
+      "seconds": 25
+    },
+    {
+      "name": "PI",
+      "target": -0.1,
+      "actual": -0.09999992212908575,
+      "peak": 0.10453844782829254,
+      "seconds": 25
+    },
+    {
+      "name": "PI",
+      "target": 0.1,
+      "actual": 0.09999992212908575,
+      "peak": 0.10453844782829254,
+      "seconds": 25
+    },
+    {
+      "name": "PI",
+      "target": 1.5,
+      "actual": 1.4999982261146598,
+      "peak": 1.5162290074973859,
+      "seconds": 25
+    },
+    {
+      "name": "PID",
+      "target": -1.5,
+      "actual": -1.4999868521887,
+      "peak": 1.4999868521887,
+      "seconds": 20
+    },
+    {
+      "name": "PID",
+      "target": 1,
+      "actual": 0.9999940217971219,
+      "peak": 1.0108229184798765,
+      "seconds": 20
+    },
+    {
+      "name": "PID",
+      "target": 1.5,
+      "actual": 1.4999868521887,
+      "peak": 1.4999868521887,
+      "seconds": 20
+    },
+    {
+      "name": "P30",
+      "kp": 30,
+      "ki": 0,
+      "kd": 0,
+      "lastFiveMin": 0.6557030444392006,
+      "lastFiveMax": 1.2554515922604779,
+      "turns": 20,
+      "peak": 1.340821721320047,
+      "seconds": 30
+    },
+    {
+      "name": "PID reversal",
+      "target": -1.5,
+      "actual": -1.499995321146116,
+      "peak": 1.499995321146116,
+      "seconds": 45
+    }
+  ],
+  "error": null
+}

@@ -123,7 +123,9 @@ namespace ControlLab.UnityPrototype
                         release = null;
                         verifiedPath = null;
                         if (found == null) Set(UnityUpdateState.NoRelease, "尚无 Unity 正式安装包，可以继续使用当前版本。");
-                        else if (UnityReleaseClient.ParseVersion(found.Version) <= UnityReleaseClient.ParseVersion(currentVersion))
+                        else if (UnityReleaseClient.ParseVersion(found.Version) < UnityReleaseClient.ParseVersion(currentVersion))
+                            Set(UnityUpdateState.UpToDate, "当前版本高于公开版本，无需更新。");
+                        else if (UnityReleaseClient.ParseVersion(found.Version) == UnityReleaseClient.ParseVersion(currentVersion))
                             Set(UnityUpdateState.UpToDate, "你正在使用最新的 Unity 正式版本。");
                         else
                         {

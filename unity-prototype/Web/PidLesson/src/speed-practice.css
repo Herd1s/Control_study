@@ -1,0 +1,119 @@
+/* Leave the same editor and transport in place across lessons and exercises. */
+/* Keep the loading status and Monaco's layout, without flashing the default PID draft. */
+.panel[data-loading] :is(.panel-header, .editor-shell, .actions) { visibility: hidden; }
+#practice-free, #practice-reset, #practice-tabs button {
+  font-size: 16px; color: #0565be; line-height: 1.3; font-weight: 500;
+  border: 0; border-radius: 999px; white-space: nowrap; background: #eaf4ff;
+  padding: 6px 13px; transition: color .18s, background .18s;
+}
+#practice-reset { display: none; }
+#practice-free:hover { background: #dcecff; }
+.panel.guided .panel-header, .panel.guided #restore-button, .panel.orientation .editor-shell,
+.panel.orientation .status-row, .panel.orientation #run-button, .panel.orientation #stop-button { display: none; }
+
+#practice-header { flex: none; }
+.practice-top[hidden] { display: none; }
+.panel:not(.guided) .panel-header { order: -1; }
+.panel:not(.guided) #practice-tabs { margin-top: 0; }
+@media(max-width: 410px) {
+  .heading-row { gap: 4px; flex-wrap: wrap; }
+  .heading-row h1 { font-size: 17px; }
+  .heading-row #compare-button, .heading-row #pid-formula-button { padding-inline: 8px; font-size: 14px; }
+  .panel:not(.guided) .panel-header p { display: none; }
+}
+@media(max-height: 520px) {
+  .panel:not(.guided) .panel-header p { display: none; }
+  .panel:not(.guided) { gap: 7px; padding-block: 10px; }
+  .panel:not(.guided) .editor-shell { min-height: 0; }
+}
+.practice-top { display: flex; align-items: center; gap: 8px; justify-content: space-between; }
+#practice-title { margin: 0; font-size: clamp(19px, 4.8vw, 24px); line-height: 1.4; font-weight: 650; letter-spacing: -.5px; }
+#practice-tabs { display: flex; gap: 3px; border-radius: 14px; background: #f1f4f8; margin-top: 16px; padding: 4px; }
+#practice-tabs button { flex: 1; background: transparent; color: #525f71; border-radius: 10px; }
+#practice-tabs button:hover { background: #e7ecf3; }
+#practice-tabs button[aria-pressed=true] { background: white; color: #066acc; box-shadow: 0 1px 4px #192e4f22; font-weight: 650; }
+#practice-intro:not([hidden]) { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px; justify-content: center; }
+#practice-intro p, #practice-prompt { margin: 0; color: #526173; line-height: 1.58; font-size: 17px; }
+#practice-intro code, #practice-intro dt { font: 600 17px Consolas, ui-monospace, monospace; color: #086acb; }
+.data-group { padding: 15px 18px; border-radius: 17px; background: #f3f7fd; color: #125fa8; }
+.data-group h3 { margin: 0 0 5px; font-size: 16px; font-weight: 600; }
+.data-group dl { margin: 0; }
+.data-group dl > div { display: grid; grid-template-columns: 22% 1fr auto; align-items: center; padding-block: 9px; }
+.data-group dl > div + div { border-top: 1px solid #e0e9f5; }
+.data-group dl > div:last-child { padding-bottom: 0; }
+.data-group dd { color: #202939; font-size: 17px; margin: 0; line-height: 1.38; font-weight: 500; }
+.data-group span, .data-group dd:last-child { font-weight: 400; color: #566479; font-size: 16px; }
+.data-group span { margin-left: 8px; }
+.data-group.output { background: #fff6ec; color: #9d510a; }
+#practice-intro .output dt { color: #a15207; }
+#practice-next { color: #0565be; background: #eaf4ff; }
+#practice-next:hover { background: #dcecff; }
+.orientation #practice-next { margin-left: auto; color: white; background: #0674df; }
+.orientation #practice-next:hover { background: #0066cc; }
+#practice-copy { flex: none; }
+#practice-lead { color: #176cbb; line-height: 1.4; font-size: 17px; font-weight: 600; }
+#practice-prompt { margin-top: 6px; }
+#practice-math:not(:empty) { margin-top: 9px; color: #202939; font-size: 17px; font-weight: 600; }
+.guided #practice-reset { display: block; color: #53657a; background: transparent; padding: 3px; font-size: 15px; }
+.guided #practice-reset:hover { color: #0066cc; }
+.guided .editor-shell { min-height: 0; }
+.guided .file-name { font-family: inherit; }
+.guided #practice-back { padding-inline: 6px; }
+.guided .actions .button { min-width: 0; }
+@media (max-width: 500px) {
+  #practice-intro .data-group span { display: block; margin: 0; font-size: 15px; line-height: 1.2; }
+  .data-group dl > div { grid-template-columns: 27% 1fr auto; }
+  #practice-tabs button { padding-inline: 5px; }
+  .guided .actions { gap: 6px; }
+  .guided .actions .button { padding-inline: 12px; }
+}
+@media (max-width: 410px) {
+  #practice-free { font-size: 15px; padding-inline: 9px; }
+  .guided .actions .button { padding-inline: 9px; }
+  .guided #practice-back { padding-inline: 3px; }
+}
+@media (max-width: 348px) {
+  #practice-free { padding-inline: 7px; font-size: 14px; }
+  .guided .actions .button { padding-inline: 7px; font-size: 15px; }
+  .guided #practice-back { padding-inline: 1px; }
+}
+@media (max-height: 615px) {
+  #practice-intro:not([hidden]) { gap: 10px; }
+  #practice-tabs { margin-top: 9px; }
+  #practice-intro p, #practice-prompt, #practice-math:not(:empty), #practice-lead { font-size: 16px; line-height: 1.4; }
+  .data-group { padding: 10px 14px; border-radius: 14px; }
+  .data-group h3 { font-size: 15px; margin-bottom: 0; }
+  .data-group dl > div { padding-block: 5px; }
+  .data-group dd { font-size: 16px; }
+  #practice-math:not(:empty), #practice-prompt { margin-top: 4px; }
+  .guided .filebar { height: 31px; }
+}
+@media (max-height: 514px) {
+  .panel.guided { padding: 12px; gap: 9px; }
+  #practice-tabs { margin-top: 7px; }
+  #practice-tabs button { padding-block: 4px; }
+  #practice-intro:not([hidden]) { gap: 8px; }
+  #practice-intro p { font-size: 15px; }
+  .data-group { padding: 9px 13px; }
+  .guided .error-panel { max-height: 62px; }
+}
+@media (max-height: 445px) {
+  .panel.guided { padding: 9px 11px; gap: 7px; }
+  #practice-intro .data-group span { display: inline; margin-left: 6px; font-size: 14px; }
+  .data-group dl > div { grid-template-columns: 21% 1fr auto; padding-block: 7px; }
+  #practice-intro dt, #practice-intro code, .data-group dd, .data-group dd:last-child { font-size: 15px; }
+  .data-group { padding: 10px; }
+  #practice-intro:not([hidden]) { gap: 9px; }
+  #practice-intro p, #practice-prompt, #practice-math:not(:empty), #practice-lead { font-size: 15px; }
+  #practice-intro p { white-space: nowrap; }
+  .guided .panel-footer { gap: 5px; }
+  .guided .button { height: 36px; }
+  .guided .filebar { height: 29px; }
+  .guided:has(.error-panel:not([hidden])) #practice-prompt { display: none; }
+  .guided:has(.error-panel:not([hidden])) #practice-math { display: none; }
+}
+@media (max-height: 445px) and (max-width: 360px) {
+  .data-group dl > div { grid-template-columns: 23% 1fr auto; }
+  #practice-intro .data-group span { font-size: 13px; }
+  #practice-intro .data-group dd { font-size: 14px; }
+}

@@ -1,0 +1,115 @@
+.heading-row #pid-formula-button { flex: none; margin-left: auto; border: 0; border-radius: 999px; padding: 6px 11px; color:#213d78; background:#edf0fb; font-size: 14px; }
+#pid-formula-button[hidden] { display:none; }
+.pid-formula { width: min(760px, calc(100% - 20px)); max-height: calc(100dvh - 20px); padding: 0; border: 1px solid #dde8f5; border-radius: 16px; color: #152943; background: #fff; box-shadow: 0 16px 50px #1932523c; overflow:auto; }
+.pid-formula::backdrop { background:#10244072; }
+.formula-content { padding: 15px; display: grid; gap: 8px; }
+.formula-content header {display:flex;justify-content:space-between;align-items:center;gap:8px;}
+.formula-content h2 { margin: 3px 0; font-size: clamp(17px, 4vw, 24px); }
+.formula-content button, .formula-content select {border:1px solid #d6e4f2;background:#f4f8fc;color:#16375c;border-radius:8px;padding:5px 9px;min-height:30px;}
+#formula-done {background:#1459d7;color:#fff;border:0;white-space:nowrap;font-weight:650;}
+.formula-tabs,.formula-transport {display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;}
+.formula-tabs button {flex:1;min-width:75px;text-align:left;}
+.formula-tabs button[aria-pressed=true] {background:#e3eeff;border-color:#6599ef;color:#123d94;}
+.formula-explanation {margin:0;display:grid;gap:3px;font-size:13px;line-height:1.35;}
+.formula-plot {width:100%;height:clamp(106px,28dvh,188px);display:block;}
+.formula-plot text {font:11px sans-serif;fill:#526e8b;}
+.formula-transport label {display:flex;align-items:center;gap:4px;flex:1;min-width:104px;white-space:nowrap;}
+.formula-transport input {width:100%;min-width:50px;}
+.formula-transport output {min-width:42px;text-align:right;}
+.formula-gains,.formula-results {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;font-size:12px;}
+.formula-gains label {display:grid;grid-template-columns:auto 1fr;gap:0 5px;background:#f3f7fd;border-radius:8px;padding:4px 6px;}
+.formula-gains output {text-align:right;}
+.formula-gains input {width:100%;margin:0;grid-column:1/-1;}
+.formula-results {grid-template-columns:repeat(4,minmax(0,1fr));}
+.formula-signal {position:relative;display:flex;justify-content:space-between;padding:4px 5px 9px;border-radius:6px;background:#f2f5fb;overflow:hidden;font-variant-numeric:tabular-nums;}
+.formula-signal.term-active {box-shadow:inset 0 0 0 1px #9ec0ff;}
+.formula-signal i {position:absolute;bottom:3px;height:3px;background:#1768f4;border-radius:3px;}
+.formula-signal[data-term=I] i {background:#18977f;}
+.formula-signal[data-term=D] i {background:#7547cd;}
+.formula-signal[data-term=sum] i {background:#282d48;}
+.formula-foot {margin:0;color:#4e627d;font-size:11px;line-height:1.35;}
+@media(max-width:355px) { .formula-content{padding:9px;gap:5px}.formula-tabs button{font-size:11px;min-width:60px}.formula-signal{font-size:10px}.heading-row #pid-formula-button{padding:6px;font-size:11px} }
+
+/* The speed lesson plots a complete response even when the clock is paused.
+   Keep its controls fixed as the selected term and numerical range change. */
+.speed-response { max-width: calc(100% - 12px); max-height: calc(100dvh - 12px); border-radius: 20px; }
+.speed-response .formula-content { gap: 12px; padding: 20px; grid-template-columns: minmax(0,1fr); }
+.speed-response .formula-content button { border-radius: 12px; font-size: 15px; min-height: 34px; }
+.speed-response #formula-done { padding-inline: 14px; border-radius: 20px; }
+.speed-response .formula-tabs { padding: 4px; gap: 3px; background: #f1f4f8; border-radius: 14px; }
+.speed-response .formula-tabs button { text-align: center; border: none; background: transparent; color: #53657a; }
+.speed-response .formula-tabs button[aria-pressed=true] { color:#0565be; background:white; box-shadow:0 1px 4px #192e4f22; }
+.speed-response .formula-explanation { font-size: 15px; line-height: 1.45; gap: 5px; }
+.speed-response #formula-hint { color: #51637a; }
+.speed-legend { display: flex; align-items: center; gap: clamp(9px, 2vw, 22px); font-size: 15px; color: #33455d; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.speed-legend span::before { content:""; display:inline-block; width:18px; margin-right:5px; vertical-align:middle; border-top:3px solid #006cdb; }
+.speed-legend span:nth-child(2)::before { border-top: 2px dashed #e67a16; }
+#formula-default-key::before { border-top: 2px dashed #90a3bc; }
+#formula-actual { color:#006cdb; font-weight:600; }
+.speed-response .formula-plot { height: min(29dvh, 244px, 32vw); }
+.speed-response .formula-plot text { font: 13px "Segoe UI",sans-serif; }
+.speed-response #formula-curve { stroke: #006cdb; stroke-linejoin: round; }
+.speed-response .error-gap { stroke-width: 1.7; stroke-dasharray: 2 4; }
+.speed-response .formula-transport { flex-wrap: nowrap; font-size: 14px; }
+.speed-response .formula-transport label { min-width: 0; font-size: 0; }
+.speed-response .formula-transport input { min-width: 0; accent-color:#0674df; }
+.speed-response .formula-gains { font-size: 16px; gap: 9px; }
+.speed-response .formula-gains label { border-radius: 13px; padding: 9px 12px; gap: 3px; font-weight:600; font-variant-numeric: tabular-nums; }
+.speed-response .formula-gains label:nth-child(1) { background:#eef6ff; color:#0565be; accent-color:#0674df; }
+.speed-response .formula-gains label:nth-child(2) { background:#ecf9f4; color:#00735e; accent-color:#07826b; }
+.speed-response .formula-gains label:nth-child(3) { background:#f6f2ff; color:#6942ae; accent-color:#7547cd; }
+.speed-response input { cursor: pointer; height: 24px; }
+.speed-response .formula-gains input { appearance: none; color: inherit; background: transparent; }
+.speed-response .formula-gains input::-webkit-slider-runnable-track {
+  height: 5px; border-radius: 6px;
+  background: linear-gradient(to right, currentColor var(--fill), #d7e0eb var(--fill));
+}
+.speed-response .formula-gains input::-webkit-slider-thumb {
+  appearance: none; width: 16px; height: 16px; margin-top: -5.5px; border-radius: 50%;
+  background: white; border: 2.5px solid currentColor; box-shadow: 0 1px 3px #14325630;
+  transition: transform .13s ease;
+}
+.speed-response .formula-gains input:active::-webkit-slider-thumb { transform: scale(1.15); }
+.speed-response input:focus-visible { outline: 2px solid #82b7ea; border-radius: 8px; outline-offset: 1px; }
+@media (prefers-reduced-motion: reduce) {
+  .speed-response .formula-gains input::-webkit-slider-thumb { transition: none; }
+}
+.speed-response .formula-results { font-size: 14px; }
+.speed-response .formula-signal { padding: 7px 9px 11px; border-radius: 9px; }
+.speed-response .formula-foot { font-size: 14px; }
+@media(max-height:680px), (max-width:550px) {
+  .speed-response .formula-content { gap:8px; padding:14px; }
+  .speed-response .formula-content button { font-size:14px; min-height:30px; }
+  .speed-response .formula-explanation { gap:2px; font-size:14px; }
+  .speed-response .formula-gains label { padding:6px 9px; gap:0; }
+  .speed-response .formula-gains { font-size:14px; gap:6px; }
+  .speed-response .formula-foot, .speed-response .formula-results, .speed-legend { font-size:13px; }
+  .speed-response .formula-signal { padding:5px 6px 10px; }
+}
+@media(max-width:495px), (max-height:565px) {
+  .speed-response { width:calc(100% - 12px); border-radius:15px; }
+  .speed-response .formula-content { padding:10px; gap:7px; }
+  .speed-response .formula-content button { min-height:28px; padding:4px 6px; font-size:13px; }
+  .speed-response .formula-plot text { font-size:16px; }
+  .speed-response .formula-plot { height:min(26dvh,32vw); }
+  .speed-response .formula-transport { gap:4px; font-size:12px; }
+  .speed-response .formula-results { font-size:12px; }
+  .speed-response .formula-signal { padding:4px 5px 9px; }
+  .speed-response .formula-gains label { padding:5px 7px; }
+  .speed-response #formula-hint { display:none; }
+  .speed-response .formula-foot { font-size:12px; }
+  .speed-legend { gap:8px; font-size:12px; }
+  .speed-legend span::before { width:11px; margin-right:3px; }
+}
+@media(max-height:455px), (max-width:365px) {
+  .speed-response .formula-content { padding:8px; gap:5px; }
+  .speed-response .formula-content h2 { margin:0; font-size:16px; }
+  .speed-response .formula-tabs { padding:2px; }
+  .speed-response .formula-gains label { padding:4px 6px; font-size:13px; }
+  .speed-response .formula-signal { font-size:11px; }
+  .speed-response .formula-plot { height:min(25dvh,32vw); }
+  .speed-response .formula-content button { font-size:12px; min-height:26px; padding:3px 5px; }
+  .speed-response input { height:20px; }
+  .speed-response .formula-foot { display:none; }
+  .speed-legend { font-size:11px; gap:6px; }
+}

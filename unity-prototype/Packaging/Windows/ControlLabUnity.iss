@@ -7,6 +7,12 @@
 #ifndef ReleaseDir
   #error ReleaseDir must be supplied
 #endif
+#ifndef WebView2Bootstrapper
+  #error WebView2Bootstrapper must point at the Microsoft-signed bootstrapper verified by Build-Installer.ps1
+#endif
+#ifndef WebView2BootstrapperSha256
+  #error WebView2BootstrapperSha256 must be supplied by Build-Installer.ps1
+#endif
 
 [Setup]
 AppId={{B6B2A45A-E5B3-49E9-8DB5-974C40B75963}
@@ -35,6 +41,8 @@ SetupLogging=yes
 ; User profiles live under LocalLow\ControlLab\ControlLab Unity, never under {app}.
 
 [Files]
+; Keep this before the solid-compressed payload so prerequisite extraction is quick.
+Source: "{#WebView2Bootstrapper}"; DestName: "MicrosoftEdgeWebview2Setup.exe"; Flags: dontcopy
 Source: "{#PayloadDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
@@ -63,6 +71,100 @@ function CloseHandle(Handle: THandle): Boolean;
 var
   RestartRequested: Boolean;
   RestartProfile: String;
+  WebView2Verified: Boolean;
+
+function ValidRuntimeVersion(Value: String): Boolean;
+var
+  Index, Parts, Number: Integer;
+  Segment: String;
+  NonZero: Boolean;
+begin
+  Result := False;
+  Parts := 0;
+  Segment := '';
+  NonZero := False;
+  for Index := 1 to Length(Value) + 1 do begin
+    if (Index > Length(Value)) or (Value[Index] = '.') then begin
+      if (Length(Segment) = 0) or (Length(Segment) > 5) then Exit;
+      Number := StrToIntDef(Segment, -1);
+      if (Number < 0) or (Number > 65535) then Exit;
+      if Number > 0 then NonZero := True;
+      Parts := Parts + 1;
+      Segment := '';
+    end else begin
+      if (Value[Index] < '0') or (Value[Index] > '9') then Exit;
+      Segment := Segment + Value[Index];
+    end;
+  end;
+  Result := (Parts = 4) and NonZero;
+end;
+
+function RuntimeRegistered(RootKey: Integer): Boolean;
+var
+  Version: String;
+begin
+  Result := RegQueryStringValue(RootKey,
+    'Software\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}', 'pv', Version)
+    and ValidRuntimeVersion(Version);
+  if Result then Log('Detected Microsoft Edge WebView2 Runtime ' + Version);
+end;
+
+function WebView2Installed: Boolean;
+begin
+  { Microsoft documents HKLM's 32-bit registry view plus the current-user key. }
+  Result := RuntimeRegistered(HKLM32) or RuntimeRegistered(HKCU) or RuntimeRegistered(HKCU32);
+end;
+
+function PrepareToInstall(var NeedsRestart: Boolean): String;
+var
+  Bootstrapper: String;
+  ResultCode, Attempt: Integer;
+begin
+  Result := '';
+  WebView2Verified := WebView2Installed;
+  if WebView2Verified then begin
+    Log('WebView2 Runtime is already installed; skipping the bootstrapper.');
+    Exit;
+  end;
+  Log('WebView2 Runtime is missing. Installing the bundled Microsoft bootstrapper; internet access is required.');
+  WizardForm.StatusLabel.Caption := '正在安装 Microsoft Edge WebView2，首次安装需要联网…';
+  try
+    ExtractTemporaryFile('MicrosoftEdgeWebview2Setup.exe');
+    Bootstrapper := ExpandConstant('{tmp}\MicrosoftEdgeWebview2Setup.exe');
+    if CompareText(GetSHA256OfFile(Bootstrapper), '{#WebView2BootstrapperSha256}') <> 0 then begin
+      Result := 'WebView2 安装组件校验失败。请重新下载 ControlLab 安装包。';
+      Exit;
+    end;
+    if not Exec(Bootstrapper, '/silent /install', ExpandConstant('{tmp}'), SW_HIDE, ewWaitUntilTerminated, ResultCode) then begin
+      Result := Format('无法启动 WebView2 安装组件（错误 %d）。ControlLab 尚未安装或更新。', [ResultCode]);
+      Exit;
+    end;
+    if ResultCode <> 0 then begin
+      Result := Format('WebView2 安装未完成（退出代码 %d）。首次安装需要联网，请检查网络或先安装 Microsoft Edge WebView2 Runtime，然后重试。ControlLab 尚未安装或更新。', [ResultCode]);
+      Exit;
+    end;
+    { A successful process exit alone is not proof that the runtime is present. }
+    for Attempt := 1 to 25 do begin
+      WebView2Verified := WebView2Installed;
+      if WebView2Verified then Break;
+      Sleep(200);
+    end;
+    if not WebView2Verified then
+      Result := 'WebView2 安装器已退出，但仍未检测到有效运行时。请完成 WebView2 安装后重试；ControlLab 尚未安装或更新。';
+  except
+    Result := '准备 WebView2 安装组件失败：' + GetExceptionMessage + '。ControlLab 尚未安装或更新。';
+  end;
+  if Result <> '' then Log(Result);
+end;
+
+function UpdateReadyMemo(Space, NewLine, MemoUserInfoInfo, MemoDirInfo, MemoTypeInfo,
+  MemoComponentsInfo, MemoGroupInfo, MemoTasksInfo: String): String;
+begin
+  Result := MemoDirInfo + NewLine + NewLine + MemoGroupInfo;
+  if not WebView2Installed then
+    Result := Result + NewLine + NewLine + '所需组件：Microsoft Edge WebView2 Runtime' + NewLine
+      + Space + '首次安装将联网下载 Microsoft 运行时，失败时不会继续替换 ControlLab。';
+end;
 
 function QuoteArgument(Value: String): String;
 var
@@ -139,6 +241,10 @@ var
   ResultCode: Integer;
 begin
   if CurStep = ssDone then begin
+    if not WebView2Verified then begin
+      Log('WebView2 prerequisite was not verified; refusing the success marker and restart.');
+      Exit;
+    end;
     if not SaveStringToFile(ExpandConstant('{app}\installation.json'),
       '{"productId":"controllab-unity","version":"{#AppVersion}","status":"installed"}', False) then
       Log('Could not write the installation marker. The app will not claim a confirmed update.');

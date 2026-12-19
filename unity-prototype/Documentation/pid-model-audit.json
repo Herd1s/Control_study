@@ -1,0 +1,767 @@
+{
+  "passed": true,
+  "description": "Actual C# plant source, controller mirrors the packaged default Python. Every held-force sample is exported for independent Python cross-check.",
+  "utc": "2026-11-23T06:00:39.3943174Z",
+  "cases": 24,
+  "totalSamples": 36000,
+  "sourceHashes": {
+    "Assets/ControlLab/Scripts/PidVelocityModel.cs": "f910faf6a65052ea98895c8aa5d54e3d2d3776462ff7eb6b8a780eecc0f4c6e6",
+    "Web/PidLesson/public/default_pid.py": "d74dea70699530ca32e6dcbb55de966627d5e763319aa9de58224a2240fbf0a7"
+  },
+  "purePTheory": {
+    "decay": 0.9841273200552851,
+    "inputGain": 0.019840849930893578,
+    "closedLoopPole": "a - g * kp",
+    "steadyState": "kp / (kp \u002B 0.8) * target",
+    "monotoneGainLimit": 49.601066662115656,
+    "stableGainLimit": 100.00213332423131,
+    "p30Pole": 0.3889018221284778,
+    "p30Steady": 0.974025974025974
+  },
+  "results": [
+    {
+      "name": "p-4",
+      "kp": 4,
+      "ki": 0,
+      "kd": 0,
+      "target": 1,
+      "mode": "control",
+      "reverse": false,
+      "fixedStepSeconds": 0.02,
+      "simulatedSeconds": 30,
+      "finalVelocity": 0.8333333333333328,
+      "finalPosition": 24.83335185177273,
+      "peakVelocity": 0.8333333333333328,
+      "minVelocity": 0.07936339972357409,
+      "last5Seconds": {
+        "range": [
+          0.8333333333333328,
+          0.8333333333333328
+        ],
+        "peakToPeak": 0,
+        "mean": 0.8333333333333358,
+        "targetCrossings": 0
+      },
+      "targetCrossings": 0,
+      "saturatedSamples": 0,
+      "forceRange": [
+        0.6666666666666687,
+        4
+      ],
+      "samples": 1500
+    },
+    {
+      "name": "p-30",
+      "kp": 30,
+      "ki": 0,
+      "kd": 0,
+      "target": 1,
+      "mode": "control",
+      "reverse": false,
+      "fixedStepSeconds": 0.02,
+      "simulatedSeconds": 30,
+      "finalVelocity": 0.974025974025974,
+      "finalPosition": 29.136904972289223,
+      "peakVelocity": 0.974025974025974,
+      "minVelocity": 0.11904509958536114,
+      "last5Seconds": {
+        "range": [
+          0.974025974025974,
+          0.974025974025974
+        ],
+        "peakToPeak": 0,
+        "mean": 0.9740259740259769,
+        "targetCrossings": 0
+      },
+      "targetCrossings": 0,
+      "saturatedSamples": 8,
+      "forceRange": [
+        0.7792207792207795,
+        6
+      ],
+      "samples": 1500
+    },
+    {
+      "name": "p-50",
+      "kp": 50,
+      "ki": 0,
+      "kd": 0,
+      "target": 1,
+      "mode": "control",
+      "reverse": false,
+      "fixedStepSeconds": 0.02,
+      "simulatedSeconds": 30,
+      "finalVelocity": 0.984251968503937,
+      "finalPosition": 29.44288792383498,
+      "peakVelocity": 0.9849101337296204,
+      "minVelocity": 0.11904509958536114,
+      "last5Seconds": {
+        "range": [
+          0.984251968503937,
+          0.984251968503937
+        ],
+        "peakToPeak": 0,
+        "mean": 0.9842519685039401,
+        "targetCrossings": 0
+      },
+      "targetCrossings": 0,
+      "saturatedSamples": 8,
+      "forceRange": [
+        0.754493313518978,
+        6
+      ],
+      "samples": 1500
+    },
+    {
+      "name": "p-100",
+      "kp": 100,
+      "ki": 0,
+      "kd": 0,
+      "target": 1,
+      "mode": "control",
+      "reverse": false,
+      "fixedStepSeconds": 0.02,
+      "simulatedSeconds": 30,
+      "finalVelocity": 0.9791277895567398,
+      "finalPosition": 29.67603026466922,
+      "peakVelocity": 1.0058418895559607,
+      "minVelocity": 0.11904509958536114,
+      "last5Seconds": {
+        "range": [
+          0.9789912842655313,
+          1.0051362531917678
+        ],
+        "peakToPeak": 0.026144968926236523,
+        "mean": 0.9920637672816184,
+        "targetCrossings": 249
+      },
+      "targetCrossings": 1492,
+      "saturatedSamples": 9,
+      "forceRange": [
+        -0.5841889555960655,
+        6
+      ],
+      "samples": 1500
+    },
+    {
+      "name": "p-120",
+      "kp": 120,
+      "ki": 0,
+      "kd": 0,
+      "target": 1,
+      "mode": "control",
+      "reverse": false,
+      "fixedStepSeconds": 0.02,
+      "simulatedSeconds": 30,
+      "finalVelocity": 0.9503809902974529,
+      "finalPosition": 29.478585813215396,
+      "peakVelocity": 1.053964685247319,
+      "minVelocity": 0.11904509958536114,
+      "last5Seconds": {
+        "range": [
+          0.9143463379046572,
+          1.053964685247319
+        ],
+        "peakToPeak": 0.13961834734266176,
+        "mean": 0.9853753294362952,
+        "targetCrossings": 249
+      },
+      "targetCrossings": 1492,
+      "saturatedSamples": 620,
+      "forceRange": [
+        -6,
+        6
+      ],
+      "samples": 1500
+    },
+    {
+      "name": "p-200",
+      "kp": 200,
+      "ki": 0,
+      "kd": 0,
+      "target": 1,
+      "mode": "control",
+      "reverse": false,
+      "fixedStepSeconds": 0.02,
+      "simulatedSeconds": 30,
+      "finalVelocity": 0.9108498541913423,
+      "finalPosition": 29.32946082411735,
+      "peakVelocity": 1.0736095566267938,
+      "minVelocity": 0.11904509958536114,
+      "last5Seconds": {
+        "range": [
+          0.8946854997301195,
+          1.0736095566267938
+        ],
+        "peakToPeak": 0.17892405689667434,
+        "mean": 0.9805884734201804,
+        "targetCrossings": 241
+      },
+      "targetCrossings": 1460,
+      "saturatedSamples": 1019,
+      "forceRange": [
+        -6,
+        6
+      ],
+      "samples": 1500
+    },
+    {
+      "name": "p-1000",
+      "kp": 1000,
+      "ki": 0,
+      "kd": 0,
+      "target": 1,
+      "mode": "control",
+      "reverse": false,
+      "fixedStepSeconds": 0.02,
+      "simulatedSeconds": 30,
+      "finalVelocity": 0.888552290009839,
+      "finalPosition": 29.43502883602511,
+      "peakVelocity": 1.0972519620095014,
+      "minVelocity": 0.11904509958536114,
+      "last5Seconds": {
+        "range": [
+          0.8743968857525193,
+          1.0970435196368964
+        ],
+        "peakToPeak": 0.2226466338843771,
+        "mean": 0.9827755404636882,
+        "targetCrossings": 214
+      },
+      "targetCrossings": 1278,
+      "saturatedSamples": 1351,
+      "forceRange": [
+        -6,
+        6
+      ],
+      "samples": 1500
+    },
+    {
+      "name": "default-pid",
+      "kp": 4,
+      "ki": 2,
+      "kd": 0.1,
+      "target": 1,
+      "mode": "control",
+      "reverse": false,
+      "fixedStepSeconds": 0.02,
+      "simulatedSeconds": 30,
+      "finalVelocity": 0.999999932743858,
+      "finalPosition": 29.610026811403458,
+      "peakVelocity": 0.999999932743858,
+      "minVelocity": 0.08015703372080996,
+      "last5Seconds": {
+        "range": [
+          0.9999993208920063,
+          0.999999932743858
+        ],
+        "peakToPeak": 6.118518517395088E-07,
+        "mean": 0.9999997349531268,
+        "targetCrossings": 0
+      },
+      "targetCrossings": 0,
+      "saturatedSamples": 0,
+      "forceRange": [
+        0.7909127960016021,
+        4.04
+      ],
+      "samples": 1500
+    },
+    {
+      "name": "pi-4-30",
+      "kp": 4,
+      "ki": 30,
+      "kd": 0,
+      "target": 1,
+      "mode": "control",
+      "reverse": false,
+      "fixedStepSeconds": 0.02,
+      "simulatedSeconds": 30,
+      "finalVelocity": 1,
+      "finalPosition": 29.983359999885856,
+      "peakVelocity": 1.3046626480983397,
+      "minVelocity": 0.0912679096821103,
+      "last5Seconds": {
+        "range": [
+          1,
+          1
+        ],
+        "peakToPeak": 0,
+        "mean": 1,
+        "targetCrossings": 0
+      },
+      "targetCrossings": 21,
+      "saturatedSamples": 0,
+      "forceRange": [
+        -0.06466241149201873,
+        4.95276565751147
+      ],
+      "samples": 1500
+    },
+    {
+      "name": "pi-4-50",
+      "kp": 4,
+      "ki": 50,
+      "kd": 0,
+      "target": 1,
+      "mode": "control",
+      "reverse": false,
+      "fixedStepSeconds": 0.02,
+      "simulatedSeconds": 30,
+      "finalVelocity": 1,
+      "finalPosition": 29.98042564952788,
+      "peakVelocity": 1.3544512867013034,
+      "minVelocity": 0.09920424965446806,
+      "last5Seconds": {
+        "range": [
+          1,
+          1
+        ],
+        "peakToPeak": 0,
+        "mean": 1,
+        "targetCrossings": 0
+      },
+      "targetCrossings": 29,
+      "saturatedSamples": 0,
+      "forceRange": [
+        -0.7172710412062717,
+        5.866629606413518
+      ],
+      "samples": 1500
+    },
+    {
+      "name": "pi-30-30",
+      "kp": 30,
+      "ki": 30,
+      "kd": 0,
+      "target": 1,
+      "mode": "control",
+      "reverse": false,
+      "fixedStepSeconds": 0.02,
+      "simulatedSeconds": 30,
+      "finalVelocity": 0.9999999999999971,
+      "finalPosition": 29.887950403581396,
+      "peakVelocity": 0.9999999999999971,
+      "minVelocity": 0.11904509958536114,
+      "last5Seconds": {
+        "range": [
+          0.9999999999995846,
+          0.9999999999999971
+        ],
+        "peakToPeak": 4.1255887595070817E-13,
+        "mean": 0.9999999999999176,
+        "targetCrossings": 0
+      },
+      "targetCrossings": 0,
+      "saturatedSamples": 8,
+      "forceRange": [
+        0.7999999999999988,
+        6
+      ],
+      "samples": 1500
+    },
+    {
+      "name": "pi-30-50",
+      "kp": 30,
+      "ki": 50,
+      "kd": 0,
+      "target": 1,
+      "mode": "control",
+      "reverse": false,
+      "fixedStepSeconds": 0.02,
+      "simulatedSeconds": 30,
+      "finalVelocity": 1,
+      "finalPosition": 29.89861707024782,
+      "peakVelocity": 1,
+      "minVelocity": 0.11904509958536114,
+      "last5Seconds": {
+        "range": [
+          1,
+          1
+        ],
+        "peakToPeak": 0,
+        "mean": 1,
+        "targetCrossings": 0
+      },
+      "targetCrossings": 0,
+      "saturatedSamples": 8,
+      "forceRange": [
+        0.7999999999999995,
+        6
+      ],
+      "samples": 1500
+    },
+    {
+      "name": "pid-4-2-1",
+      "kp": 4,
+      "ki": 2,
+      "kd": 1,
+      "target": 1,
+      "mode": "control",
+      "reverse": false,
+      "fixedStepSeconds": 0.02,
+      "simulatedSeconds": 30,
+      "finalVelocity": 0.895157399197136,
+      "finalPosition": 27.99042716890564,
+      "peakVelocity": 0.9999938961240824,
+      "minVelocity": 0.07389106059436024,
+      "last5Seconds": {
+        "range": [
+          0.8951443674827351,
+          0.9999938961240824
+        ],
+        "peakToPeak": 0.10484952864134733,
+        "mean": 0.9475703500635189,
+        "targetCrossings": 0
+      },
+      "targetCrossings": 0,
+      "saturatedSamples": 739,
+      "forceRange": [
+        -4.486251159917932,
+        6
+      ],
+      "samples": 1500
+    },
+    {
+      "name": "pid-4-2-5",
+      "kp": 4,
+      "ki": 2,
+      "kd": 5,
+      "target": 1,
+      "mode": "control",
+      "reverse": false,
+      "fixedStepSeconds": 0.02,
+      "simulatedSeconds": 30,
+      "finalVelocity": 0.9061673168663518,
+      "finalPosition": 6.604120933509356,
+      "peakVelocity": 1.1141952393703676,
+      "minVelocity": -0.0599987193272824,
+      "last5Seconds": {
+        "range": [
+          0.8701147115020573,
+          1.1141952393703676
+        ],
+        "peakToPeak": 0.24408052786831025,
+        "mean": 1.01570322308542,
+        "targetCrossings": 178
+      },
+      "targetCrossings": 178,
+      "saturatedSamples": 1286,
+      "forceRange": [
+        -6,
+        6
+      ],
+      "samples": 1500
+    },
+    {
+      "name": "pd-30-1",
+      "kp": 30,
+      "ki": 0,
+      "kd": 1,
+      "target": 1,
+      "mode": "control",
+      "reverse": false,
+      "fixedStepSeconds": 0.02,
+      "simulatedSeconds": 30,
+      "finalVelocity": 0.9753962844365249,
+      "finalPosition": 27.607067054186768,
+      "peakVelocity": 1.0030018506624954,
+      "minVelocity": 0.11904509958536114,
+      "last5Seconds": {
+        "range": [
+          0.8701630037087646,
+          0.9753962844365249
+        ],
+        "peakToPeak": 0.10523328072776028,
+        "mean": 0.9227796440726473,
+        "targetCrossings": 0
+      },
+      "targetCrossings": 2,
+      "saturatedSamples": 749,
+      "forceRange": [
+        -5.329457481607109,
+        6
+      ],
+      "samples": 1500
+    },
+    {
+      "name": "pd-30-5",
+      "kp": 30,
+      "ki": 0,
+      "kd": 5,
+      "target": 1,
+      "mode": "control",
+      "reverse": false,
+      "fixedStepSeconds": 0.02,
+      "simulatedSeconds": 30,
+      "finalVelocity": 0.09476257728010307,
+      "finalPosition": 4.599959293661645,
+      "peakVelocity": 0.21230354080556157,
+      "minVelocity": 0.05103336510066292,
+      "last5Seconds": {
+        "range": [
+          0.09476257728010307,
+          0.21230354080556157
+        ],
+        "peakToPeak": 0.11754096352545851,
+        "mean": 0.15353305904283232,
+        "targetCrossings": 0
+      },
+      "targetCrossings": 0,
+      "saturatedSamples": 750,
+      "forceRange": [
+        -5.754347105531476,
+        6
+      ],
+      "samples": 1500
+    },
+    {
+      "name": "p-30-negative",
+      "kp": 30,
+      "ki": 0,
+      "kd": 0,
+      "target": -1,
+      "mode": "control",
+      "reverse": false,
+      "fixedStepSeconds": 0.02,
+      "simulatedSeconds": 30,
+      "finalVelocity": -0.974025974025974,
+      "finalPosition": -29.136904972289223,
+      "peakVelocity": -0.11904509958536114,
+      "minVelocity": -0.974025974025974,
+      "last5Seconds": {
+        "range": [
+          -0.974025974025974,
+          -0.974025974025974
+        ],
+        "peakToPeak": 0,
+        "mean": -0.9740259740259769,
+        "targetCrossings": 0
+      },
+      "targetCrossings": 0,
+      "saturatedSamples": 8,
+      "forceRange": [
+        -6,
+        -0.7792207792207795
+      ],
+      "samples": 1500
+    },
+    {
+      "name": "p-30-reverse",
+      "kp": 30,
+      "ki": 0,
+      "kd": 0,
+      "target": 1,
+      "mode": "control",
+      "reverse": true,
+      "fixedStepSeconds": 0.02,
+      "simulatedSeconds": 30,
+      "finalVelocity": -0.974025974025974,
+      "finalPosition": 0.22166146622416077,
+      "peakVelocity": 0.974025974025974,
+      "minVelocity": -0.974025974025974,
+      "last5Seconds": {
+        "range": [
+          -0.974025974025974,
+          -0.974025974025974
+        ],
+        "peakToPeak": 0,
+        "mean": -0.9740259740259769,
+        "targetCrossings": 0
+      },
+      "targetCrossings": 0,
+      "saturatedSamples": 23,
+      "forceRange": [
+        -6,
+        6
+      ],
+      "samples": 1500
+    },
+    {
+      "name": "default-pid-reverse",
+      "kp": 4,
+      "ki": 2,
+      "kd": 0.1,
+      "target": 1,
+      "mode": "control",
+      "reverse": true,
+      "fixedStepSeconds": 0.02,
+      "simulatedSeconds": 30,
+      "finalVelocity": -0.9998219906480567,
+      "finalPosition": 0.46688877126179257,
+      "peakVelocity": 0.9999288046706238,
+      "minVelocity": -0.9998219906480567,
+      "last5Seconds": {
+        "range": [
+          -0.9998219906480567,
+          -0.9982025794177501
+        ],
+        "peakToPeak": 0.0016194112303065111,
+        "mean": -0.9992984905039092,
+        "targetCrossings": 0
+      },
+      "targetCrossings": 0,
+      "saturatedSamples": 1,
+      "forceRange": [
+        -6,
+        4.04
+      ],
+      "samples": 1500
+    },
+    {
+      "name": "constant-6N",
+      "kp": 0,
+      "ki": 0,
+      "kd": 0,
+      "target": 1,
+      "mode": "six",
+      "reverse": false,
+      "fixedStepSeconds": 0.02,
+      "simulatedSeconds": 30,
+      "finalVelocity": 7.4999999997168665,
+      "finalPosition": 215.62500000035888,
+      "peakVelocity": 7.4999999997168665,
+      "minVelocity": 0.11904509958536114,
+      "last5Seconds": {
+        "range": [
+          7.499999984786718,
+          7.4999999997168665
+        ],
+        "peakToPeak": 1.493014867293141E-08,
+        "mean": 7.49999999623639,
+        "targetCrossings": 0
+      },
+      "targetCrossings": 1,
+      "saturatedSamples": 1500,
+      "forceRange": [
+        6,
+        6
+      ],
+      "samples": 1500
+    },
+    {
+      "name": "constant-negative-6N",
+      "kp": 0,
+      "ki": 0,
+      "kd": 0,
+      "target": -1,
+      "mode": "negative-six",
+      "reverse": false,
+      "fixedStepSeconds": 0.02,
+      "simulatedSeconds": 30,
+      "finalVelocity": -7.4999999997168665,
+      "finalPosition": -215.62500000035888,
+      "peakVelocity": -0.11904509958536114,
+      "minVelocity": -7.4999999997168665,
+      "last5Seconds": {
+        "range": [
+          -7.4999999997168665,
+          -7.499999984786718
+        ],
+        "peakToPeak": 1.493014867293141E-08,
+        "mean": -7.49999999623639,
+        "targetCrossings": 0
+      },
+      "targetCrossings": 1,
+      "saturatedSamples": 1500,
+      "forceRange": [
+        -6,
+        -6
+      ],
+      "samples": 1500
+    },
+    {
+      "name": "constant-million-N",
+      "kp": 0,
+      "ki": 0,
+      "kd": 0,
+      "target": 1,
+      "mode": "saturated",
+      "reverse": false,
+      "fixedStepSeconds": 0.02,
+      "simulatedSeconds": 30,
+      "finalVelocity": 7.4999999997168665,
+      "finalPosition": 215.62500000035888,
+      "peakVelocity": 7.4999999997168665,
+      "minVelocity": 0.11904509958536114,
+      "last5Seconds": {
+        "range": [
+          7.499999984786718,
+          7.4999999997168665
+        ],
+        "peakToPeak": 1.493014867293141E-08,
+        "mean": 7.49999999623639,
+        "targetCrossings": 0
+      },
+      "targetCrossings": 1,
+      "saturatedSamples": 1500,
+      "forceRange": [
+        6,
+        6
+      ],
+      "samples": 1500
+    },
+    {
+      "name": "zero-force",
+      "kp": 0,
+      "ki": 0,
+      "kd": 0,
+      "target": 1,
+      "mode": "zero",
+      "reverse": false,
+      "fixedStepSeconds": 0.02,
+      "simulatedSeconds": 30,
+      "finalVelocity": 0,
+      "finalPosition": 0,
+      "peakVelocity": 0,
+      "minVelocity": 0,
+      "last5Seconds": {
+        "range": [
+          0,
+          0
+        ],
+        "peakToPeak": 0,
+        "mean": 0,
+        "targetCrossings": 0
+      },
+      "targetCrossings": 0,
+      "saturatedSamples": 0,
+      "forceRange": [
+        0,
+        0
+      ],
+      "samples": 1500
+    },
+    {
+      "name": "coast-after-2-seconds",
+      "kp": 0,
+      "ki": 0,
+      "kd": 0,
+      "target": 1,
+      "mode": "coast",
+      "reverse": false,
+      "fixedStepSeconds": 0.02,
+      "simulatedSeconds": 30,
+      "finalVelocity": 1.1192421944992357E-09,
+      "finalPosition": 14.999999998600927,
+      "peakVelocity": 5.985776115040081,
+      "minVelocity": 1.1192421944992357E-09,
+      "last5Seconds": {
+        "range": [
+          1.1192421944992357E-09,
+          6.013859675093471E-08
+        ],
+        "peakToPeak": 5.901935455643548E-08,
+        "mean": 1.4877669085547728E-08,
+        "targetCrossings": 0
+      },
+      "targetCrossings": 2,
+      "saturatedSamples": 100,
+      "forceRange": [
+        0,
+        6
+      ],
+      "samples": 1500
+    }
+  ]
+}

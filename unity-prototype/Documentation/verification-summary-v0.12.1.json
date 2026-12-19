@@ -1,0 +1,397 @@
+{
+  "build": {
+    "productId": "controllab-unity",
+    "version": "0.12.1",
+    "platform": "windows-x64",
+    "managedAssemblySha256": "ce5bae706e134b6998cd1b27b91a80be56c99a6b4b247d70221e6ad7c357c63d",
+    "preview": true,
+    "basePlayerVersion": "0.11.1"
+  },
+  "runtime": {
+    "sources": 32,
+    "assetCount": 25,
+    "unityImport": false,
+    "assetManifestSha256": "be636d7006c09b69a4063871587c88eb6726a67a00f7087e5f6d5bacc23610a1",
+    "webViewHostSha256": "246c0092fd1e4a3836c39928111728662ed19033f600bfd24c8f9367fe2e86b4"
+  },
+  "model": {
+    "checks": 18,
+    "runs": [
+      {
+        "kind": "angleP",
+        "initialDegrees": 5,
+        "crossingStep": 52,
+        "crossingDegrees": -24.434179355686602,
+        "laterDegrees": -30.48010422215592,
+        "Time": 2.1,
+        "EndReason": "position_limit",
+        "BalancedForEpisode": false
+      },
+      {
+        "kind": "angleP",
+        "initialDegrees": -5,
+        "crossingStep": 52,
+        "crossingDegrees": 24.434179355686602,
+        "laterDegrees": 30.48010422215592,
+        "Time": 2.1,
+        "EndReason": "position_limit",
+        "BalancedForEpisode": false
+      },
+      {
+        "kind": "zero",
+        "peakDegrees": 341.74283893517105,
+        "Time": 10,
+        "EndReason": "time_limit",
+        "BalancedForEpisode": false
+      }
+    ],
+    "controllerSamples": 3000,
+    "defaultAndEndpointSamples": 1500,
+    "maxForceDifference": 1.7763568394002505e-15,
+    "sourceHashes": {
+      "Assets/ControlLab/Scripts/BalanceModel.cs": "0664db4d7ee02b2b84e915b9dc5a0db67ac3b07a61ef802d516aaadc430c9ab7",
+      "Tools/BalanceCheck/Checks.cs": "598c14f2a889950dcf9d30620f7d717402691aa0ff24f8822a47c667c9a9b573",
+      "Tools/BalanceCheck/BalanceCheck.csproj": "cb907d9132c29cef8fcc628896942555f38b5f38de2b661acef8d2203ac7a16d"
+    }
+  },
+  "controllerChecks": [
+    "-5 deg baseline time_limit    settle~4.54s peakX=0.268m peakAngle=5.52deg effort=14.510N^2s",
+    "-5 deg balanced time_limit    settle~3.88s peakX=0.361m peakAngle=5.34deg effort=2.855N^2s",
+    "-5 deg angle    time_limit    settle~4.66s peakX=0.388m peakAngle=5.34deg effort=2.646N^2s",
+    "-5 deg effort   time_limit    settle~5.86s peakX=0.515m peakAngle=5.42deg effort=2.269N^2s",
+    "5 deg baseline time_limit    settle~4.54s peakX=0.268m peakAngle=5.52deg effort=14.510N^2s",
+    "5 deg balanced time_limit    settle~3.88s peakX=0.361m peakAngle=5.34deg effort=2.855N^2s",
+    "5 deg angle    time_limit    settle~4.66s peakX=0.388m peakAngle=5.34deg effort=2.646N^2s",
+    "5 deg effort   time_limit    settle~5.86s peakX=0.515m peakAngle=5.42deg effort=2.269N^2s",
+    "-8 deg baseline time_limit    settle~4.96s peakX=0.475m peakAngle=9.76deg effort=28.610N^2s",
+    "-8 deg balanced time_limit    settle~4.28s peakX=0.623m peakAngle=8.72deg effort=7.301N^2s",
+    "-8 deg angle    time_limit    settle~5.24s peakX=0.667m peakAngle=8.72deg effort=6.710N^2s",
+    "-8 deg effort   time_limit    settle~6.46s peakX=0.846m peakAngle=8.74deg effort=5.857N^2s",
+    "8 deg baseline time_limit    settle~4.96s peakX=0.475m peakAngle=9.76deg effort=28.610N^2s",
+    "8 deg balanced time_limit    settle~4.28s peakX=0.623m peakAngle=8.72deg effort=7.301N^2s",
+    "8 deg angle    time_limit    settle~5.24s peakX=0.667m peakAngle=8.72deg effort=6.710N^2s",
+    "8 deg effort   time_limit    settle~6.46s peakX=0.846m peakAngle=8.74deg effort=5.857N^2s"
+  ],
+  "windows": [
+    {
+      "scope": "Unmodified Windows Player, temporary profiles, separate Windows desktops. WebView2 clicks use local DOM and software rendering in test children. No foreground input.",
+      "cases": [
+        {
+          "scenario": "angleP",
+          "atCrossing": {
+            "stepIndex": 53,
+            "theta": -0.4363448462268767,
+            "time": 1.06,
+            "x": 0.4041015473383548,
+            "isRunning": true,
+            "hasFallen": true,
+            "pidChartSamples": 54,
+            "pidStatus": "运行中",
+            "pidCommandedForce": -6.0,
+            "balanceTerminated": false,
+            "balanceTruncated": false,
+            "endReason": "",
+            "completedLessons": 0,
+            "degrees": -25.0007
+          },
+          "afterCrossing": {
+            "stepIndex": 61,
+            "theta": -0.5196044439377621,
+            "time": 1.22,
+            "x": 0.23498837934458264,
+            "isRunning": true,
+            "hasFallen": true,
+            "pidChartSamples": 62,
+            "pidStatus": "运行中",
+            "pidCommandedForce": -6.0,
+            "balanceTerminated": false,
+            "balanceTruncated": false,
+            "endReason": "",
+            "completedLessons": 0,
+            "degrees": -29.7711
+          },
+          "swing": {
+            "stepIndex": 96,
+            "theta": -2.520817536304876,
+            "time": 1.92,
+            "x": -1.6877659693879001,
+            "isRunning": true,
+            "hasFallen": true,
+            "pidChartSamples": 97,
+            "pidStatus": "运行中",
+            "pidCommandedForce": -6.0,
+            "balanceTerminated": false,
+            "balanceTruncated": false,
+            "endReason": "",
+            "completedLessons": 0,
+            "degrees": -144.4322
+          },
+          "final": {
+            "stepIndex": 105,
+            "theta": -3.897653699561735,
+            "time": 2.1,
+            "x": -2.4761146650550927,
+            "isRunning": false,
+            "hasFallen": true,
+            "pidChartSamples": 106,
+            "pidStatus": "小车到达轨道尽头。",
+            "pidCommandedForce": -6.0,
+            "balanceTerminated": true,
+            "balanceTruncated": false,
+            "endReason": "position_limit",
+            "completedLessons": 0,
+            "degrees": -223.3191
+          }
+        },
+        {
+          "scenario": "zero",
+          "atCrossing": {
+            "stepIndex": 30,
+            "theta": 0.4685172818529479,
+            "time": 0.6,
+            "x": -0.014666010625664222,
+            "isRunning": true,
+            "hasFallen": true,
+            "pidChartSamples": 31,
+            "pidStatus": "运行中",
+            "pidCommandedForce": 0.0,
+            "balanceTerminated": false,
+            "balanceTruncated": false,
+            "endReason": "",
+            "completedLessons": 0,
+            "degrees": 26.8441
+          },
+          "afterCrossing": {
+            "stepIndex": 38,
+            "theta": 0.8596058294196169,
+            "time": 0.76,
+            "x": -0.026221755683385334,
+            "isRunning": true,
+            "hasFallen": true,
+            "pidChartSamples": 39,
+            "pidStatus": "运行中",
+            "pidCommandedForce": 0.0,
+            "balanceTerminated": false,
+            "balanceTruncated": false,
+            "endReason": "",
+            "completedLessons": 0,
+            "degrees": 49.2518
+          },
+          "swing": {
+            "stepIndex": 53,
+            "theta": 2.4176072708649055,
+            "time": 1.06,
+            "x": -0.015481256931178574,
+            "isRunning": true,
+            "hasFallen": true,
+            "pidChartSamples": 54,
+            "pidStatus": "运行中",
+            "pidCommandedForce": 0.0,
+            "balanceTerminated": false,
+            "balanceTruncated": false,
+            "endReason": "",
+            "completedLessons": 0,
+            "degrees": 138.5187
+          },
+          "final": {
+            "stepIndex": 500,
+            "theta": 5.073018845066199,
+            "time": 10.0,
+            "x": 0.046252332137942026,
+            "isRunning": false,
+            "hasFallen": true,
+            "pidChartSamples": 501,
+            "pidStatus": "观察结束，看看杆从何时开始偏离竖直。",
+            "pidCommandedForce": 0.0,
+            "balanceTerminated": false,
+            "balanceTruncated": true,
+            "endReason": "time_limit",
+            "completedLessons": 0,
+            "degrees": 290.6626
+          }
+        }
+      ]
+    },
+    {
+      "scope": "Unmodified Windows Player, temporary profiles, separate Windows desktops. WebView2 clicks use local DOM and software rendering in test children. No foreground input.",
+      "cases": [
+        {
+          "scenario": "angleP",
+          "atCrossing": {
+            "stepIndex": 54,
+            "theta": -0.4461352673795565,
+            "time": 1.08,
+            "x": 0.38940269052277593,
+            "isRunning": true,
+            "hasFallen": true,
+            "pidChartSamples": 55,
+            "pidStatus": "运行中",
+            "pidCommandedForce": -6.0,
+            "balanceTerminated": false,
+            "balanceTruncated": false,
+            "endReason": "",
+            "completedLessons": 0,
+            "degrees": -25.5617
+          },
+          "afterCrossing": {
+            "stepIndex": 62,
+            "theta": -0.531978175027646,
+            "time": 1.24,
+            "x": 0.20584150216711516,
+            "isRunning": true,
+            "hasFallen": true,
+            "pidChartSamples": 63,
+            "pidStatus": "运行中",
+            "pidCommandedForce": -6.0,
+            "balanceTerminated": false,
+            "balanceTruncated": false,
+            "endReason": "",
+            "completedLessons": 0,
+            "degrees": -30.4801
+          },
+          "swing": {
+            "stepIndex": 97,
+            "theta": -2.6646747754841362,
+            "time": 1.94,
+            "x": -1.7708495185541655,
+            "isRunning": true,
+            "hasFallen": true,
+            "pidChartSamples": 98,
+            "pidStatus": "运行中",
+            "pidCommandedForce": -6.0,
+            "balanceTerminated": false,
+            "balanceTruncated": false,
+            "endReason": "",
+            "completedLessons": 0,
+            "degrees": -152.6746
+          },
+          "final": {
+            "stepIndex": 105,
+            "theta": -3.897653699561735,
+            "time": 2.1,
+            "x": -2.4761146650550927,
+            "isRunning": false,
+            "hasFallen": true,
+            "pidChartSamples": 106,
+            "pidStatus": "小车到达轨道尽头。",
+            "pidCommandedForce": -6.0,
+            "balanceTerminated": true,
+            "balanceTruncated": false,
+            "endReason": "position_limit",
+            "completedLessons": 0,
+            "degrees": -223.3191
+          },
+          "readySecondsAfterEnd": 4.67,
+          "replay": {
+            "stepIndex": 3,
+            "isRunning": true,
+            "hasFallen": false,
+            "pidChartSamples": 4,
+            "endReason": ""
+          }
+        },
+        {
+          "scenario": "zero",
+          "atCrossing": {
+            "stepIndex": 31,
+            "theta": 0.5056991160267301,
+            "time": 0.62,
+            "x": -0.015936947747267716,
+            "isRunning": true,
+            "hasFallen": true,
+            "pidChartSamples": 32,
+            "pidStatus": "运行中",
+            "pidCommandedForce": 0.0,
+            "balanceTerminated": false,
+            "balanceTruncated": false,
+            "endReason": "",
+            "completedLessons": 0,
+            "degrees": 28.9744
+          },
+          "afterCrossing": {
+            "stepIndex": 39,
+            "theta": 0.9261003068900373,
+            "time": 0.78,
+            "x": -0.027724683324917745,
+            "isRunning": true,
+            "hasFallen": true,
+            "pidChartSamples": 40,
+            "pidStatus": "运行中",
+            "pidCommandedForce": 0.0,
+            "balanceTerminated": false,
+            "balanceTruncated": false,
+            "endReason": "",
+            "completedLessons": 0,
+            "degrees": 53.0616
+          },
+          "swing": {
+            "stepIndex": 54,
+            "theta": 2.565598038905474,
+            "time": 1.08,
+            "x": -0.009945219528977842,
+            "isRunning": true,
+            "hasFallen": true,
+            "pidChartSamples": 55,
+            "pidStatus": "运行中",
+            "pidCommandedForce": 0.0,
+            "balanceTerminated": false,
+            "balanceTruncated": false,
+            "endReason": "",
+            "completedLessons": 0,
+            "degrees": 146.9979
+          },
+          "final": {
+            "stepIndex": 500,
+            "theta": 5.073018845066199,
+            "time": 10.0,
+            "x": 0.046252332137942026,
+            "isRunning": false,
+            "hasFallen": true,
+            "pidChartSamples": 501,
+            "pidStatus": "观察结束，看看杆从何时开始偏离竖直。",
+            "pidCommandedForce": 0.0,
+            "balanceTerminated": false,
+            "balanceTruncated": true,
+            "endReason": "time_limit",
+            "completedLessons": 0,
+            "degrees": 290.6626
+          },
+          "readySecondsAfterEnd": 4.45,
+          "replay": {
+            "stepIndex": 5,
+            "isRunning": true,
+            "hasFallen": false,
+            "pidChartSamples": 6,
+            "endReason": ""
+          }
+        }
+      ]
+    }
+  ],
+  "windowsLqr": {
+    "scope": "Unmodified Windows Player, temporary profiles, separate Windows desktops. WebView2 clicks use local DOM and software rendering in test children. No foreground input.",
+    "chapter": 7,
+    "passed": true,
+    "final": {
+      "stepIndex": 500,
+      "theta": -7.38191660709438e-06,
+      "time": 10.0,
+      "x": 4.65592592598399e-05,
+      "isRunning": false,
+      "hasFallen": false,
+      "pidChartSamples": 501,
+      "pidStatus": "完成 10 秒平衡，可以换个倾角再试。",
+      "balanceTerminated": false,
+      "balanceTruncated": true,
+      "endReason": "time_limit",
+      "completedLessons": 64,
+      "degrees": -0.00042295266630404036
+    },
+    "badgeData": {
+      "version": 1,
+      "mask": 64
+    },
+    "readyAgain": true,
+    "playerExitCode": 0
+  }
+}

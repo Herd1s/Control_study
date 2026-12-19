@@ -1,0 +1,130 @@
+{
+  "date": "2026-11-23",
+  "version": "0.3.0",
+  "unityVersion": "6000.5.7f1",
+  "reportPathBase": "Documentation directory",
+  "releaseState": "local-unpublished",
+  "windowsPlayerBuilt": true,
+  "finalBuildLog": "../Logs/build-20261123-003353.log",
+  "managedAssemblySha256": "0007d2eff799ec345ccc032eef22c445264fe18b0eb8761e1a81cdd1b9110c1d",
+  "sourceCheck": {
+    "runtimeFiles": 18,
+    "editorFiles": 3,
+    "passed": true,
+    "workingSourcesStillMatch": true,
+    "report": "../Logs/Verification/source-check/result.json"
+  },
+  "playerInteractionChecks": [
+    {
+      "scope": "chapter-two-800x600",
+      "passed": true,
+      "checks": 74,
+      "sessions": 4,
+      "runtimeErrorCount": 0,
+      "report": "../Logs/Verification/chapter-two-800x600/result.json"
+    },
+    {
+      "scope": "chapter-two-1366x768",
+      "passed": true,
+      "checks": 74,
+      "sessions": 4,
+      "runtimeErrorCount": 0,
+      "report": "../Logs/Verification/chapter-two-1366x768/result.json"
+    },
+    {
+      "scope": "player-1366x768",
+      "passed": true,
+      "checks": 27,
+      "sessions": 1,
+      "runtimeErrorCount": 0,
+      "report": "../Logs/Verification/player-1366x768/result.json"
+    }
+  ],
+  "totalPlayerInteractionChecks": 175,
+  "preferencesCheck": {
+    "passed": true,
+    "checks": 74,
+    "rerun": false,
+    "report": "../Logs/Verification/chapter-two-progress-check/result.json"
+  },
+  "updaterContracts": {
+    "passed": true,
+    "checks": 46,
+    "rerun": false,
+    "report": "../Logs/Verification/update-check/result.json"
+  },
+  "liveGitHubCheck": {
+    "state": "UpToDate",
+    "status": "当前版本高于公开版本，无需更新。",
+    "availableVersion": "",
+    "networkSuccess": true,
+    "rerun": false,
+    "verifiedOn": "2026-11-22"
+  },
+  "dotnetPhysicsReplay": {
+    "passed": true,
+    "runtime": ".NET 9.0.14",
+    "utc": "2026-11-22T14:20:50.7281678Z",
+    "fixturePath": "../Tools/PhysicsCheck/Fixtures/physics-golden.json",
+    "modelSha256": "777dc0d730760352afdd531fe2ee839c922e08bb0acf35b29b2cc98e9bf21b77",
+    "tolerance": 1e-10,
+    "cases": 19,
+    "operations": 3848,
+    "numericComparisons": 30784,
+    "lifecycleComparisons": 19240,
+    "invariantChecks": 7,
+    "maxAbsoluteError": 0,
+    "worstLocation": "none",
+    "failure": "",
+    "rerun": false
+  },
+  "physicsModelUnchanged": true,
+  "unityEditorPhysicsRerun": false,
+  "installerPackage": {
+    "utc": "2026-11-22T16:40:41.393002+00:00",
+    "passed": true,
+    "buildShell": "Windows PowerShell 5.1",
+    "version": "0.3.0",
+    "installer": "../Builds/Releases/0.3.0/ControlLab-Unity-Setup-0.3.0.exe",
+    "installerBytes": 25671994,
+    "installerSha256": "7f16010dac759e022e4394e34b1d6ac468f796df0bfa4abdb0982e8cfea6891d",
+    "portableZip": "../Builds/Releases/0.3.0/ControlLab-Unity-Portable-0.3.0-windows-x64.zip",
+    "portableBytes": 34964829,
+    "portableEntryCount": 153,
+    "portableRuntimeSha256": "0007d2eff799ec345ccc032eef22c445264fe18b0eb8761e1a81cdd1b9110c1d",
+    "buildRuntimeSha256": "0007d2eff799ec345ccc032eef22c445264fe18b0eb8761e1a81cdd1b9110c1d",
+    "manifestMatchesInstaller": true,
+    "checksums": [
+      {
+        "name": "ControlLab-Unity-Setup-0.3.0.exe",
+        "sha256": "7f16010dac759e022e4394e34b1d6ac468f796df0bfa4abdb0982e8cfea6891d",
+        "passed": true
+      },
+      {
+        "name": "ControlLab-Unity-Portable-0.3.0-windows-x64.zip",
+        "sha256": "a0093e7dc8b66384475e800b697ff1caa641a6a9691d0f810023674a767677b6",
+        "passed": true
+      },
+      {
+        "name": "unity-update.json",
+        "sha256": "3cb52b78306ba9ccd0aa33f884ad08d58501e743e489fc00f78c20aa9106de9f",
+        "passed": true
+      }
+    ],
+    "published": false
+  },
+  "installerRuntimeValidationRerun": false,
+  "publicUnityReleasePublished": false,
+  "remoteDownloadInstallRoundTripVerified": false,
+  "screenshotSource": "Unity ScreenCapture, real Windows Player",
+  "screenshots": [
+    "chapter-two.png",
+    "chapter-two-compact.png",
+    "chapter-two-angle.png",
+    "chapter-two-diagram.png",
+    "lesson-one.png",
+    "gravity-and-torque.png"
+  ],
+  "historicalSummary": "verification-summary-2026-11-23-controls.json",
+  "notes": "Current local 0.3.0 shows position, velocity and pole angle simultaneously as noninteractive annotations attached to the diagram. The 175 UI checks ran on this build, including both track ends and all annotation values/layouts in two resolutions. The initial compact run stopped at the first frame after skin return before UI Toolkit layout completed; the driver now waits up to 2 seconds for visible nonzero bounds before strict layout assertions, and both full reruns passed. Storage, updater, live API and physics replay results are retained evidence from 2026-11-22, not rerun today; model and fixture hashes remain unchanged. Package integrity checks target this build. No current installer execution or online install test. This version remains unpublished."
+}

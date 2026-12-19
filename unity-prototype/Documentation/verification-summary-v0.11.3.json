@@ -1,0 +1,554 @@
+{
+  "build": {
+    "productId": "controllab-unity",
+    "version": "0.11.3",
+    "platform": "windows-x64",
+    "managedAssemblySha256": "6e16c9544e3dbf6374879843c9218f29789f4ef8a0ab5449f8f95d60a75eff5c",
+    "preview": true,
+    "basePlayerVersion": "0.11.1"
+  },
+  "runtime": {
+    "sourceFiles": 32,
+    "assetCount": 25,
+    "assetManifestSha256": "46757f391f6d2ad4f045dd98526547d60be23d4181ecd7c872192aa6aacb52d6",
+    "unityImport": false
+  },
+  "scope": "Isolated Windows desktop, test copy of the Unity Player. Real embedded WebView2 and Pyodide. Direct exercise messages, no OS mouse input. The local preview uses the same runtime sources and offline assets.",
+  "windows": {
+    "passed": true,
+    "steps": 316,
+    "runs": {
+      "positive": {
+        "steps": 100,
+        "first": {
+          "step": 1.0,
+          "time": 0.02,
+          "target": 1.5,
+          "velocity": 0.0,
+          "raw": 1000.0,
+          "commanded": 1000.0,
+          "delayed": 0.0,
+          "force": 0.0
+        },
+        "afterDelay": {
+          "step": 3.0,
+          "time": 0.06,
+          "target": 1.5,
+          "velocity": 1.5693107497425467,
+          "raw": 1000.0,
+          "commanded": 1000.0,
+          "delayed": 1000.0,
+          "force": 153.51827510938597
+        },
+        "last": {
+          "step": 100.0,
+          "time": 2.0,
+          "target": 1.5,
+          "velocity": 961.7509937103484,
+          "raw": 1000.0,
+          "commanded": 1000.0,
+          "delayed": 1000.0,
+          "force": 999.9999193650236
+        },
+        "commandRange": [
+          1000.0,
+          1000.0
+        ],
+        "maxAbsoluteError": 1.1368683772161603e-13
+      },
+      "negative": {
+        "steps": 100,
+        "first": {
+          "step": 1.0,
+          "time": 0.02,
+          "target": -1.5,
+          "velocity": 0.0,
+          "raw": -1000.0,
+          "commanded": -1000.0,
+          "delayed": 0.0,
+          "force": 0.0
+        },
+        "afterDelay": {
+          "step": 3.0,
+          "time": 0.06,
+          "target": -1.5,
+          "velocity": -1.5693107497425467,
+          "raw": -1000.0,
+          "commanded": -1000.0,
+          "delayed": -1000.0,
+          "force": -153.51827510938597
+        },
+        "last": {
+          "step": 100.0,
+          "time": 2.0,
+          "target": -1.5,
+          "velocity": -961.7509937103484,
+          "raw": -1000.0,
+          "commanded": -1000.0,
+          "delayed": -1000.0,
+          "force": -999.9999193650236
+        },
+        "commandRange": [
+          -1000.0,
+          -1000.0
+        ],
+        "maxAbsoluteError": 1.1368683772161603e-13
+      },
+      "manual": {
+        "steps": 40,
+        "first": {
+          "step": 1.0,
+          "time": 0.02,
+          "target": 1.0,
+          "velocity": 0.0,
+          "raw": 100.0,
+          "commanded": 100.0,
+          "delayed": 0.0,
+          "force": 0.0
+        },
+        "afterDelay": {
+          "step": 3.0,
+          "time": 0.06,
+          "target": 1.0,
+          "velocity": 0.15693107497425468,
+          "raw": 100.0,
+          "commanded": 100.0,
+          "delayed": 100.0,
+          "force": 15.351827510938598
+        },
+        "last": {
+          "step": 40.0,
+          "time": 0.8,
+          "target": 1.0,
+          "velocity": 273.57913984436163,
+          "raw": -26057.408758311863,
+          "commanded": -26057.408758311863,
+          "delayed": -13646.61542247046,
+          "force": -354.3405572463623
+        },
+        "commandRange": [
+          -26057.408758311863,
+          8955.342931754989
+        ],
+        "maxAbsoluteError": 1.8189894035458565e-12
+      },
+      "default100": {
+        "steps": 40,
+        "first": {
+          "step": 1.0,
+          "time": 0.02,
+          "target": 1.0,
+          "velocity": 0.0,
+          "raw": 100.04,
+          "commanded": 100.04,
+          "delayed": 0.0,
+          "force": 0.0
+        },
+        "afterDelay": {
+          "step": 3.0,
+          "time": 0.06,
+          "target": 1.0,
+          "velocity": 0.15699384740424438,
+          "raw": 100.12,
+          "commanded": 100.12,
+          "delayed": 100.04,
+          "force": 15.357968241942975
+        },
+        "last": {
+          "step": 40.0,
+          "time": 0.8,
+          "target": 1.0,
+          "velocity": 251.32340092711695,
+          "raw": -25535.536889536004,
+          "commanded": -25535.536889536004,
+          "delayed": -15194.726737521258,
+          "force": -1174.527049084532
+        },
+        "commandRange": [
+          -25535.536889536004,
+          8570.876341975503
+        ],
+        "maxAbsoluteError": 2.2737367544323206e-13
+      },
+      "limited5": {
+        "steps": 36,
+        "first": {
+          "step": 1.0,
+          "time": 0.02,
+          "target": 1.0,
+          "velocity": 0.0,
+          "raw": 1000.0,
+          "commanded": 6.0,
+          "delayed": 0.0,
+          "force": 0.0
+        },
+        "afterDelay": {
+          "step": 3.0,
+          "time": 0.06,
+          "target": 1.0,
+          "velocity": 0.00941586449845528,
+          "raw": 1000.0,
+          "commanded": 6.0,
+          "delayed": 6.0,
+          "force": 0.9211096506563159
+        },
+        "last": {
+          "step": 36.0,
+          "time": 0.72,
+          "target": 1.0,
+          "velocity": 0.42190237859466734,
+          "raw": -1000.0,
+          "commanded": -6.0,
+          "delayed": -6.0,
+          "force": -5.186954849345171
+        },
+        "commandRange": [
+          -6.0,
+          6.0
+        ],
+        "maxAbsoluteError": 2.220446049250313e-16
+      }
+    },
+    "checks": [
+      "Free practice begins at rest",
+      "positive target range",
+      "positive captured 100",
+      "positive speed-zoom preserves samples",
+      "positive force-zoom preserves samples",
+      "positive force-overview preserves samples",
+      "negative target range",
+      "negative captured 100",
+      "negative speed-zoom preserves samples",
+      "negative force-zoom preserves samples",
+      "negative force-overview preserves samples",
+      "manual target range",
+      "manual captured 40",
+      "manual speed-zoom preserves samples",
+      "manual force-zoom preserves samples",
+      "manual force-overview preserves samples",
+      "default100 target range",
+      "default100 captured 40",
+      "default100 speed-zoom preserves samples",
+      "default100 force-zoom preserves samples",
+      "default100 force-overview preserves samples",
+      "limited5 target range",
+      "limited5 captured 36"
+    ],
+    "samplesSha256": "fab35dacb2cf69e8519d02ce51bb80f83d006dca057af228cfdba537f8e1dd2d"
+  },
+  "modelAndDrafts": {
+    "passed": true,
+    "oldExampleLoadsNew": true,
+    "changedDraftKept": true,
+    "overflowRecovery": true,
+    "runs": [
+      {
+        "input": 100000000,
+        "motor": 99999999.99999997,
+        "velocity": 124999999.99461053,
+        "steps": 1500
+      },
+      {
+        "input": -1000,
+        "motor": -999.9999999999995,
+        "velocity": -1249.9999999460947,
+        "steps": 1500
+      },
+      {
+        "input": -6.001,
+        "motor": -6.000999999999996,
+        "velocity": -7.501249999676601,
+        "steps": 1500
+      },
+      {
+        "input": 0.8,
+        "motor": 0.7999999999999996,
+        "velocity": 0.9999999999568745,
+        "steps": 1500
+      },
+      {
+        "input": 6.001,
+        "motor": 6.000999999999996,
+        "velocity": 7.501249999676601,
+        "steps": 1500
+      },
+      {
+        "input": 1000,
+        "motor": 999.9999999999995,
+        "velocity": 1249.9999999460947,
+        "steps": 1500
+      },
+      {
+        "input": 1e+50,
+        "motor": 9.999999999999995e+49,
+        "velocity": 1.249999999946097e+50,
+        "steps": 1500
+      },
+      {
+        "kp": 4,
+        "final": 0.8333333333333336,
+        "twoSecondWindows": [
+          {
+            "min": 0,
+            "max": 0.9228285073238689
+          },
+          {
+            "min": 0.8332226306806195,
+            "max": 0.8341852645210819
+          },
+          {
+            "min": 0.8333327797282907,
+            "max": 0.8333334704167231
+          },
+          {
+            "min": 0.8333333331636752,
+            "max": 0.8333333335022043
+          },
+          {
+            "min": 0.8333333333333108,
+            "max": 0.8333333333335432
+          }
+        ]
+      },
+      {
+        "kp": 10,
+        "final": 0.9259259259288898,
+        "twoSecondWindows": [
+          {
+            "min": 0,
+            "max": 1.3297464547927174
+          },
+          {
+            "min": 0.9196173943152345,
+            "max": 0.9289316243929672
+          },
+          {
+            "min": 0.9258829666769449,
+            "max": 0.9260245250953771
+          },
+          {
+            "min": 0.9259256328596196,
+            "max": 0.9259265990952881
+          },
+          {
+            "min": 0.9259259158480254,
+            "max": 0.925925930499908
+          }
+        ]
+      },
+      {
+        "kp": 30,
+        "final": 2475.5869330712617,
+        "twoSecondWindows": [
+          {
+            "min": -3.9803462192341224,
+            "max": 5.761121189447082
+          },
+          {
+            "min": -24.607653748707147,
+            "max": 31.62990927942519
+          },
+          {
+            "min": -187.88114628709448,
+            "max": 155.8452798659219
+          },
+          {
+            "min": -957.0174758691247,
+            "max": 1175.9879002154687
+          },
+          {
+            "min": -7209.288062784069,
+            "max": 5905.221145358879
+          }
+        ]
+      }
+    ]
+  },
+  "browser": {
+    "environment": "Playwright CLI, headless Chrome with simulated Unity bridge, real Monaco and local Pyodide",
+    "passed": true,
+    "count": 192,
+    "suites": {
+      "forceRange": 33,
+      "baseline": 42,
+      "curriculum": 27,
+      "trials": 39,
+      "practice": 51
+    }
+  },
+  "limitations": [
+    "The preview uses the 0.11.1 Unity Player with recompiled runtime and updated offline assets. No installer test.",
+    "An earlier WebView2 startup failed with 0x80004005. The test succeeded on a shorter test path. Cause unknown.",
+    "The full-course rehearsal on a separate hidden desktop twice reached lesson 4, then exceeded the 3 s save acknowledgement deadline before lesson 5. A separate 416-step Windows verification of lesson 4 and 5 succeeded."
+  ],
+  "guidedPractice": {
+    "passed": true,
+    "window": [
+      800,
+      600
+    ],
+    "runs": {
+      "positive": {
+        "steps": 100,
+        "first": {
+          "step": 1.0,
+          "time": 0.02,
+          "target": 0.82,
+          "velocity": 0.0,
+          "raw": 1000.0,
+          "commanded": 1000.0,
+          "delayed": 0.0,
+          "force": 0.0
+        },
+        "afterDelay": {
+          "step": 3.0,
+          "time": 0.06,
+          "target": 0.82,
+          "velocity": 1.5693107497425467,
+          "raw": 1000.0,
+          "commanded": 1000.0,
+          "delayed": 1000.0,
+          "force": 153.51827510938597
+        },
+        "last": {
+          "step": 100.0,
+          "time": 2.0,
+          "target": 0.82,
+          "velocity": 961.7509937103484,
+          "raw": 1000.0,
+          "commanded": 1000.0,
+          "delayed": 1000.0,
+          "force": 999.9999193650236
+        },
+        "commandRange": [
+          1000.0,
+          1000.0
+        ],
+        "maxAbsoluteError": 1.1368683772161603e-13
+      }
+    },
+    "checks": [
+      "Constant page ready",
+      "positive target range",
+      "positive captured 100",
+      "positive speed-zoom preserves samples",
+      "positive force-zoom preserves samples",
+      "positive force-overview preserves samples"
+    ],
+    "samplesSha256": "a5ee86018f3362078c79f682eb4ffd9fae1fd2e85cc12b5a83e36233b6b9a473"
+  },
+  "modelValidation": {
+    "passed": true,
+    "speed": 29,
+    "manual": 16,
+    "position": 10,
+    "maximumRk4Difference": 3.055333763768431e-13,
+    "crosscheckConditions": 24,
+    "crosscheckSamples": 34900,
+    "scanConditions": 49,
+    "scanSteps": 73500,
+    "maxScaledOneStepDifference": 2.3756255765743283e-13
+  },
+  "figures": {
+    "speed-practice-intro.png": "2208254a0adea06fcce0a9e5b897e14d105b2a76169d7eea5a91a784689a2515",
+    "speed-positive-1000.png": "7ac2c8ed3d0e8cdff0d81383b3f4f234e6ee965de58f949f437d35d0ba2081eb",
+    "force-positive-1000.png": "d72dead35e594fa644b03ce33ab304c167bc72435c1a95003f19512b381b7e47",
+    "force-negative-1000.png": "770200644d999ff02f7d156544e66822218d1b5018aaa1a149547b89a42a9a7a"
+  },
+  "startup": {
+    "scope": "Unmodified local preview, isolated chapter 4 startup",
+    "passed": true,
+    "width": 1184,
+    "height": 808,
+    "newExampleLoaded": true,
+    "chapter": 4,
+    "exercise": "constant",
+    "time": 0.0,
+    "isRunning": false,
+    "pidEditorReady": true,
+    "playerExitCode": 0
+  },
+  "fullCourse": {
+    "passed": true,
+    "size": [
+      800,
+      600
+    ],
+    "count": 72,
+    "conditions": "Separate desktop, 50 FPS QA target. Disabled WebView2 background timer throttling, renderer backgrounding, and backgrounding of occluded windows in the QA process only. Normal launcher unchanged.",
+    "checks": [
+      "manual lesson starts still",
+      "all lesson cards fit",
+      "slider receives the pointer at its rendered thumb",
+      "held pointer keeps 3 N",
+      "right drive active before release",
+      "slider captured the pointer before release",
+      "release outside clears the request without moving the thumb or resetting the drive",
+      "right returns smoothly to zero while the cart coasts, intermediate frames 11",
+      "manual release after taking over the demo earns only the force badge",
+      "slider receives the pointer at its rendered thumb",
+      "held pointer keeps -3 N",
+      "left drive active before release",
+      "slider captured the pointer before release",
+      "release inside clears the request without moving the thumb or resetting the drive",
+      "left returns smoothly to zero while the cart coasts, intermediate frames 12",
+      "slider receives the pointer at its rendered thumb",
+      "held pointer keeps 4 N",
+      "slider captured the pointer before release",
+      "release inside clears the request without moving the thumb or resetting the drive",
+      "re-grab starts before centre",
+      "slider receives the pointer at its rendered thumb",
+      "held pointer keeps -2 N",
+      "slider captured the pointer before release",
+      "release inside clears the request without moving the thumb or resetting the drive",
+      "reset interrupts spring and stays at rest",
+      "slider receives the pointer at its rendered thumb",
+      "held pointer keeps 2 N",
+      "drag active before Escape",
+      "Escape releases capture and clears the force immediately",
+      "late pointer move after Escape cannot restart the motor",
+      "late pointer up after Escape leaves the thumb centred and the cart coasting",
+      "eight keyboard increments set 0.8 N",
+      "guide pauses motion without clearing the request",
+      "steady speed, rolling wheels and continuous track",
+      "measured force and velocity labels",
+      "braking before reversal",
+      "coasting under drag",
+      "at rest in lesson 1",
+      "upright at reset",
+      "at rest in lesson 2",
+      "new speed lesson opens on the introduction with two paths",
+      "ready for Python 5",
+      "ready for Python 4",
+      "speed lesson restores free mode",
+      "ready for Python 4",
+      "chart controls have separate hit areas 4",
+      "guide and close action fit 4",
+      "Python delivers 30 N through delay and motor without manual slider limits",
+      "Python delivers -30 N through delay and motor without manual slider limits",
+      "manual and Python agree at +0.8 N",
+      "constant force ignores reversed reference",
+      "P control approaches -0.833 m/s",
+      "PID reduces the remaining velocity error",
+      "only the tested force and speed lessons are marked",
+      "next opens parking without executing a draft",
+      "chart controls have separate hit areas 5",
+      "guide and close action fit 5",
+      "park at one metre",
+      "parking awards its own badge and leaves the graph visible",
+      "next opens balance without executing a draft",
+      "chart controls have separate hit areas 6",
+      "guide and close action fit 6",
+      "ten seconds upright and centred",
+      "four earned badges saved without credit for unplayed lessons",
+      "next opens LQR without executing a draft",
+      "chart controls have separate hit areas 7",
+      "guide and close action fit 7",
+      "LQR balances for ten seconds",
+      "LQR badge persisted with manual, speed, position and balance badges",
+      "review stays on the final lesson",
+      "at rest in lesson 3",
+      "free return to a fresh manual experiment"
+    ]
+  }
+}

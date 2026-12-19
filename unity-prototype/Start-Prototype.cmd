@@ -1,7 +1,6 @@
 @echo off
-if not exist "%~dp0Builds\Windows\ControlLab Unity.exe" (
-    echo No Windows build yet. Activate Unity, then run Build-Windows.cmd first.
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0Start-Prototype.ps1"
+if errorlevel 1 (
     pause
     exit /b 1
 )
-start "ControlLab Unity" /D "%~dp0Builds\Windows" "%~dp0Builds\Windows\ControlLab Unity.exe"

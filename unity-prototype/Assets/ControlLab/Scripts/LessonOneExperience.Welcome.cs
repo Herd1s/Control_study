@@ -112,11 +112,13 @@ namespace ControlLab.UnityPrototype
             overlay.Q<Label>("lesson-caption").text = "第一章 · " + cartName;
             if (studioName != null) studioName.text = cartName;
             settingsPanel?.SetCart(cartName, cartBaseColor, skin);
+            RefreshChapterInterface();
         }
 
         public void ShowStudio()
         {
             if (studio == null) return;
+            CancelPassage();
             EndDrag();
             if (stage == ExperienceStage.Lesson)
             {
@@ -141,6 +143,7 @@ namespace ControlLab.UnityPrototype
             LayoutStudioDecor();
             RefreshWelcomePose();
             RefreshConceptVisuals();
+            RefreshChapterInterface();
             SaveLearningProgress();
         }
 
@@ -164,6 +167,7 @@ namespace ControlLab.UnityPrototype
             ignorePointerUntilReleased = true;
             RefreshPose();
             RefreshInterface();
+            RefreshChapterInterface();
             SaveLearningProgress();
         }
 
@@ -252,6 +256,7 @@ namespace ControlLab.UnityPrototype
 
         void EnterFirstChapter()
         {
+            chapter = 1;
             stage = ExperienceStage.Lesson;
             studio.Hide();
             studioDecor.style.display = DisplayStyle.None;
@@ -268,6 +273,7 @@ namespace ControlLab.UnityPrototype
             headline.text = "抓住小车，\n试着接住杆。";
             guidance.text = "不急，先感受它的变化。";
             SetLessonInterface(true);
+            RefreshChapterInterface();
             RefreshPose();
             RefreshInterface();
             SaveLearningProgress();

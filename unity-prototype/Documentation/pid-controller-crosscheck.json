@@ -1,0 +1,684 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "case": "p-4",
+      "passed": true,
+      "maxAbsoluteDifference": {
+        "velocity": 0.0,
+        "position": 0.0,
+        "force": 0.0,
+        "command": 0.0
+      },
+      "samples": 1500
+    },
+    {
+      "case": "p-30",
+      "passed": true,
+      "maxAbsoluteDifference": {
+        "velocity": 0.0,
+        "position": 0.0,
+        "force": 0.0,
+        "command": 0.0
+      },
+      "samples": 1500
+    },
+    {
+      "case": "p-50",
+      "passed": true,
+      "maxAbsoluteDifference": {
+        "velocity": 0.0,
+        "position": 0.0,
+        "force": 0.0,
+        "command": 0.0
+      },
+      "samples": 1500
+    },
+    {
+      "case": "p-100",
+      "passed": true,
+      "maxAbsoluteDifference": {
+        "velocity": 0.0,
+        "position": 0.0,
+        "force": 0.0,
+        "command": 0.0
+      },
+      "samples": 1500
+    },
+    {
+      "case": "p-120",
+      "passed": true,
+      "maxAbsoluteDifference": {
+        "velocity": 0.0,
+        "position": 0.0,
+        "force": 0.0,
+        "command": 0.0
+      },
+      "samples": 1500
+    },
+    {
+      "case": "p-200",
+      "passed": true,
+      "maxAbsoluteDifference": {
+        "velocity": 0.0,
+        "position": 0.0,
+        "force": 0.0,
+        "command": 0.0
+      },
+      "samples": 1500
+    },
+    {
+      "case": "p-1000",
+      "passed": true,
+      "maxAbsoluteDifference": {
+        "velocity": 0.0,
+        "position": 0.0,
+        "force": 0.0,
+        "command": 0.0
+      },
+      "samples": 1500
+    },
+    {
+      "case": "default-pid",
+      "passed": true,
+      "maxAbsoluteDifference": {
+        "velocity": 0.0,
+        "position": 0.0,
+        "force": 0.0,
+        "command": 0.0
+      },
+      "samples": 1500
+    },
+    {
+      "case": "pi-4-30",
+      "passed": true,
+      "maxAbsoluteDifference": {
+        "velocity": 0.0,
+        "position": 0.0,
+        "force": 0.0,
+        "command": 0.0
+      },
+      "samples": 1500
+    },
+    {
+      "case": "pi-4-50",
+      "passed": true,
+      "maxAbsoluteDifference": {
+        "velocity": 0.0,
+        "position": 0.0,
+        "force": 0.0,
+        "command": 0.0
+      },
+      "samples": 1500
+    },
+    {
+      "case": "pi-30-30",
+      "passed": true,
+      "maxAbsoluteDifference": {
+        "velocity": 0.0,
+        "position": 0.0,
+        "force": 0.0,
+        "command": 0.0
+      },
+      "samples": 1500
+    },
+    {
+      "case": "pi-30-50",
+      "passed": true,
+      "maxAbsoluteDifference": {
+        "velocity": 0.0,
+        "position": 0.0,
+        "force": 0.0,
+        "command": 0.0
+      },
+      "samples": 1500
+    },
+    {
+      "case": "pid-4-2-1",
+      "passed": true,
+      "maxAbsoluteDifference": {
+        "velocity": 0.0,
+        "position": 0.0,
+        "force": 0.0,
+        "command": 0.0
+      },
+      "samples": 1500
+    },
+    {
+      "case": "pid-4-2-5",
+      "passed": true,
+      "maxAbsoluteDifference": {
+        "velocity": 0.0,
+        "position": 0.0,
+        "force": 0.0,
+        "command": 0.0
+      },
+      "samples": 1500
+    },
+    {
+      "case": "pd-30-1",
+      "passed": true,
+      "maxAbsoluteDifference": {
+        "velocity": 0.0,
+        "position": 0.0,
+        "force": 0.0,
+        "command": 0.0
+      },
+      "samples": 1500
+    },
+    {
+      "case": "pd-30-5",
+      "passed": true,
+      "maxAbsoluteDifference": {
+        "velocity": 0.0,
+        "position": 0.0,
+        "force": 0.0,
+        "command": 0.0
+      },
+      "samples": 1500
+    },
+    {
+      "case": "p-30-negative",
+      "passed": true,
+      "maxAbsoluteDifference": {
+        "velocity": 0.0,
+        "position": 0.0,
+        "force": 0.0,
+        "command": 0.0
+      },
+      "samples": 1500
+    },
+    {
+      "case": "p-30-reverse",
+      "passed": true,
+      "maxAbsoluteDifference": {
+        "velocity": 0.0,
+        "position": 0.0,
+        "force": 0.0,
+        "command": 0.0
+      },
+      "samples": 1500
+    },
+    {
+      "case": "default-pid-reverse",
+      "passed": true,
+      "maxAbsoluteDifference": {
+        "velocity": 0.0,
+        "position": 0.0,
+        "force": 0.0,
+        "command": 0.0
+      },
+      "samples": 1500
+    },
+    {
+      "case": "constant-6N",
+      "passed": true,
+      "maxAbsoluteDifference": {
+        "velocity": 0.0,
+        "position": 0.0,
+        "force": 0.0,
+        "command": 0.0
+      },
+      "samples": 1500
+    },
+    {
+      "case": "constant-negative-6N",
+      "passed": true,
+      "maxAbsoluteDifference": {
+        "velocity": 0.0,
+        "position": 0.0,
+        "force": 0.0,
+        "command": 0.0
+      },
+      "samples": 1500
+    },
+    {
+      "case": "constant-million-N",
+      "passed": true,
+      "maxAbsoluteDifference": {
+        "velocity": 0.0,
+        "position": 0.0,
+        "force": 0.0,
+        "command": 0.0
+      },
+      "samples": 1500
+    },
+    {
+      "case": "zero-force",
+      "passed": true,
+      "maxAbsoluteDifference": {
+        "velocity": 0.0,
+        "position": 0.0,
+        "force": 0.0,
+        "command": 0.0
+      },
+      "samples": 1500
+    },
+    {
+      "case": "coast-after-2-seconds",
+      "passed": true,
+      "maxAbsoluteDifference": {
+        "velocity": 0.0,
+        "position": 0.0,
+        "force": 0.0,
+        "command": 0.0
+      },
+      "samples": 1500
+    }
+  ],
+  "caseCount": 24,
+  "sampleCount": 36000,
+  "physicalModel": "Independent identical analytic ZOH solution of m dv/dt = F - b v, m=1,b=.8,dt=.02; actual default_pid.py executed in CPython.",
+  "pythonSourceSha256": "d74dea70699530ca32e6dcbb55de966627d5e763319aa9de58224a2240fbf0a7",
+  "sourceModelReportSha256": "44a7996d5b5704b43b4592c6b56fd5831bfcd7218695621db5498d0dc17d4676",
+  "eightSecondSummaries": [
+    {
+      "case": "p-4",
+      "at8Seconds": {
+        "time": 8.0,
+        "v": 0.8333333333333328,
+        "target": 1,
+        "force": 0.6666666666666687
+      },
+      "first8Seconds": {
+        "min": 0.07936339972357409,
+        "max": 0.8333333333333328
+      },
+      "last2Of8Seconds": {
+        "min": 0.8333333333332644,
+        "max": 0.8333333333333328
+      }
+    },
+    {
+      "case": "p-30",
+      "at8Seconds": {
+        "time": 8.0,
+        "v": 0.974025974025974,
+        "target": 1,
+        "force": 0.7792207792207795
+      },
+      "first8Seconds": {
+        "min": 0.11904509958536114,
+        "max": 0.974025974025974
+      },
+      "last2Of8Seconds": {
+        "min": 0.974025974025974,
+        "max": 0.974025974025974
+      }
+    },
+    {
+      "case": "p-50",
+      "at8Seconds": {
+        "time": 8.0,
+        "v": 0.984251968503937,
+        "target": 1,
+        "force": 0.7874015748031482
+      },
+      "first8Seconds": {
+        "min": 0.11904509958536114,
+        "max": 0.9849101337296204
+      },
+      "last2Of8Seconds": {
+        "min": 0.984251968503937,
+        "max": 0.984251968503937
+      }
+    },
+    {
+      "case": "p-100",
+      "at8Seconds": {
+        "time": 8.0,
+        "v": 0.9785112530759312,
+        "target": 1,
+        "force": -0.561630470049157
+      },
+      "first8Seconds": {
+        "min": 0.11904509958536114,
+        "max": 1.0058418895559607
+      },
+      "last2Of8Seconds": {
+        "min": 0.9784549198627335,
+        "max": 1.0056726402982044
+      }
+    },
+    {
+      "case": "p-120",
+      "at8Seconds": {
+        "time": 8.0,
+        "v": 0.9548390900010224,
+        "target": 1,
+        "force": -2.516216593729368
+      },
+      "first8Seconds": {
+        "min": 0.11904509958536114,
+        "max": 1.05392177929388
+      },
+      "last2Of8Seconds": {
+        "min": 0.9143822325418771,
+        "max": 1.0537453448350744
+      }
+    },
+    {
+      "case": "p-200",
+      "at8Seconds": {
+        "time": 8.0,
+        "v": 0.9623461893024015,
+        "target": 1,
+        "force": -1.459840437280313
+      },
+      "first8Seconds": {
+        "min": 0.11904509958536114,
+        "max": 1.0731991597739512
+      },
+      "last2Of8Seconds": {
+        "min": 0.8959179493458933,
+        "max": 1.0731991597739512
+      }
+    },
+    {
+      "case": "p-1000",
+      "at8Seconds": {
+        "time": 8.0,
+        "v": 1.0260069734748267,
+        "target": 1,
+        "force": 6
+      },
+      "first8Seconds": {
+        "min": 0.11904509958536114,
+        "max": 1.09701975807348
+      },
+      "last2Of8Seconds": {
+        "min": 0.8713749375133268,
+        "max": 1.0958174041007576
+      }
+    },
+    {
+      "case": "default-pid",
+      "at8Seconds": {
+        "time": 8.0,
+        "v": 0.9981635153840055,
+        "target": 1,
+        "force": 0.7993806498051836
+      },
+      "first8Seconds": {
+        "min": 0.08015703372080996,
+        "max": 0.9981635153840055
+      },
+      "last2Of8Seconds": {
+        "min": 0.9953947811029906,
+        "max": 0.9981635153840055
+      }
+    },
+    {
+      "case": "pi-4-30",
+      "at8Seconds": {
+        "time": 8.0,
+        "v": 1.0000000019876694,
+        "target": 1,
+        "force": 0.800000001735596
+      },
+      "first8Seconds": {
+        "min": 0.0912679096821103,
+        "max": 1.3046626480983397
+      },
+      "last2Of8Seconds": {
+        "min": 0.9999997789744792,
+        "max": 1.0000000460105274
+      }
+    },
+    {
+      "case": "pi-4-50",
+      "at8Seconds": {
+        "time": 8.0,
+        "v": 1.0000000009924377,
+        "target": 1,
+        "force": 0.7999999866875078
+      },
+      "first8Seconds": {
+        "min": 0.09920424965446806,
+        "max": 1.3544512867013034
+      },
+      "last2Of8Seconds": {
+        "min": 0.9999998992815671,
+        "max": 1.000000275310818
+      }
+    },
+    {
+      "case": "pi-30-30",
+      "at8Seconds": {
+        "time": 8.0,
+        "v": 0.9999903495865116,
+        "target": 1,
+        "force": 0.8000019155839957
+      },
+      "first8Seconds": {
+        "min": 0.11904509958536114,
+        "max": 0.9999903495865116
+      },
+      "last2Of8Seconds": {
+        "min": 0.9999305829330676,
+        "max": 0.9999903495865116
+      }
+    },
+    {
+      "case": "pi-30-50",
+      "at8Seconds": {
+        "time": 8.0,
+        "v": 0.9999999600464575,
+        "target": 1,
+        "force": 0.800000036074896
+      },
+      "first8Seconds": {
+        "min": 0.11904509958536114,
+        "max": 0.9999999600464575
+      },
+      "last2Of8Seconds": {
+        "min": 0.999998870448836,
+        "max": 0.9999999600464575
+      }
+    },
+    {
+      "case": "pid-4-2-1",
+      "at8Seconds": {
+        "time": 8.0,
+        "v": 0.8942070499765054,
+        "target": 1,
+        "force": -4.484956885515755
+      },
+      "first8Seconds": {
+        "min": 0.07389106059436024,
+        "max": 0.9990500075064661
+      },
+      "last2Of8Seconds": {
+        "min": 0.8936627239068233,
+        "max": 0.9990500075064661
+      }
+    },
+    {
+      "case": "pid-4-2-5",
+      "at8Seconds": {
+        "time": 8.0,
+        "v": -0.059964685622747815,
+        "target": 1,
+        "force": -6
+      },
+      "first8Seconds": {
+        "min": -0.059964685622747815,
+        "max": 0.08015703372080996
+      },
+      "last2Of8Seconds": {
+        "min": -0.059964685622747815,
+        "max": 0.060164617855353875
+      }
+    },
+    {
+      "case": "pd-30-1",
+      "at8Seconds": {
+        "time": 8.0,
+        "v": 0.9753962844365249,
+        "target": 1,
+        "force": 6
+      },
+      "first8Seconds": {
+        "min": 0.11904509958536114,
+        "max": 1.0030018506624954
+      },
+      "last2Of8Seconds": {
+        "min": 0.8701630037087646,
+        "max": 0.9753962844365249
+      }
+    },
+    {
+      "case": "pd-30-5",
+      "at8Seconds": {
+        "time": 8.0,
+        "v": 0.09476257728010307,
+        "target": 1,
+        "force": -5.754347105531476
+      },
+      "first8Seconds": {
+        "min": 0.05103336510066292,
+        "max": 0.21230354080556157
+      },
+      "last2Of8Seconds": {
+        "min": 0.09476257728010307,
+        "max": 0.21230354080556157
+      }
+    },
+    {
+      "case": "p-30-negative",
+      "at8Seconds": {
+        "time": 8.0,
+        "v": -0.974025974025974,
+        "target": -1,
+        "force": -0.7792207792207795
+      },
+      "first8Seconds": {
+        "min": -0.974025974025974,
+        "max": -0.11904509958536114
+      },
+      "last2Of8Seconds": {
+        "min": -0.974025974025974,
+        "max": -0.974025974025974
+      }
+    },
+    {
+      "case": "p-30-reverse",
+      "at8Seconds": {
+        "time": 8.0,
+        "v": 0.974025974025974,
+        "target": 1,
+        "force": 0.7792207792207795
+      },
+      "first8Seconds": {
+        "min": 0.11904509958536114,
+        "max": 0.974025974025974
+      },
+      "last2Of8Seconds": {
+        "min": 0.974025974025974,
+        "max": 0.974025974025974
+      }
+    },
+    {
+      "case": "default-pid-reverse",
+      "at8Seconds": {
+        "time": 8.0,
+        "v": 0.9981635153840055,
+        "target": 1,
+        "force": 0.7993806498051836
+      },
+      "first8Seconds": {
+        "min": 0.08015703372080996,
+        "max": 0.9981635153840055
+      },
+      "last2Of8Seconds": {
+        "min": 0.9953947811029906,
+        "max": 0.9981635153840055
+      }
+    },
+    {
+      "case": "constant-6N",
+      "at8Seconds": {
+        "time": 8.0,
+        "v": 7.487538320451198,
+        "target": 1,
+        "force": 6
+      },
+      "first8Seconds": {
+        "min": 0.11904509958536114,
+        "max": 7.487538320451198
+      },
+      "last2Of8Seconds": {
+        "min": 7.439256608189363,
+        "max": 7.487538320451198
+      }
+    },
+    {
+      "case": "constant-negative-6N",
+      "at8Seconds": {
+        "time": 8.0,
+        "v": -7.487538320451198,
+        "target": -1,
+        "force": -6
+      },
+      "first8Seconds": {
+        "min": -7.487538320451198,
+        "max": -0.11904509958536114
+      },
+      "last2Of8Seconds": {
+        "min": -7.487538320451198,
+        "max": -7.439256608189363
+      }
+    },
+    {
+      "case": "constant-million-N",
+      "at8Seconds": {
+        "time": 8.0,
+        "v": 7.487538320451198,
+        "target": 1,
+        "force": 6
+      },
+      "first8Seconds": {
+        "min": 0.11904509958536114,
+        "max": 7.487538320451198
+      },
+      "last2Of8Seconds": {
+        "min": 7.439256608189363,
+        "max": 7.487538320451198
+      }
+    },
+    {
+      "case": "zero-force",
+      "at8Seconds": {
+        "time": 8.0,
+        "v": 0.0,
+        "target": 1,
+        "force": 0.0
+      },
+      "first8Seconds": {
+        "min": 0.0,
+        "max": 0.0
+      },
+      "last2Of8Seconds": {
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    {
+      "case": "coast-after-2-seconds",
+      "at8Seconds": {
+        "time": 8.0,
+        "v": 0.04926142331884604,
+        "target": 1,
+        "force": 0.0
+      },
+      "first8Seconds": {
+        "min": 0.04926142331884604,
+        "max": 5.985776115040081
+      },
+      "last2Of8Seconds": {
+        "min": 0.04926142331884604,
+        "max": 0.24012059739518704
+      }
+    }
+  ]
+}

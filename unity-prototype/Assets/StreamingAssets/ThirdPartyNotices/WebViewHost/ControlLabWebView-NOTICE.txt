@@ -1,0 +1,18 @@
+ControlLab native WebView2 host
+
+This application includes ControlLabWebView.dll, the ControlLab Windows native
+child-window integration for the in-application Python editor.
+
+Source and build instructions are maintained in the ControlLab project under
+Tools/WebViewHost. The host uses Microsoft's public WebView2 COM API and the
+statically linked WebView2Loader from Microsoft.Web.WebView2 SDK 1.0.3800.47.
+The SDK's original license and third-party notices are supplied alongside this
+file as WebView2-SDK-LICENSE.txt and WebView2-SDK-NOTICE.txt.
+
+The Microsoft Edge WebView2 Runtime is a separately installed, shared Microsoft
+component. Its own terms and update mechanism apply. Uninstalling ControlLab
+does not remove the shared WebView2 Runtime.
+
+Project: https://github.com/Herd1s/Control_study
+SDK: https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.3800.47
+Runtime: https://developer.microsoft.com/en-us/microsoft-edge/webview2/

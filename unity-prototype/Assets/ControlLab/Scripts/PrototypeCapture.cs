@@ -10,6 +10,46 @@ namespace ControlLab.UnityPrototype
     {
         string requestPath, captureDirectory;
 
+        internal static bool RecordingRequested()
+        {
+            var args = Environment.GetCommandLineArgs();
+            int profile = Array.IndexOf(args, "--profile-directory");
+            int state = Array.IndexOf(args, "--qa-state-path");
+            return Array.IndexOf(args, "--record-force-lesson") >= 0
+                && profile >= 0 && profile + 1 < args.Length && Path.IsPathRooted(args[profile + 1])
+                && state >= 0 && state + 1 < args.Length && Path.IsPathRooted(args[state + 1]);
+        }
+
+        IEnumerator RecordForceLesson(LessonOneExperience lesson)
+        {
+            // Render the real demo button's exercise into a dedicated QA folder.
+            // No mouse, keyboard or desktop screenshots are needed.
+            string frames = Path.Combine(captureDirectory, "frames");
+            Directory.CreateDirectory(frames);
+            Time.captureFramerate = 30;
+            var end = new WaitForEndOfFrame();
+            for (int i = 0; i < 24; i++) yield return end;
+            if (lesson.Chapter != 3 || lesson.FlowStage != "Lesson")
+            {
+                Debug.LogError("Open a separate lesson 3 profile to record the force demonstration.");
+                Application.Quit(1);
+                yield break;
+            }
+            for (int frame = 0; frame < 330; frame++)
+            {
+                if (frame == 18) lesson.ToggleForceDemo();
+                yield return end;
+                ScreenCapture.CaptureScreenshot(Path.Combine(frames, frame.ToString("D4") + ".png"));
+                if (frame % 15 == 0)
+                {
+                    var m = lesson.SpeedModel;
+                    Debug.Log(FormattableString.Invariant($"FORCE_FRAME {frame} {m.Time:R} {m.RequestedForce:R} {m.AppliedForce:R} {m.V:R} {m.X:R}"));
+                }
+            }
+            for (int i = 0; i < 8; i++) yield return end;
+            Application.Quit();
+        }
+
         void Awake()
         {
             var args = Environment.GetCommandLineArgs();
@@ -38,6 +78,11 @@ namespace ControlLab.UnityPrototype
 
         IEnumerator Start()
         {
+            if (RecordingRequested())
+            {
+                yield return RecordForceLesson(GetComponent<LessonOneExperience>());
+                yield break;
+            }
             var arguments = Environment.GetCommandLineArgs();
             string path = null;
             for (var i = 0; i + 1 < arguments.Length; i++)

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'" />
+    <title>ControlLab · 控制实验</title>
+    <script type="module" crossorigin src="./assets/pid-panel.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/editor.api.js">
+    <link rel="stylesheet" crossorigin href="./assets/editor.css">
+    <link rel="stylesheet" crossorigin href="./assets/index.css">
+  </head>
+  <body>
+    <main class="panel" aria-label="Python 控制器编辑器" data-loading>
+      <header id="practice-header" hidden>
+        <div class="practice-top">
+          <h2 id="practice-title" aria-live="polite"></h2>
+          <button type="button" id="practice-free">我的代码</button>
+        </div>
+        <nav id="practice-tabs" aria-label="课程小节"></nav>
+      </header>
+      <section id="practice-intro" aria-label="控制函数的输入和输出" hidden>
+        <p>系统每隔 0.02 秒调用一次 <code>control</code>。</p>
+        <div class="data-group">
+          <h3>读取 · 系统传入</h3>
+          <dl>
+            <div><dt>target</dt><dd>目标速度 <span>Target speed</span></dd><dd>m/s</dd></div>
+            <div><dt>actual</dt><dd>实际速度 <span>Actual speed</span></dd><dd>m/s</dd></div>
+            <div><dt>dt</dt><dd>时间间隔 <span>Delta time</span></dd><dd>0.02 s</dd></div>
+          </dl>
+        </div>
+        <div class="data-group output">
+          <h3>写入电机 · 正数向右，负数向左</h3>
+          <dl><div><dt>return</dt><dd>推力指令 <span>Force</span></dd><dd>牛顿 N</dd></div></dl>
+        </div>
+      </section>
+      <section id="practice-reason" aria-labelledby="practice-title" hidden></section>
+      <section id="practice-copy" aria-live="polite" hidden>
+        <strong id="practice-lead"></strong>
+        <p id="practice-prompt"></p>
+        <div id="practice-math"></div>
+      </section>
+      <header class="panel-header">
+        <div class="heading-row">
+          <h1>让代码控制小车</h1>
+          <div class="compare">
+            <button id="compare-button" type="button" aria-expanded="false" aria-controls="trial-panel" disabled>对比</button>
+            <div id="trial-panel" role="group" aria-label="试跑参数" hidden></div>
+          </div>
+        </div>
+        <p>调整参数，看看小车怎样追上目标速度。</p>
+      </header>
+      <section class="editor-shell" aria-label="控制器代码">
+        <div class="filebar">
+          <span class="file-name">controller.py</span>
+          <span id="trial-label" role="status" hidden></span>
+          <button id="practice-reset" type="button">重置练习</button>
+        </div>
+        <div id="editor" aria-label="Python 代码编辑区域"></div>
+      </section>
+      <div id="error-panel" class="error-panel" role="alert" hidden>
+        <button id="error-location" type="button" title="跳到错误位置"></button>
+        <p id="error-message"></p>
+      </div>
+      <footer class="panel-footer">
+        <div class="status-row"><span id="runtime-dot" class="status-dot" data-state="loading"></span><span id="runtime-status" role="status" aria-live="polite">正在准备 Python…</span></div>
+        <div class="actions">
+          <button id="run-button" class="button primary" type="button" disabled>运行</button>
+          <button id="stop-button" class="button secondary" type="button" disabled>停止</button>
+          <button id="restore-button" class="button text-button" type="button">恢复示例</button>
+          <button id="practice-back" class="button text-button" type="button" hidden>上一步</button>
+          <button id="practice-next" class="button secondary" type="button" hidden>下一步</button>
+        </div>
+      </footer>
+    </main>
+  </body>
+</html>

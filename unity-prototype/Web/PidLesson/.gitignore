@@ -1,0 +1,5 @@
+node_modules/
+public/pyodide/
+public/licenses/
+.playwright-cli/
+output/

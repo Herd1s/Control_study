@@ -14,9 +14,9 @@
 .\Build-Installer.ps1
 ```
 
-先关闭正在运行的 `Builds/Windows` 软件，避免文件占用影响便携包生成。脚本先构建 Player，再使用本机 Inno Setup 6 编译安装器。已经构建并通过验证时，可使用 `-SkipPlayerBuild`。编译器不在默认安装位置时，传入 `-Iscc 'C:\完整路径\ISCC.exe'`。
+先关闭正在运行的 `Builds/Windows` 软件，避免文件占用影响便携包生成。脚本先取得并验证微软 WebView2 Bootstrapper，再构建 Player，最后使用本机 Inno Setup 6 编译安装器。已经构建并通过验证时，可使用 `-SkipPlayerBuild`。编译器不在默认安装位置时，传入 `-Iscc 'C:\完整路径\ISCC.exe'`。
 
-版本只从 `Assets/ControlLab/Scripts/AppVersion.cs` 的 `Current` 常量读取。打包前要求 `Builds/Windows/build-info.json` 的产品、版本、平台与当前源码一致，并重新核对实际 `Assembly-CSharp.dll` 的 SHA256，避免把旧 Player 标成新版本。
+版本只从 `Assets/ControlLab/Scripts/AppVersion.cs` 的 `Current` 常量读取。打包前要求 `Builds/Windows/build-info.json` 的产品、版本、平台与当前源码一致，并重新核对实际 `Assembly-CSharp.dll` 的 SHA256，避免把旧 Player 标成新版本。还会核对 Player 中的 `ControlLabWebView.dll` 与当前插件一致，并包含当前原生宿主、WebView2 SDK 许可和声明；缺少资源时要求重新构建。
 
 输出位于 `Builds/Releases/X.Y.Z`：
 
@@ -24,6 +24,27 @@
 - `ControlLab-Unity-Portable-X.Y.Z-windows-x64.zip`：完整便携软件。
 - `unity-update.json`：Unity 更新器使用的发布清单。
 - `SHA256SUMS`：交付核对清单。
+- `webview2-bootstrapper.json`：本次随包组件的官方下载地址、SHA256、Microsoft 发布者签名和验证时间；也列入 `SHA256SUMS`。
+
+## WebView2 安装依赖
+
+第四章的内嵌编辑区使用 Microsoft Edge WebView2 Runtime。正式安装器携带微软 **Evergreen Bootstrapper**；它体积较小，但在目标电脑缺少 Runtime 时仍需联网下载完整运行时。已安装 Runtime 的电脑跳过组件安装，不为此联网下载或更新 Runtime。组件由多个应用共享，卸载 ControlLab 不会卸载它。
+
+构建前也可以单独准备组件：
+
+```powershell
+.\Tools\WebViewHost\Fetch-WebView2Runtime.ps1
+```
+
+脚本从微软官方链接下载，只校验和保存，**不会执行安装器**。缓存位于被 Git 忽略的 `Tools/WebViewHost/packages/runtime`；重复执行先复核 Authenticode 必须为 `Valid` 且签名主体必须为 `Microsoft Corporation`，再比对已记录的 SHA256。`-Refresh` 重新获取官方当前 Bootstrapper；普通构建复用缓存。URL、最终下载地址、文件大小、版本、证书指纹和哈希记录在旁边的 `webview2-bootstrapper.json` 中，并随发布资产归档。固定构建 SDK 为 `Microsoft.Web.WebView2 1.0.3800.47`，与会自动更新的 Evergreen Runtime 分开记录。
+
+安装器按微软文档检查 `HKLM` 的 **32 位注册表视图**及当前用户 `HKCU` 中的 `Software\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}\pv`。至少一处为有效且非 `0.0.0.0` 的四段版本才算存在。缺失时，准备页面说明联网需求；安装器在替换 ControlLab 文件前提取 Bootstrapper、复核打包时的 SHA256，然后执行 `/silent /install`。
+
+只有组件进程退出码为 0 且再次检测到有效 Runtime，才继续安装 ControlLab。执行失败、非零退出码、校验失败或安装后仍检测不到 Runtime，均明确报错并停止，不写 `installation.json`、不自动重启 Player，也不冒充成功。原有的 `/WAITFORPID`、版本标记和更新完成核对逻辑保持不变。本机已有 Runtime，本轮只完成下载、签名/哈希和静态检查，未执行安装或更新 Runtime；缺失环境中的安装成功/联网失败分支仍需专用环境验收。
+
+便携 ZIP 不执行依赖安装。已有 WebView2 时可直接运行；缺少时应先安装微软 Runtime，或使用正式 ControlLab 安装器。SDK 和原生宿主声明位于 Player 的 `StreamingAssets/ThirdPartyNotices/WebViewHost`，随安装包与便携包一起交付。
+
+来源：[微软 Runtime 分发与检测说明](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/distribution)、[官方下载页](https://developer.microsoft.com/en-us/microsoft-edge/webview2/)。
 
 ## 本地安装与覆盖升级
 

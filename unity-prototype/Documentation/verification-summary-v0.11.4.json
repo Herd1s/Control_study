@@ -1,0 +1,230 @@
+{
+  "build": {
+    "productId": "controllab-unity",
+    "version": "0.11.4",
+    "platform": "windows-x64",
+    "managedAssemblySha256": "2c9dfd8f6ec8883cab3a4d3c6ce0724e014e397778b3102e33699b2d2ef1cdfc",
+    "preview": true,
+    "basePlayerVersion": "0.11.1"
+  },
+  "runtime": {
+    "sources": 32,
+    "assetCount": 25,
+    "assetManifestSha256": "2469e490c6535a7655c0c30406bf378c03a115313c75e0307a0a778cde3ed94f",
+    "unityImport": false
+  },
+  "windows": {
+    "passed": true,
+    "scope": "Unmodified Player, separate desktops, prepared chapter 4 checkpoints, background throttling disabled for QA only",
+    "runs": [
+      {
+        "profile": "new",
+        "visit": 1,
+        "firstPage": "intro",
+        "visible": [
+          "free",
+          "next"
+        ],
+        "playerExitCode": 0,
+        "passed": true
+      },
+      {
+        "profile": "legacy",
+        "visit": 1,
+        "firstPage": "intro",
+        "visible": [
+          "free",
+          "next"
+        ],
+        "playerExitCode": 0,
+        "passed": true
+      },
+      {
+        "profile": "new",
+        "visit": 2,
+        "firstPage": "free",
+        "visible": [
+          "compare",
+          "editor",
+          "formula",
+          "practice",
+          "restore",
+          "run",
+          "status",
+          "stop"
+        ],
+        "playerExitCode": 0,
+        "passed": true
+      },
+      {
+        "profile": "legacy",
+        "visit": 2,
+        "firstPage": "constant",
+        "visible": [
+          "back",
+          "editor",
+          "free",
+          "next",
+          "run",
+          "status",
+          "stop"
+        ],
+        "playerExitCode": 0,
+        "passed": true
+      }
+    ],
+    "scriptSha256": "b259312df3dd7fefe7423a0c9e02a1ee45b327714494f7ae613ab54675886d7f"
+  },
+  "storage": {
+    "passed": 164,
+    "failed": 0,
+    "introChecks": [
+      "a draft and legacy bookmark do not bypass onboarding",
+      "opening a profile alone does not count as a visit",
+      "bookmark survives first view",
+      "disabling resume does not erase the visit",
+      "marking the introduction leaves all prior files unchanged",
+      "a second learner starts independently",
+      "a malformed marker cannot skip the introduction",
+      "the first learner can resume after switching profiles"
+    ]
+  },
+  "notes": [
+    "Two independent Windows profiles, fresh and legacy. The old draft, exercise and page files remained byte-for-byte unchanged. No controller ran on startup.",
+    "Rapidly reopening one WebView2 data directory once returned 0x800700AA. Alternating the two profiles allowed all four launches to pass. No change to the normal launcher.",
+    "Local preview compiled with the existing 0.11.1 Mono Player. No installer or Unity Editor reimport."
+  ],
+  "course": {
+    "passed": true,
+    "dimensions": [
+      800,
+      600
+    ],
+    "checks": 76,
+    "scope": "Isolated UI Toolkit events and WebView2, 50 fps target, browser background throttling disabled only in the test child process.",
+    "items": [
+      "manual lesson starts still",
+      "all lesson cards fit",
+      "slider receives the pointer at its rendered thumb",
+      "held pointer keeps 3 N",
+      "right drive active before release",
+      "slider captured the pointer before release",
+      "release outside clears the request without moving the thumb or resetting the drive",
+      "right returns smoothly to zero while the cart coasts, intermediate frames 9",
+      "manual release after taking over the demo earns only the force badge",
+      "slider receives the pointer at its rendered thumb",
+      "held pointer keeps -3 N",
+      "left drive active before release",
+      "slider captured the pointer before release",
+      "release inside clears the request without moving the thumb or resetting the drive",
+      "left returns smoothly to zero while the cart coasts, intermediate frames 10",
+      "slider receives the pointer at its rendered thumb",
+      "held pointer keeps 4 N",
+      "slider captured the pointer before release",
+      "release inside clears the request without moving the thumb or resetting the drive",
+      "re-grab starts before centre",
+      "slider receives the pointer at its rendered thumb",
+      "held pointer keeps -2 N",
+      "slider captured the pointer before release",
+      "release inside clears the request without moving the thumb or resetting the drive",
+      "reset interrupts spring and stays at rest",
+      "slider receives the pointer at its rendered thumb",
+      "held pointer keeps 2 N",
+      "drag active before Escape",
+      "Escape releases capture and clears the force immediately",
+      "late pointer move after Escape cannot restart the motor",
+      "late pointer up after Escape leaves the thumb centred and the cart coasting",
+      "eight keyboard increments set 0.8 N",
+      "guide pauses motion without clearing the request",
+      "steady speed, rolling wheels and continuous track",
+      "measured force and velocity labels",
+      "braking before reversal",
+      "coasting under drag",
+      "at rest in lesson 1",
+      "upright at reset",
+      "at rest in lesson 2",
+      "new speed lesson opens on the introduction with two paths",
+      "first view does not overwrite the saved page",
+      "at rest in lesson 3",
+      "ready for Python 4",
+      "manual detour does not replay the introduction",
+      "ready for Python 5",
+      "ready for Python 4",
+      "speed lesson restores free mode",
+      "ready for Python 4",
+      "chart controls have separate hit areas 4",
+      "guide and close action fit 4",
+      "Python delivers 30 N through delay and motor without manual slider limits",
+      "Python delivers -30 N through delay and motor without manual slider limits",
+      "manual and Python agree at +0.8 N",
+      "constant force ignores reversed reference",
+      "P control approaches -0.833 m/s",
+      "PID reduces the remaining velocity error",
+      "only the tested force and speed lessons are marked",
+      "next opens parking without executing a draft",
+      "chart controls have separate hit areas 5",
+      "guide and close action fit 5",
+      "park at one metre",
+      "parking awards its own badge and leaves the graph visible",
+      "next opens balance without executing a draft",
+      "chart controls have separate hit areas 6",
+      "guide and close action fit 6",
+      "ten seconds upright and centred",
+      "four earned badges saved without credit for unplayed lessons",
+      "next opens LQR without executing a draft",
+      "chart controls have separate hit areas 7",
+      "guide and close action fit 7",
+      "LQR balances for ten seconds",
+      "LQR badge persisted with manual, speed, position and balance badges",
+      "review stays on the final lesson",
+      "at rest in lesson 3",
+      "free return to a fresh manual experiment"
+    ]
+  },
+  "browser": {
+    "scope": "Playwright CLI, headless Chrome with simulated Unity bridge, real Monaco and local Pyodide",
+    "count": 219,
+    "suites": {
+      "intro": 27,
+      "baseline": 42,
+      "curriculum": 27,
+      "trials": 39,
+      "practice": 51,
+      "forceRange": 33
+    },
+    "introChecks": [
+      "the bundled PID never flashes before initialization",
+      "an old profile with custom Python and no practice state starts at the introduction",
+      "an old profile with custom Python and no practice state starts at the introduction retains the main draft and saved practice page",
+      "the learner can open their own code immediately",
+      "the learner can revisit the introduction",
+      "a legacy free-editor checkpoint is not proof of a visit",
+      "a legacy free-editor checkpoint is not proof of a visit retains the main draft and saved practice page",
+      "explicit first visit overrides free editor",
+      "explicit first visit overrides free editor retains the main draft and saved practice page",
+      "first visit overrides a saved exercise",
+      "first visit overrides a saved exercise retains the main draft and saved practice page",
+      "the optional exercise keeps its original code",
+      "a saved P page cannot skip an unseen introduction",
+      "a saved P page cannot skip an unseen introduction retains the main draft and saved practice page",
+      "invalid flags never suppress the first visit",
+      "invalid flags never suppress the first visit retains the main draft and saved practice page",
+      "after a visit a P checkpoint resumes",
+      "after a visit a P checkpoint resumes retains the main draft and saved practice page",
+      "after a visit a free-editor checkpoint resumes",
+      "after a visit a free-editor checkpoint resumes retains the main draft and saved practice page",
+      "an explicitly chosen introduction may be resumed",
+      "an explicitly chosen introduction may be resumed retains the main draft and saved practice page",
+      "an invalid checkpoint falls back to the editor",
+      "an invalid checkpoint falls back to the editor retains the main draft and saved practice page",
+      "without a checkpoint the default program opens in the editor",
+      "without a checkpoint the default program opens in the editor retains the main draft and saved practice page",
+      "no initialization, resume, or switch ran a controller"
+    ],
+    "passed": true
+  },
+  "figures": {
+    "speed-first-visit.png": "6162018160b305e42d5568cacb98e6d4ed342318a1ac4f4603122ddec025ea74",
+    "speed-returning.png": "0785357adcb9502bfcc8042a601d29a5e3cc4b253d0ccf710678a0c043db445b"
+  }
+}

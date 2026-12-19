@@ -1,4 +1,4 @@
-param([string]$UnityEditorPath)
+param([string]$UnityEditorPath, [switch]$SideBySide)
 
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'Tools\Unity-Paths.ps1')
@@ -13,6 +13,7 @@ $editorArguments = @(
     '-executeMethod', 'ControlLab.UnityPrototype.PrototypeBuilder.Build',
     '-logFile', ('"' + $logPath + '"')
 )
+if ($SideBySide) { $editorArguments += '--side-by-side' }
 Write-Host 'Building the Windows prototype. Close this project in Unity before continuing.'
 $buildProcess = Start-Process -FilePath $editor -ArgumentList $editorArguments `
     -WorkingDirectory $PSScriptRoot -WindowStyle Hidden -PassThru -Wait
@@ -21,6 +22,7 @@ if ($logText -match 'No valid Unity Editor license found') {
     throw "Activate your applicable license in Unity Hub, then run this script again. Log: $logPath"
 }
 $executable = Join-Path $PSScriptRoot 'Builds\Windows\ControlLab Unity.exe'
+if ($SideBySide -and $logText -match 'CONTROLLAB_BUILD_OK ([^\r\n]+)') { $executable = $Matches[1].Trim() }
 if ($buildProcess.ExitCode -ne 0 -or $logText -notmatch 'CONTROLLAB_BUILD_OK' -or -not (Test-Path -LiteralPath $executable)) {
     throw "Unity build did not complete (exit $($buildProcess.ExitCode)). Log: $logPath"
 }

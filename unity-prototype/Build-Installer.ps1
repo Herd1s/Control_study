@@ -7,6 +7,9 @@ param([string]$UnityEditorPath, [string]$Iscc, [switch]$SkipPlayerBuild)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 
+# This downloads/verifies the small signed bootstrapper, but never executes it.
+# Prepare it before building the Player, and preserve provenance with the release.
+$webView2 = & (Join-Path $PSScriptRoot 'Tools\WebViewHost\Fetch-WebView2Runtime.ps1')
 if (-not $SkipPlayerBuild) {
     & (Join-Path $PSScriptRoot 'Build-Windows.ps1') -UnityEditorPath $UnityEditorPath
 }
@@ -28,6 +31,20 @@ if ((Get-FileHash -LiteralPath $assemblyPath -Algorithm SHA256).Hash -ine $build
 foreach ($required in @('ControlLab Unity.exe','UnityPlayer.dll','MonoBleedingEdge','ControlLab Unity_Data')) {
     if (-not (Test-Path -LiteralPath (Join-Path $payload $required))) { throw "Player payload incomplete: $required" }
 }
+$nativeSource = Join-Path $PSScriptRoot 'Assets\Plugins\x86_64\ControlLabWebView.dll'
+$nativePayloads = @(Get-ChildItem -LiteralPath (Join-Path $payload 'ControlLab Unity_Data\Plugins') -Filter 'ControlLabWebView.dll' -File -Recurse -ErrorAction SilentlyContinue)
+if ($nativePayloads.Count -ne 1 -or (Get-FileHash -LiteralPath $nativeSource -Algorithm SHA256).Hash -ne
+    (Get-FileHash -LiteralPath $nativePayloads[0].FullName -Algorithm SHA256).Hash) {
+    throw 'The Player native WebView host is missing or differs from the current plugin. Rebuild before packaging.'
+}
+foreach ($notice in @('WebView2-SDK-LICENSE.txt', 'WebView2-SDK-NOTICE.txt', 'ControlLabWebView-NOTICE.txt')) {
+    $sourceNotice = Join-Path $PSScriptRoot ('Assets\StreamingAssets\ThirdPartyNotices\WebViewHost\' + $notice)
+    $builtNotice = Join-Path $payload ('ControlLab Unity_Data\StreamingAssets\ThirdPartyNotices\WebViewHost\' + $notice)
+    if (-not (Test-Path -LiteralPath $builtNotice) -or
+        (Get-FileHash -LiteralPath $sourceNotice -Algorithm SHA256).Hash -ne (Get-FileHash -LiteralPath $builtNotice -Algorithm SHA256).Hash) {
+        throw "The Player is missing current WebViewHost notices: $notice. Rebuild before packaging."
+    }
+}
 
 if (-not $Iscc) {
     $command = Get-Command ISCC.exe -ErrorAction SilentlyContinue
@@ -47,7 +64,8 @@ if (-not $Iscc -or -not (Test-Path -LiteralPath $Iscc -PathType Leaf)) {
 $releaseDirectory = Join-Path $PSScriptRoot ('Builds\Releases\' + $releaseVersion)
 New-Item -ItemType Directory -Path $releaseDirectory -Force | Out-Null
 $iss = Join-Path $PSScriptRoot 'Packaging\Windows\ControlLabUnity.iss'
-& $Iscc '/Qp' ("/DAppVersion=$releaseVersion") ("/DPayloadDir=$payload") ("/DReleaseDir=$releaseDirectory") $iss
+& $Iscc '/Qp' ("/DAppVersion=$releaseVersion") ("/DPayloadDir=$payload") ("/DReleaseDir=$releaseDirectory") `
+    ("/DWebView2Bootstrapper=$($webView2.InstallerPath)") ("/DWebView2BootstrapperSha256=$($webView2.Sha256)") $iss
 if ($LASTEXITCODE -ne 0) { throw "Inno Setup compilation failed: $LASTEXITCODE" }
 $installerName = "ControlLab-Unity-Setup-$releaseVersion.exe"
 $installer = Get-Item -LiteralPath (Join-Path $releaseDirectory $installerName)
@@ -64,7 +82,9 @@ $manifest = [ordered]@{
 [IO.File]::WriteAllText((Join-Path $releaseDirectory 'unity-update.json'), ($manifest | ConvertTo-Json), [Text.UTF8Encoding]::new($false))
 $archive = Join-Path $releaseDirectory "ControlLab-Unity-Portable-$releaseVersion-windows-x64.zip"
 Compress-Archive -Path (Join-Path $payload '*') -DestinationPath $archive -Force
-$checksums = foreach ($file in @($installer.FullName, $archive, (Join-Path $releaseDirectory 'unity-update.json'))) {
+$bootstrapperRecord = Join-Path $releaseDirectory 'webview2-bootstrapper.json'
+Copy-Item -LiteralPath $webView2.RecordPath -Destination $bootstrapperRecord -Force
+$checksums = foreach ($file in @($installer.FullName, $archive, (Join-Path $releaseDirectory 'unity-update.json'), $bootstrapperRecord)) {
     (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant() + '  ' + [IO.Path]::GetFileName($file)
 }
 [IO.File]::WriteAllLines((Join-Path $releaseDirectory 'SHA256SUMS'), [string[]]$checksums, [Text.UTF8Encoding]::new($false))

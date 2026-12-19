@@ -1,0 +1,135 @@
+{
+  "name": "controllab-pid-lesson",
+  "dependencies": {
+    "monaco-editor": "0.57.0",
+    "pyodide": "314.0.8"
+  },
+  "totalBytes": 16851600,
+  "files": [
+    {
+      "path": "assets/editor.api.js",
+      "bytes": 2703879,
+      "sha256": "ef1c8326a538827e52b30b46a0a42f54cc85d70242505493f410e2fd0ac87c75"
+    },
+    {
+      "path": "assets/editor.css",
+      "bytes": 99095,
+      "sha256": "797aa85d5570a0ebbb047093f58e9adc13945078495425b27133073e5b15a9da"
+    },
+    {
+      "path": "assets/editor.worker.js",
+      "bytes": 303840,
+      "sha256": "9e23389e8479f90ddda488e927c96e2f472ac05570a7d68b26fc3acd3ad8c47a"
+    },
+    {
+      "path": "assets/index.css",
+      "bytes": 25066,
+      "sha256": "0503e0537a908c72cc45b1202e2d78ded9b6601d6277f08695ae86fc3827ad3d"
+    },
+    {
+      "path": "assets/pid-panel.js",
+      "bytes": 47727,
+      "sha256": "b8953bf408b58b56ea9e820438629e038fb2c53c6e5d8b868d95b8cfc4a10d2d"
+    },
+    {
+      "path": "assets/python.js",
+      "bytes": 3446,
+      "sha256": "81585869e672d1480441a00756cd2d2e5278f6e9da999faf2b89ae09dbf19c8f"
+    },
+    {
+      "path": "default_balance.py",
+      "bytes": 462,
+      "sha256": "3cc0b02bc5a611b4000d618c9a0e4aaebab0b835e59e6e7a37595e223779b092"
+    },
+    {
+      "path": "default_lqr.py",
+      "bytes": 1023,
+      "sha256": "137061d9e48c6b8b27c40d7e1153dd91382db2d505ba101618ed88ed4d376edd"
+    },
+    {
+      "path": "default_pid.py",
+      "bytes": 519,
+      "sha256": "26eaa828f68b94ae0f0ce020d3fa6f7a7fd367b0cc1f158f1511b1e9be3afbe8"
+    },
+    {
+      "path": "default_position.py",
+      "bytes": 842,
+      "sha256": "73cf7fcd1dbf4a9f793c73a38788e8a881bcbaefc746a0360b774344bd40c362"
+    },
+    {
+      "path": "index.html",
+      "bytes": 4206,
+      "sha256": "b188a958aed83baa768758a087b541a2881b173536f28dfe47182b0815b4244f"
+    },
+    {
+      "path": "licenses/CPYTHON-LICENSE.txt",
+      "bytes": 13804,
+      "sha256": "b0e25a78cffb43f4d92de8b61ccfa1f1f98ecbc22330b54b5251e7b6ba010231"
+    },
+    {
+      "path": "licenses/DOMPURIFY-LICENSE-MPL.txt",
+      "bytes": 16726,
+      "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85"
+    },
+    {
+      "path": "licenses/DOMPURIFY-LICENSE.txt",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "licenses/MARKED-LICENSE.txt",
+      "bytes": 2942,
+      "sha256": "8e3a3f82f59a60958f56ca08f445647c32a4733dc7ca6c2c46f6eb898471ab9c"
+    },
+    {
+      "path": "licenses/MONACO-LICENSE.txt",
+      "bytes": 1098,
+      "sha256": "33e4ff1a06ef62ba21788ea162564ee8165269a24a9ce6ef301837447eab0ac6"
+    },
+    {
+      "path": "licenses/MONACO-THIRD-PARTY-NOTICES.txt",
+      "bytes": 63064,
+      "sha256": "790537262fc78a764e121e6b92b959bcd3f5c310b47d9d9b9e92e17fe0af5336"
+    },
+    {
+      "path": "licenses/PYODIDE-LICENSE.txt",
+      "bytes": 16725,
+      "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5"
+    },
+    {
+      "path": "licenses/SOURCES.md",
+      "bytes": 1275,
+      "sha256": "b8c9ed9baf1d44d4db3aeea3fccf16ad7306bbf653d636b2a96e0d00d4ec894d"
+    },
+    {
+      "path": "pyodide/pyodide-lock.json",
+      "bytes": 119077,
+      "sha256": "5dc2fc119108bc148c7457dc86e7675b5c87e1cafd420b9c34c1eaef7b36c010"
+    },
+    {
+      "path": "pyodide/pyodide.asm.mjs",
+      "bytes": 1250259,
+      "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+    },
+    {
+      "path": "pyodide/pyodide.asm.wasm",
+      "bytes": 9597892,
+      "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+    },
+    {
+      "path": "pyodide/pyodide.mjs",
+      "bytes": 17758,
+      "sha256": "1bb8cc14f9405aaa7cd4e00c12edd0a8539de9cc026618d6ee5a9663f367dc70"
+    },
+    {
+      "path": "pyodide/python_stdlib.zip",
+      "bytes": 2545550,
+      "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+    },
+    {
+      "path": "python.worker.mjs",
+      "bytes": 3967,
+      "sha256": "a1cfaf9833d6a864b1d267ba2def1d8f16c986c3d25429dc8552fc8ff54b9c0c"
+    }
+  ]
+}

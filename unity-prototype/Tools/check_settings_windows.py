@@ -164,9 +164,9 @@ def main():
         expect(state["flowStage"] == "Lesson" and state["activeConcept"] == 1 and state["explanationVisible"],
                "reenabling continue restores the original lesson and explanation")
         expect(idle(state), "restored lesson is upright and idle")
-        session.click("nudge-button")
+        session.drag_cart()
         state = session.wait(lambda value: value["hasFallen"] and value["time"] > 0,
-                             "Nudge did not produce a settled nonzero episode", timeout=8)
+                             "Drag did not produce a settled nonzero episode", timeout=8)
         physical = {key: state[key] for key in ("x", "v", "theta", "omega", "time", "hasFallen")}
         before = checkpoint()
         open_settings()

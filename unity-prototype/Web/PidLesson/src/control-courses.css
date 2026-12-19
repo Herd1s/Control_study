@@ -1,0 +1,99 @@
+/* One example per screen. Keep the controls in view as numbers change. */
+#practice-reason.course-step:not([hidden]) {
+  gap: clamp(13px, 3.2vh, 30px);
+  max-width: 650px;
+  line-height: 1.53;
+  font-size: clamp(16px, 2.4vh, 18px);
+}
+.lesson-question > p:first-child { font-size: 1.08em; font-weight: 600; }
+.lesson-hint, .lesson-note { color: #53657a; }
+.lesson-compact { display:none; }
+.lesson-sample {
+  display: grid;
+  gap: 10px;
+  padding: 22px;
+  border-radius: 22px;
+  background: #f1f6fd;
+  color: #1c548a;
+}
+#practice-reason .lesson-sample:has(.course-car) {
+  flex: 0 1 auto;
+  min-height: 0;
+  grid-template-rows: minmax(0, auto) auto auto auto;
+}
+.course-car { width: 100%; height: clamp(68px, 12vh, 105px); max-height: 100%; }
+.lesson-knob { display: flex; align-items: center; justify-content: space-between; font-weight: 600; }
+.lesson-knob output { color: #065fbb; }
+#course-input {
+  width: 100%; margin: 0; height: 27px;
+  appearance:none; accent-color: #006cdb; background: transparent; cursor: pointer;
+}
+#course-input::-webkit-slider-runnable-track {
+  height: 6px; border-radius: 6px;
+  background: linear-gradient(to right,#1479db var(--progress),#d4e1f1 var(--progress));
+}
+#course-input::-webkit-slider-thumb {
+  appearance:none; width: 19px; height: 19px; margin-top:-6.5px;
+  border-radius:50%; background:white; border:3px solid #1479db;
+  box-shadow: 0 2px 5px #164d7e22;
+}
+#course-input:focus-visible { outline: 2px solid #8dc0ff; border-radius: 8px; }
+.lesson-values, .lesson-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  text-align: center;
+  gap: 8px;
+}
+.lesson-values div {
+  display: grid; gap: 4px; align-content: center;
+  color: #425775; background: #ffffffdb;
+  border-radius: 14px; padding: 12px 0;
+  font-variant-numeric: tabular-nums;
+}
+.lesson-values div:last-child { background: #dbebff; color: #0056af; }
+.lesson-values b { font-size: 1.11em; white-space: nowrap; }
+.lesson-values span { font-size: .92em; }
+.lesson-options button {
+  padding: 8px 0; font-size: .94em; font-weight: 550; border: none; border-radius: 12px;
+  background: transparent; color: #325683;
+}
+.lesson-options button:hover { background: #dfefff; }
+.lesson-options button[aria-pressed=true] { background:#096cce; color:white; }
+.lesson-end { display: grid; gap: 7px; }
+.lesson-end strong { font-size: 1.13em; color:#163658; text-align:center; }
+@media (max-height:750px), (max-width:560px) {
+  #practice-reason.course-step:not([hidden]) { gap:12px; font-size:16px; line-height:1.43; }
+  .lesson-sample { gap:6px; padding:15px; border-radius:17px; }
+  .lesson-values div { padding:9px 0; gap:1px; }
+  .course-car { height:65px; }
+}
+@media (max-height:644px), (max-height:690px) and (max-width:505px) {
+  #practice-reason.course-step:not([hidden]) { gap:10px; font-size:15px; }
+  .lesson-sample { padding:11px; gap:4px; }
+  .lesson-values div { padding:6px 0; border-radius:10px; }
+  .lesson-values, .lesson-options { gap:5px; }
+  .lesson-end { gap:3px; }
+  .lesson-end strong { font-size:1.04em; }
+  .lesson-question > p:first-child { font-size:1em; }
+  .course-car { height:48px; }
+  #course-input { height:23px; }
+}
+@media (max-height:575px), (max-height:630px) and (max-width:420px) {
+  .lesson-hint, .lesson-long { display:none; }
+  .lesson-compact { display:inline; }
+}
+@media (max-width:370px), (max-height:485px) {
+  #practice-reason.course-step:not([hidden]) { gap:7px; font-size:14px; line-height:1.35; }
+  .lesson-sample { padding:9px; gap:4px; border-radius:14px; }
+  .lesson-values div { padding:5px 0; }
+  .lesson-values span { font-size:12px; }
+  .lesson-values b { font-size:13px; }
+  .lesson-options button { padding:6px 0; }
+  .lesson-values, .lesson-options { gap:4px; }
+  .lesson-end strong { font-size:1em; }
+  .course-car { height:37px; }
+  #course-input { height:20px; }
+}
+@media (max-height:435px) {
+  .course-car { display:none; }
+}

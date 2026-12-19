@@ -1,0 +1,21 @@
+#pid-root { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+#pid-root > * { position: absolute; }
+#pid-root .unity-label { margin: 0; padding: 0; }
+#pid-root #pid-reset, #pid-root #pid-zoom, #pid-root #pid-alternate { margin: 0; padding: 0 5px; min-width: 0; min-height: 42px; }
+#pid-zoom.is-active { background-color: rgb(233,242,252); border-color: rgb(120,175,232); }
+#pid-heading { -unity-font-style: bold; -unity-text-align: middle-center; color: rgb(29,29,31); }
+#pid-description { -unity-text-align: middle-center; color: rgb(110,110,115); }
+#pid-target, #pid-actual { font-size: 21px; -unity-text-align: middle-center; }
+#pid-target { color: rgb(184,113,27); }
+#pid-actual { color: rgb(0,102,204); }
+#pid-detail { font-size: 16px; color: rgb(110,110,115); -unity-text-align: middle-center; }
+#pid-slider { margin: 0; padding: 0; }
+#pid-slider .unity-base-slider__input { margin: 0; min-width: 0; }
+#pid-slider .unity-base-slider__drag-container { height: 34px; margin: 0 14px; }
+#pid-slider .unity-base-slider__tracker { height: 5px; top: 50%; margin-top: -2.5px; border-width: 0; border-radius: 3px; background-color: rgb(219,229,243); }
+#pid-slider .unity-base-slider__dragger { width: 24px; height: 24px; top: 50%; margin-top: -12px; border-radius: 12px; border-width: 2px; border-color: rgb(0,102,204); background-color: white; }
+#pid-chart { background-color: rgba(255,255,255,.95); border-radius: 12px; }
+#pid-legend, #pid-axis { font-size: 16px; color: rgb(110,110,115); -unity-text-align: middle-center; }
+#pid-y-min, #pid-y-mid, #pid-y-max { font-size: 16px; color: rgb(110,110,115); -unity-text-align: middle-right; }
+#pid-editor-slot { background-color: white; border-radius: 16px; border-width: 1px; border-color: rgb(225,230,238); justify-content: center; align-items: center; }
+#pid-unavailable { font-size: 18px; color: rgb(110,110,115); white-space: normal; max-width: 320px; -unity-text-align: middle-center; }

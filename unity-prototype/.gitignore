@@ -10,5 +10,5 @@
 /*.slnx
 
 /output/
-/Tools/PhysicsCheck/bin/
-/Tools/PhysicsCheck/obj/
+/Tools/**/bin/
+/Tools/**/obj/

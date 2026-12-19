@@ -22,7 +22,10 @@ namespace ControlLab.UnityPrototype
         public static void Build()
         {
             Prepare();
-            var output = Path.GetFullPath("Builds/Windows/ControlLab Unity.exe");
+            // Allow a new build while a student is using the previous Player.
+            bool separate = Array.IndexOf(Environment.GetCommandLineArgs(), "--side-by-side") >= 0;
+            string folder = separate ? "Windows-" + AppVersion.Current : "Windows";
+            var output = Path.GetFullPath(Path.Combine("Builds", folder, "ControlLab Unity.exe"));
             Directory.CreateDirectory(Path.GetDirectoryName(output));
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
             {

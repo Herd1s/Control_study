@@ -1,0 +1,95 @@
+#observation-root {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    align-items: center;
+    color: rgb(29, 29, 31);
+}
+
+#observation-diagram {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+}
+
+#observation-header {
+    position: absolute;
+    top: 100px;
+    align-items: center;
+}
+
+#observation-heading {
+    margin: 0;
+    padding: 0;
+    font-size: 34px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+#observation-description {
+    margin: 9px 0 0;
+    padding: 0;
+    font-size: 19px;
+    color: rgb(100, 111, 123);
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+.observation-annotation {
+    position: absolute;
+    height: 36px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 8px;
+    border-width: 0;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.92);
+}
+
+#observation-position { color: rgb(0, 110, 120); }
+#observation-velocity { color: rgb(0, 102, 204); }
+#observation-angle { color: rgb(179, 89, 31); }
+
+.observation-label {
+    margin: 0 8px 0 0;
+    padding: 0;
+    font-size: 17px;
+    white-space: nowrap;
+}
+
+.observation-value {
+    margin: 0;
+    padding: 0;
+    font-size: 23px;
+    -unity-font-style: bold;
+    white-space: nowrap;
+}
+
+.observation-unit {
+    margin: 3px 0 0 5px;
+    padding: 0;
+    font-size: 17px;
+    white-space: nowrap;
+}
+
+#observation-origin-label {
+    position: absolute;
+    width: 44px;
+    height: 22px;
+    margin: 0;
+    padding: 0;
+    font-size: 16px;
+    color: rgb(82, 123, 128);
+}
+
+#observation-root.observation-compact #observation-header { top: 88px; }
+#observation-root.observation-compact #observation-heading { font-size: 28px; }
+#observation-root.observation-compact #observation-description { margin-top: 7px; font-size: 17px; }
+#observation-root.observation-compact .observation-value { font-size: 22px; }
+#observation-root.observation-compact .observation-label { margin-right: 6px; }

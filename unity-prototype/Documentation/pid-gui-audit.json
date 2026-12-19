@@ -1,0 +1,389 @@
+{
+  "date": "2026-11-23",
+  "version": "0.5.0",
+  "passed": true,
+  "checks": 41,
+  "cases": [
+    {
+      "name": "p-4",
+      "kp": 4,
+      "ki": 0,
+      "kd": 0,
+      "observed": {
+        "count": 160,
+        "firstTime": 0.0,
+        "lastTime": 8.0,
+        "minimumActual": 0.0,
+        "maximumActual": 0.8333333333333328,
+        "observedPeakToPeak": 0.8333333333333328,
+        "finalActual": 0.8333333333333328,
+        "targetCrossingsObserved": 0,
+        "velocityDirectionChangesObserved": 0,
+        "skippedPhysicalSteps": 241,
+        "maximumSampleGapSteps": 3
+      },
+      "observedLateFourSeconds": {
+        "count": 80,
+        "firstTime": 4.0200000000000005,
+        "lastTime": 8.0,
+        "minimumActual": 0.8333333318043289,
+        "maximumActual": 0.8333333333333328,
+        "observedPeakToPeak": 1.5290039234727715e-09,
+        "finalActual": 0.8333333333333328,
+        "targetCrossingsObserved": 0,
+        "velocityDirectionChangesObserved": 0,
+        "skippedPhysicalSteps": 120,
+        "maximumSampleGapSteps": 3
+      },
+      "denseReferenceComparison": {
+        "matchedStepCount": 159,
+        "maximumObservedStateDifference": 2.220446049250313e-16,
+        "note": "Compare identical step indices, not sample order. High-gain nonlinear runs are phase sensitive to round-trip float precision."
+      },
+      "wallSeconds": 8.126661400000557,
+      "simulatedToWallRatio": 0.9844140916218622
+    },
+    {
+      "name": "p-30",
+      "kp": 30,
+      "ki": 0,
+      "kd": 0,
+      "observed": {
+        "count": 160,
+        "firstTime": 0.0,
+        "lastTime": 8.0,
+        "minimumActual": 0.0,
+        "maximumActual": 0.974025974025974,
+        "observedPeakToPeak": 0.974025974025974,
+        "finalActual": 0.974025974025974,
+        "targetCrossingsObserved": 0,
+        "velocityDirectionChangesObserved": 0,
+        "skippedPhysicalSteps": 241,
+        "maximumSampleGapSteps": 3
+      },
+      "observedLateFourSeconds": {
+        "count": 80,
+        "firstTime": 4.0200000000000005,
+        "lastTime": 8.0,
+        "minimumActual": 0.974025974025974,
+        "maximumActual": 0.974025974025974,
+        "observedPeakToPeak": 0.0,
+        "finalActual": 0.974025974025974,
+        "targetCrossingsObserved": 0,
+        "velocityDirectionChangesObserved": 0,
+        "skippedPhysicalSteps": 120,
+        "maximumSampleGapSteps": 3
+      },
+      "denseReferenceComparison": {
+        "matchedStepCount": 159,
+        "maximumObservedStateDifference": 1.1102230246251565e-16,
+        "note": "Compare identical step indices, not sample order. High-gain nonlinear runs are phase sensitive to round-trip float precision."
+      },
+      "wallSeconds": 8.126726499999677,
+      "simulatedToWallRatio": 0.984406205869032
+    },
+    {
+      "name": "p-120",
+      "kp": 120,
+      "ki": 0,
+      "kd": 0,
+      "observed": {
+        "count": 160,
+        "firstTime": 0.0,
+        "lastTime": 8.0,
+        "minimumActual": 0.0,
+        "maximumActual": 1.05392177929388,
+        "observedPeakToPeak": 1.05392177929388,
+        "finalActual": 0.9548390900010224,
+        "targetCrossingsObserved": 78,
+        "velocityDirectionChangesObserved": 82,
+        "skippedPhysicalSteps": 241,
+        "maximumSampleGapSteps": 4
+      },
+      "observedLateFourSeconds": {
+        "count": 80,
+        "firstTime": 4.0200000000000005,
+        "lastTime": 8.0,
+        "minimumActual": 0.9143055550278021,
+        "maximumActual": 1.05392177929388,
+        "observedPeakToPeak": 0.1396162242660779,
+        "finalActual": 0.9548390900010224,
+        "targetCrossingsObserved": 39,
+        "velocityDirectionChangesObserved": 41,
+        "skippedPhysicalSteps": 120,
+        "maximumSampleGapSteps": 4
+      },
+      "denseReferenceComparison": {
+        "matchedStepCount": 159,
+        "maximumObservedStateDifference": 0.0,
+        "note": "Compare identical step indices, not sample order. High-gain nonlinear runs are phase sensitive to round-trip float precision."
+      },
+      "wallSeconds": 8.12662680000085,
+      "simulatedToWallRatio": 0.9844182828721953
+    },
+    {
+      "name": "p-200",
+      "kp": 200,
+      "ki": 0,
+      "kd": 0,
+      "observed": {
+        "count": 161,
+        "firstTime": 0.0,
+        "lastTime": 8.02,
+        "minimumActual": 0.0,
+        "maximumActual": 1.0731991597739512,
+        "observedPeakToPeak": 1.0731991597739512,
+        "finalActual": 1.06611627582895,
+        "targetCrossingsObserved": 81,
+        "velocityDirectionChangesObserved": 80,
+        "skippedPhysicalSteps": 241,
+        "maximumSampleGapSteps": 3
+      },
+      "observedLateFourSeconds": {
+        "count": 80,
+        "firstTime": 4.04,
+        "lastTime": 8.02,
+        "minimumActual": 0.8949147813774498,
+        "maximumActual": 1.0731991597739512,
+        "observedPeakToPeak": 0.17828437839650135,
+        "finalActual": 1.06611627582895,
+        "targetCrossingsObserved": 41,
+        "velocityDirectionChangesObserved": 40,
+        "skippedPhysicalSteps": 120,
+        "maximumSampleGapSteps": 3
+      },
+      "denseReferenceComparison": {
+        "matchedStepCount": 160,
+        "maximumObservedStateDifference": 2.220446049250313e-16,
+        "note": "Compare identical step indices, not sample order. High-gain nonlinear runs are phase sensitive to round-trip float precision."
+      },
+      "wallSeconds": 8.160173399999621,
+      "simulatedToWallRatio": 0.9828222522820865
+    },
+    {
+      "name": "p-1000",
+      "kp": 1000,
+      "ki": 0,
+      "kd": 0,
+      "observed": {
+        "count": 160,
+        "firstTime": 0.0,
+        "lastTime": 8.0,
+        "minimumActual": 0.0,
+        "maximumActual": 1.0961124030235512,
+        "observedPeakToPeak": 1.0961124030235512,
+        "finalActual": 1.0260069734748267,
+        "targetCrossingsObserved": 59,
+        "velocityDirectionChangesObserved": 115,
+        "skippedPhysicalSteps": 241,
+        "maximumSampleGapSteps": 3
+      },
+      "observedLateFourSeconds": {
+        "count": 80,
+        "firstTime": 4.0200000000000005,
+        "lastTime": 8.0,
+        "minimumActual": 0.8742882429816774,
+        "maximumActual": 1.0950144040806986,
+        "observedPeakToPeak": 0.2207261610990212,
+        "finalActual": 1.0260069734748267,
+        "targetCrossingsObserved": 31,
+        "velocityDirectionChangesObserved": 57,
+        "skippedPhysicalSteps": 120,
+        "maximumSampleGapSteps": 3
+      },
+      "denseReferenceComparison": {
+        "matchedStepCount": 159,
+        "maximumObservedStateDifference": 0.0,
+        "note": "Compare identical step indices, not sample order. High-gain nonlinear runs are phase sensitive to round-trip float precision."
+      },
+      "wallSeconds": 8.138626699999804,
+      "simulatedToWallRatio": 0.9829668192055292
+    },
+    {
+      "name": "default-pid",
+      "kp": 4,
+      "ki": 2,
+      "kd": 0.1,
+      "observed": {
+        "count": 161,
+        "firstTime": 0.0,
+        "lastTime": 8.02,
+        "minimumActual": 0.0,
+        "maximumActual": 0.9981804904673177,
+        "observedPeakToPeak": 0.9981804904673177,
+        "finalActual": 0.9981804904673177,
+        "targetCrossingsObserved": 0,
+        "velocityDirectionChangesObserved": 0,
+        "skippedPhysicalSteps": 241,
+        "maximumSampleGapSteps": 3
+      },
+      "observedLateFourSeconds": {
+        "count": 80,
+        "firstTime": 4.04,
+        "lastTime": 8.02,
+        "minimumActual": 0.9884517500472698,
+        "maximumActual": 0.9981804904673177,
+        "observedPeakToPeak": 0.009728740420047899,
+        "finalActual": 0.9981804904673177,
+        "targetCrossingsObserved": 0,
+        "velocityDirectionChangesObserved": 0,
+        "skippedPhysicalSteps": 120,
+        "maximumSampleGapSteps": 3
+      },
+      "denseReferenceComparison": {
+        "matchedStepCount": 160,
+        "maximumObservedStateDifference": 2.220446049250313e-16,
+        "note": "Compare identical step indices, not sample order. High-gain nonlinear runs are phase sensitive to round-trip float precision."
+      },
+      "wallSeconds": 8.146253699999761,
+      "simulatedToWallRatio": 0.9845016243479178
+    },
+    {
+      "name": "pi-4-30",
+      "kp": 4,
+      "ki": 30,
+      "kd": 0,
+      "observed": {
+        "count": 160,
+        "firstTime": 0.0,
+        "lastTime": 8.02,
+        "minimumActual": 0.0,
+        "maximumActual": 1.3046626480983397,
+        "observedPeakToPeak": 1.3046626480983397,
+        "finalActual": 1.0000000019666604,
+        "targetCrossingsObserved": 11,
+        "velocityDirectionChangesObserved": 10,
+        "skippedPhysicalSteps": 242,
+        "maximumSampleGapSteps": 3
+      },
+      "observedLateFourSeconds": {
+        "count": 80,
+        "firstTime": 4.04,
+        "lastTime": 8.02,
+        "minimumActual": 0.9999948962108557,
+        "maximumActual": 1.0000245454636574,
+        "observedPeakToPeak": 2.9649252801688952e-05,
+        "finalActual": 1.0000000019666604,
+        "targetCrossingsObserved": 4,
+        "velocityDirectionChangesObserved": 4,
+        "skippedPhysicalSteps": 120,
+        "maximumSampleGapSteps": 3
+      },
+      "denseReferenceComparison": {
+        "matchedStepCount": 159,
+        "maximumObservedStateDifference": 2.220446049250313e-15,
+        "note": "Compare identical step indices, not sample order. High-gain nonlinear runs are phase sensitive to round-trip float precision."
+      },
+      "wallSeconds": 8.132487900000342,
+      "simulatedToWallRatio": 0.9861680827093099
+    },
+    {
+      "name": "pid-4-2-1",
+      "kp": 4,
+      "ki": 2,
+      "kd": 1,
+      "observed": {
+        "count": 161,
+        "firstTime": 0.0,
+        "lastTime": 8.02,
+        "minimumActual": 0.0,
+        "maximumActual": 0.9990586872532825,
+        "observedPeakToPeak": 0.9990586872532825,
+        "finalActual": 0.9990586872532825,
+        "targetCrossingsObserved": 0,
+        "velocityDirectionChangesObserved": 80,
+        "skippedPhysicalSteps": 241,
+        "maximumSampleGapSteps": 3
+      },
+      "observedLateFourSeconds": {
+        "count": 80,
+        "firstTime": 4.04,
+        "lastTime": 8.02,
+        "minimumActual": 0.8926833579478428,
+        "maximumActual": 0.9990586872532825,
+        "observedPeakToPeak": 0.10637532930543969,
+        "finalActual": 0.9990586872532825,
+        "targetCrossingsObserved": 0,
+        "velocityDirectionChangesObserved": 40,
+        "skippedPhysicalSteps": 120,
+        "maximumSampleGapSteps": 3
+      },
+      "denseReferenceComparison": {
+        "matchedStepCount": 160,
+        "maximumObservedStateDifference": 4.440892098500626e-16,
+        "note": "Compare identical step indices, not sample order. High-gain nonlinear runs are phase sensitive to round-trip float precision."
+      },
+      "wallSeconds": 8.158171799999764,
+      "simulatedToWallRatio": 0.9830633868240225
+    },
+    {
+      "name": "default-pid-reversal",
+      "kp": 4,
+      "ki": 2,
+      "kd": 0.1,
+      "observed": {
+        "count": 320,
+        "firstTime": 0.0,
+        "lastTime": 16.54,
+        "minimumActual": -0.9961700794700972,
+        "maximumActual": 0.9981804904673177,
+        "observedPeakToPeak": 1.9943505699374149,
+        "finalActual": -0.9961700794700972,
+        "targetCrossingsObserved": 1,
+        "velocityDirectionChangesObserved": 1,
+        "skippedPhysicalSteps": 508,
+        "maximumSampleGapSteps": 25
+      },
+      "observedLateFourSeconds": {
+        "count": 80,
+        "firstTime": 12.56,
+        "lastTime": 16.54,
+        "minimumActual": -0.9961700794700972,
+        "maximumActual": -0.9756919985037392,
+        "observedPeakToPeak": 0.020478080966357948,
+        "finalActual": -0.9961700794700972,
+        "targetCrossingsObserved": 0,
+        "velocityDirectionChangesObserved": 0,
+        "skippedPhysicalSteps": 120,
+        "maximumSampleGapSteps": 3
+      },
+      "wallSeconds": 16.652758299999732,
+      "simulatedToWallRatio": 0.9932288514630195,
+      "beforeTargetChange": {
+        "x": 7.633945371232941,
+        "v": 0.9981804904673177,
+        "time": 8.02,
+        "stepIndex": 401,
+        "force": 0.7993863746128191,
+        "pidTarget": 1.0,
+        "pidActual": 0.9981804904673177,
+        "pidAppliedForce": 0.7993863746128191
+      },
+      "afterTargetChange": {
+        "x": 7.821570367825908,
+        "v": -0.4639809663345549,
+        "time": 8.52,
+        "stepIndex": 426,
+        "force": -2.0179913961869924,
+        "pidTarget": -1.0,
+        "pidActual": -0.4639809663345549,
+        "pidAppliedForce": -2.0179913961869924
+      }
+    }
+  ],
+  "sourceReport": "../Logs/Verification/pid-gain-1366x768-20261123T060530090680Z/result.json",
+  "sourceReportSha256": "e011cf1c80dbf74d10831f6916d9b1ed26327589cf60b4193f988fa4d32d7f86",
+  "input": "Real OS mouse and clipboard paste into Monaco; isolated profile; current Windows Player; no runtime code edits",
+  "sampling": "RuntimeProbe approximately 50 ms; observed extrema do not replace complete 20 ms model trace",
+  "sessionExitedNormally": true,
+  "runtimeErrors": [],
+  "clipboardCleanup": "original formats restored",
+  "maximumSameStepObservedDifference": 2.220446049250313e-15,
+  "modelAndDefaultPythonChanged": false,
+  "playerRebuilt": false,
+  "published": false,
+  "screenshots": [
+    "pid-high-gain-player.png",
+    "pid-high-integral-player.png"
+  ]
+}

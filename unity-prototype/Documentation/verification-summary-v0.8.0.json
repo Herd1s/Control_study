@@ -1,0 +1,302 @@
+{
+  "version": "0.8.0",
+  "verifiedUtc": "2026-12-12T06:01:05.261986+00:00",
+  "buildInfo": {
+    "productId": "controllab-unity",
+    "version": "0.8.0",
+    "platform": "windows-x64",
+    "managedAssemblySha256": "d0a27875d8d7cd1b84a73e1f1de13eeac2836f2bfacf41fbbaab5efc45dbd5ef"
+  },
+  "scope": "Local educational simulator for Windows x64. No hardware calibration. See VALIDATION.md for coverage.",
+  "unityBuild": {
+    "success": true,
+    "editor": "6000.5.7f1",
+    "sources": {
+      "ControlLab.Runtime.SourceCheck": 30,
+      "ControlLab.Editor.SourceCheck": 3
+    }
+  },
+  "forceDynamics": {
+    "passed": true,
+    "utc": "2026-12-12T05:02:23.8502143Z",
+    "scope": "Chapter 3 manual force input, independent RK4 and chapter 4 parity. No Unity GUI.",
+    "runtime": ".NET 9.0.14",
+    "modelSha256": "35ea188c51050cac2f15d177d1d7df4cd9c227b1a4bc5f81086d366fccf5016a",
+    "fixedStepSeconds": 0.02,
+    "rk4SubstepSeconds": 0.0005,
+    "integrationSteps": 600,
+    "maxRk4Error": 5.934891467163084e-12,
+    "checks": [
+      {
+        "name": "idle input and ticks leave the experiment at rest",
+        "passed": true
+      },
+      {
+        "name": "rejects NaN without changing a moving cart",
+        "passed": true
+      },
+      {
+        "name": "rejects ∞ without changing a moving cart",
+        "passed": true
+      },
+      {
+        "name": "rejects -∞ without changing a moving cart",
+        "passed": true
+      },
+      {
+        "name": "right request clips at 6 N without changing motion before sampling",
+        "passed": true
+      },
+      {
+        "name": "right one-step pulse survives delay and coasts a finite distance",
+        "passed": true
+      },
+      {
+        "name": "right held force reaches drag balance on the continuous track",
+        "passed": true
+      },
+      {
+        "name": "right releasing the drive preserves inertia and motor decay",
+        "passed": true
+      },
+      {
+        "name": "right opposite thrust first brakes then reverses the moving cart",
+        "passed": true
+      },
+      {
+        "name": "left request clips at 6 N without changing motion before sampling",
+        "passed": true
+      },
+      {
+        "name": "left one-step pulse survives delay and coasts a finite distance",
+        "passed": true
+      },
+      {
+        "name": "left held force reaches drag balance on the continuous track",
+        "passed": true
+      },
+      {
+        "name": "left releasing the drive preserves inertia and motor decay",
+        "passed": true
+      },
+      {
+        "name": "left opposite thrust first brakes then reverses the moving cart",
+        "passed": true
+      },
+      {
+        "name": "reset clears moving state, queued commands and accumulated distance",
+        "passed": true
+      },
+      {
+        "name": "every sample agrees with chapter 4 and a separate 0.5 ms RK4 simulation",
+        "passed": true
+      }
+    ],
+    "error": null
+  },
+  "controllerAndStorageChecks": {
+    "pid-check/result.json": {
+      "passed": true,
+      "checks": 28,
+      "samples": null,
+      "sha256": "4967ec52e9fb243bbbdc9c0719884168b651bd12907a45268598e50c3ba6b2a5"
+    },
+    "progress-check/result.json": {
+      "passed": true,
+      "checks": 197,
+      "samples": null,
+      "sha256": "150be9e1a915fc38a32f1fcb9a7b8908fae976f5a16127314914fa577fd169ae"
+    },
+    "position-check/result.json": {
+      "passed": true,
+      "checks": 26,
+      "samples": 6500,
+      "sha256": "0ac312defa8d74a8d8739ba8ce0e634be16a92b0b62ccbe4b4e92af1707ca90c"
+    },
+    "balance-check/result.json": {
+      "passed": true,
+      "checks": 16,
+      "samples": null,
+      "sha256": "f4a7526427129c08a3ded33f997a670169a5e62b0b6816415ed82903f052cd8f"
+    },
+    "balance-check/python-crosscheck.json": {
+      "passed": true,
+      "checks": 1,
+      "samples": 3000,
+      "sha256": "78288c2b2af3782df1dccb0fb17d41f4354c182faaaad9c1b45fcfead1aba91b"
+    },
+    "balance-ui-angles/result.json": {
+      "passed": true,
+      "checks": 0,
+      "samples": 1500,
+      "sha256": "1e78c8261c2279c11abcc56a39e7a7a92d4558ea7d7b01ccdac6d0507c4fb44d"
+    },
+    "storage-check/result.json": {
+      "passed": true,
+      "checks": 156,
+      "samples": null,
+      "sha256": "df8b98e4ad22ac095c4af821ce09be6aa2c440991a6a1b8ef6930285d6f0f376"
+    }
+  },
+  "recordedPlayerDemo": {
+    "passed": true,
+    "playerExit": 0,
+    "runtimeErrors": [],
+    "checks": {
+      "startsStill": true,
+      "acceleratesRight": true,
+      "brakingBeforeReversal": true,
+      "reversesLeft": true,
+      "coastsAfterRelease": true,
+      "finishesWithoutTeleport": true
+    },
+    "fps": 30,
+    "frames": 330,
+    "size": [
+      1152,
+      720
+    ],
+    "video": "force-in-motion.mp4",
+    "videoSha256": "8eef7f5d76bce3be85523dd4b163aa01f3b72c6e011806c6572f505735e3b0be"
+  },
+  "isolatedCourseRehearsal": {
+    "runs": [
+      {
+        "render": [
+          800,
+          600
+        ],
+        "updatedUtc": "2026-12-12T05:59:17.456814+00:00",
+        "qaAssemblySha256": "61566687ff8b3df189ba377b129414ca8af312960bc4e19d1070bdab4d08e2e6",
+        "runtimeCount": 30,
+        "playerExitCode": 0,
+        "runtimeErrorLines": [],
+        "sourcesUnchanged": true,
+        "passed": true,
+        "checks": 31,
+        "screenshots": 10
+      },
+      {
+        "render": [
+          1366,
+          768
+        ],
+        "updatedUtc": "2026-12-12T05:59:17.529774+00:00",
+        "qaAssemblySha256": "61566687ff8b3df189ba377b129414ca8af312960bc4e19d1070bdab4d08e2e6",
+        "runtimeCount": 30,
+        "playerExitCode": 0,
+        "runtimeErrorLines": [],
+        "sourcesUnchanged": true,
+        "passed": true,
+        "checks": 31,
+        "screenshots": 10
+      }
+    ],
+    "checks": [
+      "manual lesson starts still",
+      "all six cards fit",
+      "slider receives the pointer at its thumb",
+      "drag from 1.6 to 2.5 N retained 2.5 N",
+      "slider receives the pointer at its thumb",
+      "drag from 2.5 to -3 N retained -3 N",
+      "slider receives the pointer at its thumb",
+      "drag from -3 to 0 N retained 0 N",
+      "slider receives the pointer at its thumb",
+      "drag from 0 to 2.5 N retained 2.5 N",
+      "slider takes over the demo",
+      "eight keyboard increments set 0.8 N",
+      "guide pauses motion without clearing the request",
+      "steady speed, rolling wheels and continuous track",
+      "measured force and velocity labels",
+      "braking before reversal",
+      "coasting under drag",
+      "at rest in lesson 1",
+      "upright at reset",
+      "at rest in lesson 2",
+      "ready for Python 4",
+      "manual and Python agree at +0.8 N",
+      "constant force ignores reversed reference",
+      "P control approaches -0.833 m/s",
+      "PID reduces the remaining velocity error",
+      "ready for Python 5",
+      "park at one metre",
+      "ready for Python 6",
+      "ten seconds upright and centred",
+      "at rest in lesson 3",
+      "free return to a fresh manual experiment"
+    ],
+    "scope": "QA build compiled with the same runtime sources plus Tools/ForceRehearsal.cs. UI Toolkit pointer, keyboard and button events. Guide examples submitted to the embedded Python runtime. No physical input or Monaco typing.",
+    "sources": {
+      "Tools/ForceRehearsal.cs": "7ed8be22d1d5136936bc89e334f30c06e06ad6ec8042e3b03f9320ab41686525",
+      "Tools/run_force_rehearsal.py": "28599ae29b348eb4e18e370bcbceaf312757692ccebb9a9d5807f3f664f8c7c7",
+      "Documentation/COURSE_GUIDE.md": "a3d5184026f505372d424ea8e33d1133da488757f8493a1af0f983cab5a9ccc5"
+    }
+  },
+  "shippingPlayerDesktopInput": {
+    "completed": false,
+    "client": [
+      800,
+      600
+    ],
+    "observed": [
+      "Built Player assembly matches its release marker",
+      "Fresh learner reaches studio at requested native resolution",
+      "at rest shows synchronised force, velocity and bounded moving scene",
+      "Clear force and reset are separate operations",
+      "Manual input is available without running the demonstration",
+      "Demo starts by driving right through the real motor",
+      "demonstration thrust shows synchronised force, velocity and bounded moving scene",
+      "Demo reverses thrust before speed",
+      "Demo releases thrust while still rolling left",
+      "Demo finishes without looping or retaining a force command",
+      "Learner can end the demo with the same button"
+    ],
+    "limit": "Stopped on a simulated drag that ended at -6 N instead of +2.5 N. Other applications took focus during retries. Full desktop input, Monaco editing and DPI retest outstanding."
+  },
+  "package": {
+    "passed": true,
+    "version": "0.8.0",
+    "verifierSha256": "13a16df9bc1bfffcdd0d8cb0cb6f0c95c37f435956150e6b2936cf98c5092bfd",
+    "installerExecuted": false,
+    "onlineUpgradeExecuted": false,
+    "published": false,
+    "scope": "Static installer metadata and hashes, full Player to ZIP comparison and offline assets.",
+    "buildInfoMatchesByteForByte": true,
+    "managedAssemblySha256": "d0a27875d8d7cd1b84a73e1f1de13eeac2836f2bfacf41fbbaab5efc45dbd5ef",
+    "nativePluginSha256": "4110441640207f7b61b3a4551a0ed111ab101f07c1b7a3344d35d9ec81d55984",
+    "installer": "Builds/Releases/0.8.0/ControlLab-Unity-Setup-0.8.0.exe",
+    "installerBytes": 33434593,
+    "installerSha256": "0d4ee7816a48dd466d42f87b90bfa6a1ce5a13c23aa9dd708d43d3c8e6fbaf88",
+    "manifestMatchesInstaller": true,
+    "checksums": {
+      "ControlLab-Unity-Setup-0.8.0.exe": "0d4ee7816a48dd466d42f87b90bfa6a1ce5a13c23aa9dd708d43d3c8e6fbaf88",
+      "ControlLab-Unity-Portable-0.8.0-windows-x64.zip": "db4795a65350a8b650592396b81c72ad07ac0830c70588af4c69164f1a83cb6b",
+      "unity-update.json": "a36599df58c36bac5971038e6996591b41dea80ebf8f62492dd3b6813fc334ed",
+      "webview2-bootstrapper.json": "d10d240a9e548ad4d9eeb68b48be37ef07eae2a4c7d6a75ea7847bb8266ae56b"
+    },
+    "portableZip": "Builds/Releases/0.8.0/ControlLab-Unity-Portable-0.8.0-windows-x64.zip",
+    "portableBytes": 43373188,
+    "portableSha256": "db4795a65350a8b650592396b81c72ad07ac0830c70588af4c69164f1a83cb6b",
+    "portableEntryCount": 204,
+    "portableCrcPassed": true,
+    "payloadMatchesByteForByte": true,
+    "offlineAssets": {
+      "files": 24,
+      "bytes": 16789730,
+      "manifestSha256": "eb280e172f9e034a70c23768109dfc55bcf8ee802fbdc798e575e4487d012754",
+      "sourcePlayerZipMatch": true,
+      "dependencies": {
+        "monaco-editor": "0.57.0",
+        "pyodide": "314.0.8"
+      },
+      "unityMetadataFilesCheckedSeparately": 23
+    },
+    "utc": "2026-12-12T05:45:12.011790+00:00"
+  },
+  "mediaSha256": {
+    "course-menu-v08.png": "bc9e9a4a1c32181a36c981ad5b00d05d365bacd77f86f6176a6a68800e04b8b6",
+    "force-braking.png": "a929be96035f638ed4926db77ad7b597869ebe52523473aae96e4ad7399bc03f",
+    "force-coasting.png": "da3d3c32ffefcd2930c25ce87eb14477ea9968fb3a60d7c489eb9a8b733d2e18",
+    "force-in-motion.mp4": "8eef7f5d76bce3be85523dd4b163aa01f3b72c6e011806c6572f505735e3b0be"
+  }
+}

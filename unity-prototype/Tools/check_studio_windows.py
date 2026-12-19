@@ -26,6 +26,8 @@ user32.GetDlgCtrlID.argtypes = [wintypes.HWND]
 user32.GetParent.argtypes = [wintypes.HWND]
 user32.GetParent.restype = wintypes.HWND
 user32.IsWindow.argtypes = [wintypes.HWND]
+user32.GetDpiForWindow.argtypes = [wintypes.HWND]
+user32.GetDpiForWindow.restype = wintypes.UINT
 user32.EnumChildWindows.argtypes = [wintypes.HWND, CALLBACK, wintypes.LPARAM]
 
 
@@ -162,14 +164,18 @@ class StudioSession:
         raise RuntimeError("Test Player or its dialog could not obtain focus")
 
     def start(self):
-        deadline = time.monotonic() + 20
+        # On a busy desktop, a cold Unity launch can spend more than twenty
+        # seconds initializing the renderer before the first visible HWND.
+        deadline = time.monotonic() + 90
         while self.hwnd is None and time.monotonic() < deadline:
+            if self.process.poll() is not None:
+                raise RuntimeError("Player exited before its window appeared")
             windows = process_windows(self.process.pid)
             self.hwnd = windows[0] if windows else None
             time.sleep(0.1)
         if self.hwnd is None:
             raise RuntimeError("Player window not found")
-        self.current(timeout=20)
+        self.current(timeout=90)
         self.focus()
         rect, area = wintypes.RECT(), wintypes.RECT()
         user32.GetWindowRect(self.hwnd, ctypes.byref(rect))
@@ -177,13 +183,89 @@ class StudioSession:
         x = area.left + max(0, (area.right - area.left - rect.right + rect.left) // 2)
         y = area.top + max(0, (area.bottom - area.top - rect.bottom + rect.top) // 2)
         user32.SetWindowPos(self.hwnd, None, x, y, 0, 0, 0x0001 | 0x0004)
-        self.move(15, 15)
         time.sleep(0.25)
+        self.ensure_client_size()
+        self.move(15, 15)
         return self.current()
 
+    def ensure_client_size(self):
+        """Request actual desktop client pixels after a cross-DPI monitor move.
+
+        Unity may interpret startup -screen-width/height using the launch
+        monitor's DPI, then resize again when the window is moved to the primary
+        monitor. The tests and telemetry use physical pixels, so explicitly size
+        the real HWND and wait for the renderer to agree. Never resize a captured
+        image or pretend a larger window is a small-window acceptance check.
+        """
+        started = time.monotonic()
+        deadline = started + 12
+        next_adjust = 0
+        stable_since = None
+        stable_geometry = None
+        timeline = []
+
+        def record_geometry(value):
+            if not timeline or timeline[-1]["geometry"] != value:
+                timeline.append({"elapsedSeconds": round(time.monotonic() - started, 3), "geometry": value})
+
+        def save_geometry(passed):
+            (self.output / (self.label + "-startup-geometry.json")).write_text(json.dumps({
+                "passed": passed, "requested": [self.width, self.height],
+                "timeline": timeline, "settlingSeconds": round(time.monotonic() - started, 3),
+                "scope": "Startup-only physical window sizing; no resizing during test interactions",
+            }, indent=2), encoding="utf-8")
+
+        while time.monotonic() < deadline:
+            client, outer, area = wintypes.RECT(), wintypes.RECT(), wintypes.RECT()
+            user32.GetClientRect(self.hwnd, ctypes.byref(client))
+            user32.GetWindowRect(self.hwnd, ctypes.byref(outer))
+            user32.SystemParametersInfoW(48, 0, ctypes.byref(area), 0)
+            state = self.current()
+            exact = (client.right, client.bottom) == (self.width, self.height)
+            rendered = (state["width"], state["height"]) == (self.width, self.height)
+            geometry = {"client": [client.right, client.bottom],
+                        "render": [state["width"], state["height"]],
+                        "outer": [outer.left, outer.top, outer.right, outer.bottom],
+                        "dpi": user32.GetDpiForWindow(self.hwnd)}
+            record_geometry(geometry)
+            if exact and rendered:
+                if stable_since is None or stable_geometry != geometry:
+                    stable_since = time.monotonic()
+                    stable_geometry = geometry
+                # Unity and the native window can acknowledge a cross-monitor
+                # DPI move in separate frames. A single matching snapshot must
+                # not start mouse input while the window is still settling.
+                if time.monotonic() - stable_since >= 1.5 and time.monotonic() - started >= 2:
+                    self.require_focus()
+                    save_geometry(True)
+                    return
+            else:
+                stable_since = None
+                stable_geometry = None
+            if not exact and time.monotonic() >= next_adjust:
+                width = outer.right - outer.left + self.width - client.right
+                height = outer.bottom - outer.top + self.height - client.bottom
+                x = area.left + max(0, (area.right - area.left - width) // 2)
+                y = area.top + max(0, (area.bottom - area.top - height) // 2)
+                if not user32.SetWindowPos(self.hwnd, None, x, y, width, height, 0x0004):
+                    raise ctypes.WinError(ctypes.get_last_error())
+                next_adjust = time.monotonic() + .5
+            time.sleep(.04)
+        save_geometry(False)
+        raise AssertionError("Actual client/render size did not settle at the requested physical pixels: "
+                             + str({"requested": [self.width, self.height],
+                                    "client": [client.right, client.bottom],
+                                    "render": [state["width"], state["height"]]}))
+
     def require_focus(self, target=None):
-        if user32.GetForegroundWindow() != (target or self.hwnd):
-            raise RuntimeError("Test Player lost focus; stopping OS input")
+        foreground = user32.GetForegroundWindow()
+        if foreground != (target or self.hwnd):
+            owner = wintypes.DWORD()
+            user32.GetWindowThreadProcessId(foreground, ctypes.byref(owner))
+            raise RuntimeError("Test Player lost focus; stopping OS input "
+                               + str({"foregroundProcess": owner.value,
+                                      "foregroundClass": class_name(foreground),
+                                      "expectedProcess": self.process.pid}))
 
     def move(self, x, y):
         self.require_focus()
@@ -235,6 +317,17 @@ class StudioSession:
         raise AssertionError("Studio control missing from telemetry: " + name)
 
     def click(self, name, pause=0.13):
+        # New releases put chapter cards in a menu. Keep old tests using real
+        # pointer input: open that menu before looking up a hidden chapter card.
+        if name in {"chapter-" + word for word in ("one", "two", "three", "four", "five", "six")}:
+            state = self.current()
+            entries = state.get("chapterElements", [])
+            card = next((item for item in entries if item.get("name") == name), None)
+            picker = next((item for item in entries if item.get("name") == "chapter-picker"), None)
+            if card and not card.get("visible", True) and picker and picker.get("visible", True):
+                self.click("chapter-picker")
+                self.wait(lambda value: any(item.get("name") == name and item.get("visible", True)
+                          for item in value.get("chapterElements", [])), "Course menu did not reveal " + name)
         item = self.element(name)
         self.move(item["centerX"], item["centerY"])
         time.sleep(0.025)

@@ -1,0 +1,964 @@
+{
+  "passed": true,
+  "description": "Actual C# motor-lag and command-delay plant; controller mirrors packaged default Python. Each complete 20 ms state is exported for independent Python cross-check.",
+  "utc": "2026-11-23T07:08:48.3309814Z",
+  "cases": 24,
+  "totalSamples": 36000,
+  "sourceHashes": {
+    "Assets/ControlLab/Scripts/PidVelocityModel.cs": "aa27da7b38d5695eb2cac2d16a1ed9b2ed16380632932a3a4d581e64dbf12857",
+    "Web/PidLesson/public/default_pid.py": "d74dea70699530ca32e6dcbb55de966627d5e763319aa9de58224a2240fbf0a7"
+  },
+  "plant": {
+    "dt": 0.02,
+    "mass": 1,
+    "drag": 0.8,
+    "maxForce": 6,
+    "motorTimeConstant": 0.12,
+    "controlDelaySteps": 2,
+    "controlDelaySeconds": 0.04,
+    "equations": "tau*F\u0027=u_delayed-F; m*v\u0027=F-b*v; x\u0027=v",
+    "parameterBasis": "representative teaching drive response; not identified from a physical cart or TITA"
+  },
+  "purePTheory": {
+    "steadyStateIfStable": "kp / (kp \u002B 0.8) * target",
+    "note": "The old instantaneous-force single-pole stability thresholds do not apply to the motor-lag and delay plant."
+  },
+  "results": [
+    {
+      "name": "p-4",
+      "kp": 4,
+      "ki": 0,
+      "kd": 0,
+      "target": 1,
+      "mode": "control",
+      "reverse": false,
+      "fixedStepSeconds": 0.02,
+      "simulatedSeconds": 30,
+      "finalVelocity": 0.8333333333333337,
+      "finalPosition": 24.81111112050116,
+      "peakVelocity": 0.9228285073238687,
+      "minVelocity": 0,
+      "last5Seconds": {
+        "range": [
+          0.8333333333333337,
+          0.8333333333333337
+        ],
+        "peakToPeak": 0,
+        "mean": 0.8333333333333359,
+        "targetCrossings": 0
+      },
+      "targetCrossings": 0,
+      "saturatedSamples": 0,
+      "forceRange": [
+        0,
+        2.9142102663403753
+      ],
+      "commandedRange": [
+        0.3086859707045253,
+        4
+      ],
+      "delayedRange": [
+        0,
+        4
+      ],
+      "samples": 1500
+    },
+    {
+      "name": "p-30",
+      "kp": 30,
+      "ki": 0,
+      "kd": 0,
+      "target": 1,
+      "mode": "control",
+      "reverse": false,
+      "fixedStepSeconds": 0.02,
+      "simulatedSeconds": 30,
+      "finalVelocity": 0.8903947193827849,
+      "finalPosition": 28.361491338824802,
+      "peakVelocity": 1.340821721320047,
+      "minVelocity": 0,
+      "last5Seconds": {
+        "range": [
+          0.6557030444392006,
+          1.2554515922604779
+        ],
+        "peakToPeak": 0.5997485478212773,
+        "mean": 0.9499077609395197,
+        "targetCrossings": 20
+      },
+      "targetCrossings": 120,
+      "saturatedSamples": 786,
+      "forceRange": [
+        -3.775284451430087,
+        5.507490008256607
+      ],
+      "commandedRange": [
+        -6,
+        6
+      ],
+      "delayedRange": [
+        -6,
+        6
+      ],
+      "samples": 1500
+    },
+    {
+      "name": "p-50",
+      "kp": 50,
+      "ki": 0,
+      "kd": 0,
+      "target": 1,
+      "mode": "control",
+      "reverse": false,
+      "fixedStepSeconds": 0.02,
+      "simulatedSeconds": 30,
+      "finalVelocity": 1.0693494182295464,
+      "finalPosition": 28.2195928988907,
+      "peakVelocity": 1.3518290189762387,
+      "minVelocity": 0,
+      "last5Seconds": {
+        "range": [
+          0.6232464533104858,
+          1.2875281813406498
+        ],
+        "peakToPeak": 0.664281728030164,
+        "mean": 0.9463248872802135,
+        "targetCrossings": 19
+      },
+      "targetCrossings": 117,
+      "saturatedSamples": 1144,
+      "forceRange": [
+        -4.1013373255393475,
+        5.58309929266319
+      ],
+      "commandedRange": [
+        -6,
+        6
+      ],
+      "delayedRange": [
+        -6,
+        6
+      ],
+      "samples": 1500
+    },
+    {
+      "name": "p-100",
+      "kp": 100,
+      "ki": 0,
+      "kd": 0,
+      "target": 1,
+      "mode": "control",
+      "reverse": false,
+      "fixedStepSeconds": 0.02,
+      "simulatedSeconds": 30,
+      "finalVelocity": 1.1470617815763344,
+      "finalPosition": 28.12528472339435,
+      "peakVelocity": 1.3620192216746068,
+      "minVelocity": 0,
+      "last5Seconds": {
+        "range": [
+          0.6082665385684326,
+          1.2930196838085957
+        ],
+        "peakToPeak": 0.6847531452401631,
+        "mean": 0.9371492273573366,
+        "targetCrossings": 20
+      },
+      "targetCrossings": 117,
+      "saturatedSamples": 1322,
+      "forceRange": [
+        -4.384505366016291,
+        5.58309929266319
+      ],
+      "commandedRange": [
+        -6,
+        6
+      ],
+      "delayedRange": [
+        -6,
+        6
+      ],
+      "samples": 1500
+    },
+    {
+      "name": "p-120",
+      "kp": 120,
+      "ki": 0,
+      "kd": 0,
+      "target": 1,
+      "mode": "control",
+      "reverse": false,
+      "fixedStepSeconds": 0.02,
+      "simulatedSeconds": 30,
+      "finalVelocity": 0.7733975327218316,
+      "finalPosition": 28.12913726666461,
+      "peakVelocity": 1.3617282783353812,
+      "minVelocity": 0,
+      "last5Seconds": {
+        "range": [
+          0.6061080979912602,
+          1.3012868986740405
+        ],
+        "peakToPeak": 0.6951788006827803,
+        "mean": 0.9419755739253943,
+        "targetCrossings": 19
+      },
+      "targetCrossings": 116,
+      "saturatedSamples": 1338,
+      "forceRange": [
+        -4.3917814621153655,
+        5.647101170145421
+      ],
+      "commandedRange": [
+        -6,
+        6
+      ],
+      "delayedRange": [
+        -6,
+        6
+      ],
+      "samples": 1500
+    },
+    {
+      "name": "p-200",
+      "kp": 200,
+      "ki": 0,
+      "kd": 0,
+      "target": 1,
+      "mode": "control",
+      "reverse": false,
+      "fixedStepSeconds": 0.02,
+      "simulatedSeconds": 30,
+      "finalVelocity": 0.8974454633568267,
+      "finalPosition": 28.12403822757772,
+      "peakVelocity": 1.3530643289089768,
+      "minVelocity": 0,
+      "last5Seconds": {
+        "range": [
+          0.6069973200867227,
+          1.303966304607729
+        ],
+        "peakToPeak": 0.6969689845210063,
+        "mean": 0.9419718133115434,
+        "targetCrossings": 19
+      },
+      "targetCrossings": 116,
+      "saturatedSamples": 1405,
+      "forceRange": [
+        -4.423736264252888,
+        5.647101170145421
+      ],
+      "commandedRange": [
+        -6,
+        6
+      ],
+      "delayedRange": [
+        -6,
+        6
+      ],
+      "samples": 1500
+    },
+    {
+      "name": "p-1000",
+      "kp": 1000,
+      "ki": 0,
+      "kd": 0,
+      "target": 1,
+      "mode": "control",
+      "reverse": false,
+      "fixedStepSeconds": 0.02,
+      "simulatedSeconds": 30,
+      "finalVelocity": 1.0773082362913877,
+      "finalPosition": 28.062468194985332,
+      "peakVelocity": 1.3530643289089768,
+      "minVelocity": 0,
+      "last5Seconds": {
+        "range": [
+          0.5671068494473294,
+          1.3105229887031402
+        ],
+        "peakToPeak": 0.7434161392558108,
+        "mean": 0.9420933979826966,
+        "targetCrossings": 19
+      },
+      "targetCrossings": 117,
+      "saturatedSamples": 1480,
+      "forceRange": [
+        -4.491773851235784,
+        5.647101170145421
+      ],
+      "commandedRange": [
+        -6,
+        6
+      ],
+      "delayedRange": [
+        -6,
+        6
+      ],
+      "samples": 1500
+    },
+    {
+      "name": "default-pid",
+      "kp": 4,
+      "ki": 2,
+      "kd": 0.1,
+      "target": 1,
+      "mode": "control",
+      "reverse": false,
+      "fixedStepSeconds": 0.02,
+      "simulatedSeconds": 30,
+      "finalVelocity": 0.9999999441451585,
+      "finalPosition": 29.610000133045556,
+      "peakVelocity": 1.0108229184798765,
+      "minVelocity": 0,
+      "last5Seconds": {
+        "range": [
+          0.9999994275247465,
+          0.9999999441451585
+        ],
+        "peakToPeak": 5.166204120055085E-07,
+        "mean": 0.9999997776386917,
+        "targetCrossings": 0
+      },
+      "targetCrossings": 2,
+      "saturatedSamples": 0,
+      "forceRange": [
+        0,
+        2.9993640891409554
+      ],
+      "commandedRange": [
+        0.569430388313733,
+        4.12
+      ],
+      "delayedRange": [
+        0,
+        4.12
+      ],
+      "samples": 1500
+    },
+    {
+      "name": "pi-4-30",
+      "kp": 4,
+      "ki": 30,
+      "kd": 0,
+      "target": 1,
+      "mode": "control",
+      "reverse": false,
+      "fixedStepSeconds": 0.02,
+      "simulatedSeconds": 30,
+      "finalVelocity": 1.7754439560090318,
+      "finalPosition": 29.097473713564018,
+      "peakVelocity": 1.7873531722725893,
+      "minVelocity": 0,
+      "last5Seconds": {
+        "range": [
+          0.13942060685397495,
+          1.7873531722725893
+        ],
+        "peakToPeak": 1.6479325654186143,
+        "mean": 0.9877843944082805,
+        "targetCrossings": 9
+      },
+      "targetCrossings": 53,
+      "saturatedSamples": 0,
+      "forceRange": [
+        -3.8990713968225617,
+        5.236639403510804
+      ],
+      "commandedRange": [
+        -4.837844888483212,
+        5.997299878058543
+      ],
+      "delayedRange": [
+        -4.837844888483212,
+        5.997299878058543
+      ],
+      "samples": 1500
+    },
+    {
+      "name": "pi-4-50",
+      "kp": 4,
+      "ki": 50,
+      "kd": 0,
+      "target": 1,
+      "mode": "control",
+      "reverse": false,
+      "fixedStepSeconds": 0.02,
+      "simulatedSeconds": 30,
+      "finalVelocity": 1.6543458112494798,
+      "finalPosition": 26.7790027367752,
+      "peakVelocity": 1.785995653396282,
+      "minVelocity": -0.010954315958669317,
+      "last5Seconds": {
+        "range": [
+          -0.0019550147543602597,
+          1.7651887857668378
+        ],
+        "peakToPeak": 1.7671438005211981,
+        "mean": 0.8582630827358226,
+        "targetCrossings": 10
+      },
+      "targetCrossings": 57,
+      "saturatedSamples": 11,
+      "forceRange": [
+        -4.861738825173678,
+        5.403524986936113
+      ],
+      "commandedRange": [
+        -5.9986512623656605,
+        6
+      ],
+      "delayedRange": [
+        -5.9986512623656605,
+        6
+      ],
+      "samples": 1500
+    },
+    {
+      "name": "pi-30-30",
+      "kp": 30,
+      "ki": 30,
+      "kd": 0,
+      "target": 1,
+      "mode": "control",
+      "reverse": false,
+      "fixedStepSeconds": 0.02,
+      "simulatedSeconds": 30,
+      "finalVelocity": 0.6622286800981882,
+      "finalPosition": 28.101491347756586,
+      "peakVelocity": 1.3434638155869632,
+      "minVelocity": 0,
+      "last5Seconds": {
+        "range": [
+          0.6376010504576104,
+          1.2599209839574064
+        ],
+        "peakToPeak": 0.622319933499796,
+        "mean": 0.9446365747980221,
+        "targetCrossings": 20
+      },
+      "targetCrossings": 118,
+      "saturatedSamples": 814,
+      "forceRange": [
+        -3.797664902420207,
+        5.507490008256607
+      ],
+      "commandedRange": [
+        -6,
+        6
+      ],
+      "delayedRange": [
+        -6,
+        6
+      ],
+      "samples": 1500
+    },
+    {
+      "name": "pi-30-50",
+      "kp": 30,
+      "ki": 50,
+      "kd": 0,
+      "target": 1,
+      "mode": "control",
+      "reverse": false,
+      "fixedStepSeconds": 0.02,
+      "simulatedSeconds": 30,
+      "finalVelocity": 1.1971513734364647,
+      "finalPosition": 28.093925500728716,
+      "peakVelocity": 1.3452248098695199,
+      "minVelocity": 0,
+      "last5Seconds": {
+        "range": [
+          0.6267981649623727,
+          1.261284343573173
+        ],
+        "peakToPeak": 0.6344861786108004,
+        "mean": 0.9369459493305302,
+        "targetCrossings": 19
+      },
+      "targetCrossings": 117,
+      "saturatedSamples": 827,
+      "forceRange": [
+        -3.8130516374975887,
+        5.507490008256607
+      ],
+      "commandedRange": [
+        -6,
+        6
+      ],
+      "delayedRange": [
+        -6,
+        6
+      ],
+      "samples": 1500
+    },
+    {
+      "name": "pid-4-2-1",
+      "kp": 4,
+      "ki": 2,
+      "kd": 1,
+      "target": 1,
+      "mode": "control",
+      "reverse": false,
+      "fixedStepSeconds": 0.02,
+      "simulatedSeconds": 30,
+      "finalVelocity": 1.0000000110637683,
+      "finalPosition": 29.609999992955956,
+      "peakVelocity": 1.023505402019169,
+      "minVelocity": 0,
+      "last5Seconds": {
+        "range": [
+          1.0000000110637683,
+          1.0000001612164933
+        ],
+        "peakToPeak": 1.5015272492036047E-07,
+        "mean": 1.000000056167446,
+        "targetCrossings": 0
+      },
+      "targetCrossings": 1,
+      "saturatedSamples": 0,
+      "forceRange": [
+        0,
+        2.224114080820626
+      ],
+      "commandedRange": [
+        0.800000002668502,
+        4.12
+      ],
+      "delayedRange": [
+        0,
+        4.12
+      ],
+      "samples": 1500
+    },
+    {
+      "name": "pid-4-2-5",
+      "kp": 4,
+      "ki": 2,
+      "kd": 5,
+      "target": 1,
+      "mode": "control",
+      "reverse": false,
+      "fixedStepSeconds": 0.02,
+      "simulatedSeconds": 30,
+      "finalVelocity": 0.9971060435226441,
+      "finalPosition": 28.68462659647076,
+      "peakVelocity": 1.0917314311662798,
+      "minVelocity": 0,
+      "last5Seconds": {
+        "range": [
+          0.9378408970738404,
+          1.051817620643706
+        ],
+        "peakToPeak": 0.11397672356986555,
+        "mean": 0.9935620677256527,
+        "targetCrossings": 48
+      },
+      "targetCrossings": 256,
+      "saturatedSamples": 669,
+      "forceRange": [
+        -1.2353461904586538,
+        2.6461541478486557
+      ],
+      "commandedRange": [
+        -6,
+        6
+      ],
+      "delayedRange": [
+        -6,
+        6
+      ],
+      "samples": 1500
+    },
+    {
+      "name": "pd-30-1",
+      "kp": 30,
+      "ki": 0,
+      "kd": 1,
+      "target": 1,
+      "mode": "control",
+      "reverse": false,
+      "fixedStepSeconds": 0.02,
+      "simulatedSeconds": 30,
+      "finalVelocity": 0.9740259740259739,
+      "finalPosition": 29.029063149710627,
+      "peakVelocity": 1.1911849853696048,
+      "minVelocity": 0,
+      "last5Seconds": {
+        "range": [
+          0.9740259740259712,
+          0.9740259740259762
+        ],
+        "peakToPeak": 4.9960036108132044E-15,
+        "mean": 0.9740259740259765,
+        "targetCrossings": 0
+      },
+      "targetCrossings": 10,
+      "saturatedSamples": 19,
+      "forceRange": [
+        -2.356429342626699,
+        5.333821018467917
+      ],
+      "commandedRange": [
+        -6,
+        6
+      ],
+      "delayedRange": [
+        -6,
+        6
+      ],
+      "samples": 1500
+    },
+    {
+      "name": "pd-30-5",
+      "kp": 30,
+      "ki": 0,
+      "kd": 5,
+      "target": 1,
+      "mode": "control",
+      "reverse": false,
+      "fixedStepSeconds": 0.02,
+      "simulatedSeconds": 30,
+      "finalVelocity": 0.8857314203026047,
+      "finalPosition": 27.80090632377096,
+      "peakVelocity": 1.0095353862922842,
+      "minVelocity": 0,
+      "last5Seconds": {
+        "range": [
+          0.8669599394839864,
+          1.0092510566014965
+        ],
+        "peakToPeak": 0.14229111711751008,
+        "mean": 0.9351020954115765,
+        "targetCrossings": 44
+      },
+      "targetCrossings": 258,
+      "saturatedSamples": 834,
+      "forceRange": [
+        -1.4418980462229563,
+        4.540725272379755
+      ],
+      "commandedRange": [
+        -6,
+        6
+      ],
+      "delayedRange": [
+        -6,
+        6
+      ],
+      "samples": 1500
+    },
+    {
+      "name": "p-30-negative",
+      "kp": 30,
+      "ki": 0,
+      "kd": 0,
+      "target": -1,
+      "mode": "control",
+      "reverse": false,
+      "fixedStepSeconds": 0.02,
+      "simulatedSeconds": 30,
+      "finalVelocity": -0.8903947193827849,
+      "finalPosition": -28.361491338824802,
+      "peakVelocity": 0,
+      "minVelocity": -1.340821721320047,
+      "last5Seconds": {
+        "range": [
+          -1.2554515922604779,
+          -0.6557030444392006
+        ],
+        "peakToPeak": 0.5997485478212773,
+        "mean": -0.9499077609395197,
+        "targetCrossings": 20
+      },
+      "targetCrossings": 120,
+      "saturatedSamples": 786,
+      "forceRange": [
+        -5.507490008256607,
+        3.775284451430087
+      ],
+      "commandedRange": [
+        -6,
+        6
+      ],
+      "delayedRange": [
+        -6,
+        6
+      ],
+      "samples": 1500
+    },
+    {
+      "name": "p-30-reverse",
+      "kp": 30,
+      "ki": 0,
+      "kd": 0,
+      "target": 1,
+      "mode": "control",
+      "reverse": true,
+      "fixedStepSeconds": 0.02,
+      "simulatedSeconds": 30,
+      "finalVelocity": -1.2379768317727096,
+      "finalPosition": 0.2683267978175518,
+      "peakVelocity": 1.340821721320047,
+      "minVelocity": -1.3747673708505843,
+      "last5Seconds": {
+        "range": [
+          -1.2554014416329982,
+          -0.6556726780412158
+        ],
+        "peakToPeak": 0.5997287635917824,
+        "mean": -0.9513186193687734,
+        "targetCrossings": 20
+      },
+      "targetCrossings": 118,
+      "saturatedSamples": 802,
+      "forceRange": [
+        -5.901444472399253,
+        5.507490008256607
+      ],
+      "commandedRange": [
+        -6,
+        6
+      ],
+      "delayedRange": [
+        -6,
+        6
+      ],
+      "samples": 1500
+    },
+    {
+      "name": "default-pid-reverse",
+      "kp": 4,
+      "ki": 2,
+      "kd": 0.1,
+      "target": 1,
+      "mode": "control",
+      "reverse": true,
+      "fixedStepSeconds": 0.02,
+      "simulatedSeconds": 30,
+      "finalVelocity": -0.9997388949629052,
+      "finalPosition": 0.6995783473099123,
+      "peakVelocity": 1.0108229184798765,
+      "minVelocity": -0.9997388949629052,
+      "last5Seconds": {
+        "range": [
+          -0.9997388949629052,
+          -0.9973238457495769
+        ],
+        "peakToPeak": 0.0024150492133283574,
+        "mean": -0.9989605259691272,
+        "targetCrossings": 0
+      },
+      "targetCrossings": 2,
+      "saturatedSamples": 8,
+      "forceRange": [
+        -4.676958775050679,
+        2.9993640891409554
+      ],
+      "commandedRange": [
+        -6,
+        4.12
+      ],
+      "delayedRange": [
+        -6,
+        4.12
+      ],
+      "samples": 1500
+    },
+    {
+      "name": "constant-6N",
+      "kp": 0,
+      "ki": 0,
+      "kd": 0,
+      "target": 1,
+      "mode": "six",
+      "reverse": false,
+      "fixedStepSeconds": 0.02,
+      "simulatedSeconds": 30,
+      "finalVelocity": 7.499999999676612,
+      "finalPosition": 214.42500000040943,
+      "peakVelocity": 7.499999999676612,
+      "minVelocity": 0,
+      "last5Seconds": {
+        "range": [
+          7.4999999826239145,
+          7.499999999676612
+        ],
+        "peakToPeak": 1.7052697032227115E-08,
+        "mean": 7.4999999957013355,
+        "targetCrossings": 0
+      },
+      "targetCrossings": 1,
+      "saturatedSamples": 1500,
+      "forceRange": [
+        0,
+        5.999999999999997
+      ],
+      "commandedRange": [
+        6,
+        6
+      ],
+      "delayedRange": [
+        0,
+        6
+      ],
+      "samples": 1500
+    },
+    {
+      "name": "constant-negative-6N",
+      "kp": 0,
+      "ki": 0,
+      "kd": 0,
+      "target": -1,
+      "mode": "negative-six",
+      "reverse": false,
+      "fixedStepSeconds": 0.02,
+      "simulatedSeconds": 30,
+      "finalVelocity": -7.499999999676612,
+      "finalPosition": -214.42500000040943,
+      "peakVelocity": 0,
+      "minVelocity": -7.499999999676612,
+      "last5Seconds": {
+        "range": [
+          -7.499999999676612,
+          -7.4999999826239145
+        ],
+        "peakToPeak": 1.7052697032227115E-08,
+        "mean": -7.4999999957013355,
+        "targetCrossings": 0
+      },
+      "targetCrossings": 1,
+      "saturatedSamples": 1500,
+      "forceRange": [
+        -5.999999999999997,
+        0
+      ],
+      "commandedRange": [
+        -6,
+        -6
+      ],
+      "delayedRange": [
+        -6,
+        0
+      ],
+      "samples": 1500
+    },
+    {
+      "name": "constant-million-N",
+      "kp": 0,
+      "ki": 0,
+      "kd": 0,
+      "target": 1,
+      "mode": "saturated",
+      "reverse": false,
+      "fixedStepSeconds": 0.02,
+      "simulatedSeconds": 30,
+      "finalVelocity": 7.499999999676612,
+      "finalPosition": 214.42500000040943,
+      "peakVelocity": 7.499999999676612,
+      "minVelocity": 0,
+      "last5Seconds": {
+        "range": [
+          7.4999999826239145,
+          7.499999999676612
+        ],
+        "peakToPeak": 1.7052697032227115E-08,
+        "mean": 7.4999999957013355,
+        "targetCrossings": 0
+      },
+      "targetCrossings": 1,
+      "saturatedSamples": 1500,
+      "forceRange": [
+        0,
+        5.999999999999997
+      ],
+      "commandedRange": [
+        6,
+        6
+      ],
+      "delayedRange": [
+        0,
+        6
+      ],
+      "samples": 1500
+    },
+    {
+      "name": "zero-force",
+      "kp": 0,
+      "ki": 0,
+      "kd": 0,
+      "target": 1,
+      "mode": "zero",
+      "reverse": false,
+      "fixedStepSeconds": 0.02,
+      "simulatedSeconds": 30,
+      "finalVelocity": 0,
+      "finalPosition": 0,
+      "peakVelocity": 0,
+      "minVelocity": 0,
+      "last5Seconds": {
+        "range": [
+          0,
+          0
+        ],
+        "peakToPeak": 0,
+        "mean": 0,
+        "targetCrossings": 0
+      },
+      "targetCrossings": 0,
+      "saturatedSamples": 0,
+      "forceRange": [
+        0,
+        0
+      ],
+      "commandedRange": [
+        0,
+        0
+      ],
+      "delayedRange": [
+        0,
+        0
+      ],
+      "samples": 1500
+    },
+    {
+      "name": "coast-after-2-seconds",
+      "kp": 0,
+      "ki": 0,
+      "kd": 0,
+      "target": 1,
+      "mode": "coast",
+      "reverse": false,
+      "fixedStepSeconds": 0.02,
+      "simulatedSeconds": 30,
+      "finalVelocity": 1.2783596886024068E-09,
+      "finalPosition": 14.999999998402084,
+      "peakVelocity": 5.842213553609722,
+      "minVelocity": 0,
+      "last5Seconds": {
+        "range": [
+          1.2783596886024068E-09,
+          6.868822332945308E-08
+        ],
+        "peakToPeak": 6.740986364085067E-08,
+        "mean": 1.6992758593987612E-08,
+        "targetCrossings": 0
+      },
+      "targetCrossings": 2,
+      "saturatedSamples": 100,
+      "forceRange": [
+        0,
+        5.999999653335088
+      ],
+      "commandedRange": [
+        0,
+        6
+      ],
+      "delayedRange": [
+        0,
+        6
+      ],
+      "samples": 1500
+    }
+  ]
+}
