@@ -37,7 +37,7 @@ namespace ControlLab.UnityPrototype
             panel = Element("settings-panel", mask);
             var header = Element("settings-header", panel);
             var identity = Element("settings-identity", header);
-            identity.Add(Text("settings-brand-mark", "C"));
+            identity.Add(AppIcon.Create("settings-brand-mark"));
             identity.Add(Text("settings-title", "设置"));
             closeButton = Button("settings-close", "返回课程", onClose, "settings-soft-button");
             header.Add(closeButton);
@@ -126,7 +126,7 @@ namespace ControlLab.UnityPrototype
             var page = pages["updates"];
             Heading(page, "updates", "让探索继续生长", "有新版本时，由你决定何时更新。");
             var version = Element("settings-version-row", page);
-            version.Add(Text("settings-version-mark", "C"));
+            version.Add(AppIcon.Create("settings-version-mark"));
             var details = Element("settings-version-details", version);
             details.Add(Text("settings-version-name", "ControlLab Unity", "settings-card-title"));
             currentVersion = Text("settings-current-version", "", "settings-copy"); details.Add(currentVersion);

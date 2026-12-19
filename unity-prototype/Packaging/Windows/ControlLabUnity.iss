@@ -36,6 +36,7 @@ OutputBaseFilename=ControlLab-Unity-Setup-{#AppVersion}
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
+SetupIconFile=..\..\Branding\ControlLab.ico
 UninstallDisplayIcon={app}\ControlLab Unity.exe
 SetupLogging=yes
 ; User profiles live under LocalLow\ControlLab\ControlLab Unity, never under {app}.

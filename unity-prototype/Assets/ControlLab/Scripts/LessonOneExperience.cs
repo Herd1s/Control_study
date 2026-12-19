@@ -444,8 +444,7 @@ namespace ControlLab.UnityPrototype
 
             var top = Element("topbar", overlay);
             var brand = Element("brand", top);
-            var logo = new Label("C") { name = "brand-mark", pickingMode = PickingMode.Ignore };
-            brand.Add(logo);
+            brand.Add(AppIcon.Create("brand-mark"));
             brand.Add(new Label("ControlLab") { name = "brand-name", pickingMode = PickingMode.Ignore });
             top.Add(new Label("第一课 · 自由探索") { name = "lesson-caption", pickingMode = PickingMode.Ignore });
 
