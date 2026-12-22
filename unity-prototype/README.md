@@ -1,8 +1,8 @@
 # ControlLab Unity · 从手动推车到自动平衡
 
-[**0.12.3 正式版**](https://github.com/Herd1s/Control_study/releases/tag/unity-v0.12.3) · Unity **6000.5.7f1** · Windows x64
+[**0.12.4 正式版**](https://github.com/Herd1s/Control_study/releases/tag/unity-v0.12.4) · Unity **6000.5.7f1** · Windows x64
 
-0.12.3 使用蓝底小车与倒立摆图标。软件内置 Python 环境和编辑器，安装后可以离线练习。
+安装时默认创建桌面快捷方式，点击「完成」后自动启动 ControlLab。两个选项都可以取消。软件内置 Python 环境和编辑器，安装后可以离线练习。
 
 先用手拖住车接杆，再收起杆，试一试多大的推力能让车稳定行驶。学会这件事，就可以把自己调推力的办法写成 Python，依次练习跟踪速度、定点停车和倒立摆平衡。
 
@@ -215,7 +215,7 @@ def control(target, actual, dt):
 
 进入「设置 → 软件更新 → 检查更新」，软件会查询 [Herd1s/Control_study](https://github.com/Herd1s/Control_study) 的公开 Unity Release。找到新版后可下载安装，软件会核对大小和 SHA-256。学生无需登录 GitHub。
 
-从 0.12.2 升级时，点击「下载更新 → 安装并重新打开」。重启后可在「软件更新」页确认版本为 0.12.3，并查看蓝底小车图标。生成与发布流程见 [Windows 安装与发布](Packaging/Windows/README.md)。
+从 0.12.3 更新到 0.12.4，点击「下载更新 → 安装并重新打开」。重启后可在「软件更新」页确认版本号，并在当前用户桌面找到「ControlLab Unity」快捷方式。生成与发布流程见 [Windows 安装与发布](Packaging/Windows/README.md)。
 
 ## 用 Unity 和 VS Code 开发
 

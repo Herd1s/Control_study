@@ -2,9 +2,15 @@
 
 此目录只维护 Unity 产品。旧 Python 安装包、`v0.x.x` 标签和全仓库 `releases/latest` 不作为 Unity 更新来源。
 
-当前正式版为 [Unity 0.12.3](https://github.com/Herd1s/Control_study/releases/tag/unity-v0.12.3)，可直接下载 [Windows 安装器](https://github.com/Herd1s/Control_study/releases/download/unity-v0.12.3/ControlLab-Unity-Setup-0.12.3.exe) 或 [完整便携 ZIP](https://github.com/Herd1s/Control_study/releases/download/unity-v0.12.3/ControlLab-Unity-Portable-0.12.3-windows-x64.zip)。以下流程用于维护后续版本。
+当前正式版为 [Unity 0.12.4](https://github.com/Herd1s/Control_study/releases/tag/unity-v0.12.4)，可直接下载 [Windows 安装器](https://github.com/Herd1s/Control_study/releases/download/unity-v0.12.4/ControlLab-Unity-Setup-0.12.4.exe) 或 [完整便携 ZIP](https://github.com/Herd1s/Control_study/releases/download/unity-v0.12.4/ControlLab-Unity-Portable-0.12.4-windows-x64.zip)。
 
-Unity 0.2.0 起支持应用内更新，已验证从 0.2.0 在线升级至 0.12.2。使用 Unity 0.1.0 原型或旧 Python/Qt 版的用户请手动安装当前正式版。历史测试见[验证记录](../../VALIDATION.md)。
+Unity 0.2.0 起支持应用内更新。使用 Unity 0.1.0 原型或旧 Python/Qt 版的用户请手动安装当前正式版。历史测试见[验证记录](../../VALIDATION.md)。
+
+## 桌面快捷方式和启动
+
+首次安装默认勾选「创建桌面快捷方式」。从 0.12.3 升级时也会在当前用户桌面创建 `ControlLab Unity.lnk`，指向安装目录中的程序。安装器记住 `desktopicon` 任务的选择。手动安装时可取消该项，自动化安装可加 `/MERGETASKS="!desktopicon"`。
+
+完成页的「安装完成后启动软件」默认勾选。普通静默安装不会打开程序。软件内选择「安装并重新打开」时，更新器通过 `/RESTARTAPP=1` 请求在写入安装记录后启动一次新版。
 
 ## 生成发布候选
 

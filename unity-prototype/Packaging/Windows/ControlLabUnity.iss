@@ -1,4 +1,4 @@
-#ifndef AppVersion
+﻿#ifndef AppVersion
   #error AppVersion must be supplied by Build-Installer.ps1
 #endif
 #ifndef PayloadDir
@@ -25,6 +25,7 @@ DefaultGroupName=ControlLab Unity
 PrivilegesRequired=lowest
 UsePreviousAppDir=yes
 UsePreviousGroup=yes
+UsePreviousTasks=yes
 DisableDirPage=auto
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
@@ -41,16 +42,21 @@ UninstallDisplayIcon={app}\ControlLab Unity.exe
 SetupLogging=yes
 ; User profiles live under LocalLow\ControlLab\ControlLab Unity, never under {app}.
 
+[Tasks]
+Name: "desktopicon"; Description: "创建桌面快捷方式"
+
 [Files]
 ; Keep this before the solid-compressed payload so prerequisite extraction is quick.
 Source: "{#WebView2Bootstrapper}"; DestName: "MicrosoftEdgeWebview2Setup.exe"; Flags: dontcopy
 Source: "{#PayloadDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{group}\ControlLab Unity"; Filename: "{app}\ControlLab Unity.exe"
+Name: "{group}\ControlLab Unity"; Filename: "{app}\ControlLab Unity.exe"; WorkingDir: "{app}"
+Name: "{userdesktop}\ControlLab Unity"; Filename: "{app}\ControlLab Unity.exe"; WorkingDir: "{app}"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\ControlLab Unity.exe"; Description: "Open ControlLab Unity"; Flags: nowait postinstall skipifsilent unchecked; Check: OfferLaunch
+; In-app updates restart once in ssDone, after saving the installation marker.
+Filename: "{app}\ControlLab Unity.exe"; Parameters: "{code:RestartArguments}"; WorkingDir: "{app}"; Description: "安装完成后启动软件"; Flags: nowait postinstall skipifsilent; Check: OfferLaunch
 
 [UninstallDelete]
 Type: files; Name: "{app}\installation.json"
@@ -162,6 +168,8 @@ function UpdateReadyMemo(Space, NewLine, MemoUserInfoInfo, MemoDirInfo, MemoType
   MemoComponentsInfo, MemoGroupInfo, MemoTasksInfo: String): String;
 begin
   Result := MemoDirInfo + NewLine + NewLine + MemoGroupInfo;
+  if MemoTasksInfo <> '' then
+    Result := Result + NewLine + NewLine + MemoTasksInfo;
   if not WebView2Installed then
     Result := Result + NewLine + NewLine + '所需组件：Microsoft Edge WebView2 Runtime' + NewLine
       + Space + '首次安装将联网下载 Microsoft 运行时，失败时不会继续替换 ControlLab。';
@@ -181,7 +189,7 @@ begin
   Result := '"' + Result + '"';
 end;
 
-function RestartArguments: String;
+function RestartArguments(Param: String): String;
 begin
   Result := '';
   if RestartProfile <> '' then Result := '--profile-directory ' + QuoteArgument(RestartProfile);
@@ -250,7 +258,7 @@ begin
       '{"productId":"controllab-unity","version":"{#AppVersion}","status":"installed"}', False) then
       Log('Could not write the installation marker. The app will not claim a confirmed update.');
     if RestartRequested then begin
-      if not Exec(ExpandConstant('{app}\ControlLab Unity.exe'), RestartArguments, ExpandConstant('{app}'),
+      if not Exec(ExpandConstant('{app}\ControlLab Unity.exe'), RestartArguments(''), ExpandConstant('{app}'),
         SW_SHOWNORMAL, ewNoWait, ResultCode) then
         Log(Format('Installed successfully, but automatic restart failed: %d', [ResultCode]));
     end;
